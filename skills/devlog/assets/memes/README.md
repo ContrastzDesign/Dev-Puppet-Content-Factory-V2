@@ -3,7 +3,7 @@
 - `from-reference/` — every meme moment cut straight out of the four reference shorts (h264 + aac, 608×1080, creator's captions and voice still on them). File name = `<video>_<start time>s_<meme>.mp4`.
 - `originals/` — clean standalone versions found on YouTube, without the creator's captions. Only 4 memes in these videos are stock templates; everything else was built by the creators, so there is nothing clean to download for it.
 
-Videos: v1 = ohTkYnuunXc (parry), v2 = kGZHvxYwfLM (Among Us), v3 = QehSvrRwvPY (launch), v4 = x4_RVFb7EPM (cooked).
+Videos: v1 = ohTkYnuunXc (parry), v2 = kGZHvxYwfLM (Among Us), v3 = QehSvrRwvPY (launch), v4 = x4_RVFb7EPM (cooked), v5 = HimdNSSN6X0 (flirting, by Loafy 33).
 
 Identifications were made by eye from frames. Nothing was checked by ear.
 
@@ -63,6 +63,18 @@ Identifications were made by eye from frames. Nothing was checked by ear.
 | `v4_cooked_28.55s_wishlist-4000000-vs-80k.mp4` | Steam top wishlists, 4 000 000 then scroll to 80K | No, screen recording | none |
 | `v4_cooked_36.0s_but-im-stupid.mp4` | "BUT I'M STUPID" into "I'm not delaying anything!" | No | none |
 | `v4_cooked_47.0s_brand-commenters-end-card.mp4` | End card with Dying Light / Borderlands 4 as commenters (0.55 s) | No | none |
+
+## v5 memes (HimdNSSN6X0)
+
+Each is a 1080×1220 `.mp4` (about 0.3 s, with the short's sound and white-flash fades) plus a `.png` still, with the white header cropped off. The still is the one to use in edits. No clean original was found on YouTube for any of them. The short may have stretched the images to fit its frame.
+
+| File in `from-reference/` (.mp4 + .png) | What it is |
+|---|---|
+| `v5_flirting_2.2s_bald-man-side-eye` | Bald man in glasses looks up and away |
+| `v5_flirting_11.13s_reading-paper-question-marks` | Man in a suit squints at a sheet of paper, "???" (probably the "Jimmy Butler reading" meme) |
+| `v5_flirting_14.82s_why-is-he-still-talking` | "WHY IS HE STILL TALKING?" with empty-brain diagram; TikTok watermark in the corner |
+| `v5_flirting_22.25s_spongebob-fish-family-squidward` | SpongeBob: fish family horrified by a grinning Squidward |
+| `v5_flirting_32.45s_son-yellow-face-scream` | "Son 😭", screaming man in yellow head covering |
 
 ## Corrections to style-analysis.md
 

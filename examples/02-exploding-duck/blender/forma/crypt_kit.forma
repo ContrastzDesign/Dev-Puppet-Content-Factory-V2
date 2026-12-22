@@ -1,0 +1,106 @@
+# Crypt Road kit - stone pieces for the dungeon map. Metres, Z up. Every part sits in its own local frame;
+# crypt.py places them. Material names are mapped to the hall file's materials in Blender.
+def arch(w, n, k=1.0) = [(((n - i) / (abs(n - i) + 0.000001)) * ((w / 2 - k * w) + k * w * cos(acos(1 - 0.5 / k) * (1 - abs(i - n) / n))), k * w * sin(acos(1 - 0.5 / k) * (1 - abs(i - n) / n))) for i in range(2 * n + 1)]
+def ring(n, r, z=0) = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), z) for i in range(n)]
+# pointed-arch cutters: arch_x cuts through along X (opening w wide along Y), arch_y cuts through along Y
+def arch_x(w, hs, t, n=10, k=1.0) = box(t, w, hs + 0.02, z0=-0.01) | add(extrude2d(arch(w, n, k), -t / 2, t / 2) | rot(90, 0, 0) | rot(0, 0, 90) | move(0, 0, hs))
+def arch_y(w, hs, t, n=10, k=1.0) = box(w, t, hs + 0.02, z0=-0.01) | add(extrude2d(arch(w, n, k), -t / 2, t / 2) | rot(90, 0, 0) | move(0, 0, hs))
+
+L = 12
+
+# ---- bridge deck module: runs y 0..12, walking surface at z = 0
+_slab = box(5.9, L, 1.0, at=(0, L / 2, -0.53))
+_web = box(4.8, L, 8.4, at=(0, L / 2, -5.2)) | cut(arch_x(9.0, 0.9, 6, 12) | move(0, L / 2, -10))
+_slot = arch_x(0.3, 0.42, 0.8, 4)
+_par = box(0.3, L, 0.95, at=(2.72, L / 2, 0.445))
+  | cut(_slot, at=[(2.72, 0.75 * (4 * j + 1), 0.18) for j in range(4)])
+  | cut(_slot, at=[(2.72, 0.75 * (4 * j + 3), 0.18) for j in range(4)])
+  | cut(_slot, at=[(2.72, 0.75 * (4 * j + 4), 0.18) for j in range(3)])
+_cope = box(0.44, L, 0.1, at=(2.72, L / 2, 0.96))
+_post = box(0.62, 0.62, 1.28, z0=-0.03) | bevel(top_rim, 0.2)
+_side = _par | add(_cope) | add(_post, at=[(2.72, 1.5 + 3 * j, 0) for j in range(4)])
+deck = _slab | add(_web) | add(_side) | add(_side | rot(0, 0, 180) | move(0, L, 0))
+  | mat("stone", color=(0.42, 0.43, 0.5), roughness=0.9)
+deck_floor = box(4.9, L, 0.08, at=(0, L / 2, -0.04)) | mat("floor", color=(0.5, 0.5, 0.52), roughness=0.85)
+
+# ---- bridge pier under every joint, with a refuge bay each side that carries a column
+_core = box(6.6, 3.0, 21, at=(0, 0, -11.5)) | bevel(vertical, 0.7)
+_band = box(7.1, 3.5, 0.5, at=(0, 0, -9.35)) | bevel(vertical, 0.8)
+_bay = box(1.9, 2.6, 1.2, at=(3.7, 0, -0.63)) | bevel(vertical, 0.45)
+  | add(box(1.5, 2.2, 0.6, at=(3.5, 0, -1.5)) | bevel(vertical, 0.3))
+  | add(box(1.1, 1.8, 0.7, at=(3.3, 0, -2.1)) | bevel(vertical, 0.2))
+  | add(box(1.15, 1.15, 0.58, at=(3.75, 0, 0.24)) | bevel(top_rim, 0.08))
+pier = _core | add(_band) | add(_bay) | add(_bay | rot(0, 0, 180))
+  | mat("stone", color=(0.42, 0.43, 0.5), roughness=0.9)
+
+# ---- giant nave pier (side arcade), origin on its axis
+_gcore = box(2.6, 2.6, 33, at=(0, 0, -5.5)) | bevel(vertical, 0.5)
+_gsh = cyl(0.5, 33, segs=12)
+_gcap = box(3.7, 3.7, 0.9, at=(0, 0, 11.45)) | bevel(bottom_rim, 0.4)
+_gring = box(3.3, 3.3, 0.36, at=(0, 0, 9.7)) | bevel(vertical, 0.7)
+_gbase = box(3.5, 3.5, 1.4, at=(0, 0, -0.5)) | bevel(vertical, 0.7) | bevel(top_rim, 0.25)
+gpier = _gcore | add(_gsh, at=[(1.3, 0, -5.5), (-1.3, 0, -5.5), (0, 1.3, -5.5), (0, -1.3, -5.5)])
+  | add(_gring) | add(_gcap) | add(_gbase)
+  | add(cyl(0.36, 10.5, segs=10, at=(-1.02, 0, 16.9)))
+  | mat("stone", color=(0.42, 0.43, 0.5), roughness=0.9)
+
+# ---- arcade wall above one bay (pier at y = 0 to pier at y = 12), with two lancet windows
+_lancet = arch_x(1.5, 3.2, 3, 6)
+gwall = box(1.7, L, 18.1, at=(0, L / 2, 20.95))
+  | cut(arch_x(9.2, 1.0, 3, 14) | move(0, L / 2, 10.9))
+  | cut(_lancet, at=[(0, 3.6, 22.6), (0, 8.4, 22.6)])
+  | add(box(2.1, L, 0.4, at=(0, L / 2, 21.6)))
+  | mat("stone", color=(0.42, 0.43, 0.5), roughness=0.9)
+gglass = box(0.12, 1.7, 4.8, at=(0.3, 3.6, 24.9)) | add(box(0.12, 1.7, 4.8, at=(0.3, 8.4, 24.9)))
+  | mat("glass", color=(0.3, 0.2, 0.9), emissive=(0.35, 0.2, 1.0), emissive_strength=2)
+
+# ---- transverse rib across the nave, origin at the nave centre
+grib = extrude2d(arch(26.9, 18, 0.8), -0.6, 0.6) | rot(90, 0, 0)
+  | cut(extrude2d(arch(24.3, 18, 0.8), -1, 1) | rot(90, 0, 0) | move(0, 0, -0.06))
+  | move(0, 0, 21.8) | mat("stone", color=(0.42, 0.43, 0.5), roughness=0.9)
+
+# ---- end wall with a stepped pointed recess for the seal; front face looks down the road (-Y)
+gate = box(27.7, 2.4, 52, at=(0, 0, 4))
+  | cut(arch_y(12.0, 9.6, 1.0, 14) | move(0, -1.2, 0))
+  | cut(arch_y(10.6, 9.3, 2.0, 14) | move(0, -1.2, 0))
+  | cut(arch_y(9.2, 9.0, 3.0, 14) | move(0, -1.2, 0))
+  | mat("stone", color=(0.42, 0.43, 0.5), roughness=0.9)
+
+# ---- nest dais: round drum with three steps
+dais = revolve([(5.8, -22), (5.8, -0.03), (5.2, -0.03), (5.2, 0.16), (4.7, 0.16), (4.7, 0.34), (4.2, 0.34), (4.2, 0.52), (0, 0.52)], segs=48)
+  | mat("stone", color=(0.42, 0.43, 0.5), roughness=0.9)
+dais_top = cyl(4.1, 0.07, segs=48, z0=0.49) | mat("floor", color=(0.5, 0.5, 0.52), roughness=0.85)
+
+# ---- clutter
+rub1 = box(0.8, 0.5, 0.4, z0=0) | bevel(all, 0.04) | cut(box(1, 1, 1) | rot(25, 30, 10) | move(0.62, 0.2, 0.8))
+  | mat("stone", color=(0.42, 0.43, 0.5), roughness=0.9)
+rub2 = box(0.5, 0.42, 0.3, z0=0) | bevel(all, 0.03) | cut(box(1, 1, 1) | rot(-20, 35, 0) | move(-0.55, 0.1, 0.7))
+  | mat("stone", color=(0.42, 0.43, 0.5), roughness=0.9)
+rub3 = box(0.34, 0.3, 0.26, z0=0) | bevel(all, 0.03) | mat("stone", color=(0.42, 0.43, 0.5), roughness=0.9)
+stump = box(1.05, 1.05, 0.3, z0=0) | bevel(top_rim, 0.06)
+  | add(cyl(0.4, 1.7, segs=20, z0=0.28) | cut(cyl(0.06, 3, segs=8), at=ring(10, 0.41, 1)))
+  | cut(box(2, 2, 2) | rot(28, 12, 0) | move(0, 0, 2.6))
+  | mat("stone", color=(0.42, 0.43, 0.5), roughness=0.9)
+
+def xt(r, h) = revolve([(0.0, 0.0), (r, 0.18 * h), (r * 0.82, 0.8 * h), (0.0, h)], segs=6)
+crystals = xt(0.3, 1.9)
+  | add(xt(0.2, 1.3) | rot(0, 28, 0) | move(0.2, 0, 0))
+  | add(xt(0.22, 1.45) | rot(0, -32, 40) | move(-0.15, 0.1, 0))
+  | add(xt(0.14, 0.9) | rot(35, 0, 0) | move(0, -0.2, 0))
+  | add(xt(0.16, 1.05) | rot(-30, 10, 0) | move(0.05, 0.22, 0))
+  | mat("crystal", color=(0.2, 0.9, 0.8), emissive=(0.1, 0.95, 0.75), emissive_strength=4)
+
+# ---- hanging lantern (origin at its base) and its chain
+lantern = cyl(0.32, 0.06, segs=8, z0=0)
+  | add(cyl(0.022, 0.72, segs=6, z0=0.04), at=ring(8, 0.27, 0))
+  | add(cyl(0.32, 0.05, segs=8, z0=0.74))
+  | add(cone(0.36, 0.05, 0.3) | align_z0(0.78))
+  | add(torus(0.07, 0.02) | rot(90, 0, 0) | move(0, 0, 1.13))
+  | mat("iron", color=(0.08, 0.08, 0.09), metallic=0.9, roughness=0.5)
+lantern_glow = sphere(0.17) | scale(1, 1, 1.5) | move(0, 0, 0.4)
+  | mat("flame", color=(1.0, 0.6, 0.2), emissive=(1.0, 0.5, 0.15), emissive_strength=6)
+_lk = torus(0.06, 0.016) | rot(90, 0, 0)
+chain = cyl(0.014, 30, segs=6, z0=2.3)
+  | add(_lk, at=[(0, 0, 0.19 * i) for i in range(12)])
+  | add(_lk | rot(0, 0, 90), at=[(0, 0, 0.095 + 0.19 * i) for i in range(12)])
+  | mat("iron", color=(0.08, 0.08, 0.09), metallic=0.9, roughness=0.5)

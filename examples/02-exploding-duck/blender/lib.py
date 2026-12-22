@@ -358,3 +358,113 @@ def duck_walk(d, pos, yaw, t, freq=3.0, amp=1.0, sc=1.0, pitch=0.0):
     sq = 1 + 0.05 * math.sin(2 * ph) * amp
     place(d, (pos[0], pos[1], pos[2] + z), yaw + 0.06 * math.sin(ph) * amp, roll, pitch,
           (sc / math.sqrt(sq), sc / math.sqrt(sq), sc * sq))
+
+
+# ---------------------------------------------------------------- render with real motion blur
+def render_mb(sc, nframes, update, outdir, step=1, only=None, steps=4, shutter=0.5):
+    """Like render(), but the shot is posed from a frame-change handler, so EEVEE's own
+    motion blur sees the sub-frame motion of everything update(i, t) moves."""
+    os.makedirs(outdir, exist_ok=True)
+    def h(scene, *a):
+        update(int(scene.frame_current), (scene.frame_current + scene.frame_subframe) / 30.0)
+    bpy.app.handlers.frame_change_pre.append(h)
+    sc.render.use_motion_blur = steps > 0
+    if steps > 0:
+        sc.eevee.motion_blur_steps = steps; sc.render.motion_blur_shutter = shutter
+        sc.eevee.motion_blur_max = 80
+    sc.frame_start = -2; sc.frame_end = nframes + 2
+    frames = only if only else range(0, nframes, step)
+    for i in frames:
+        fp = os.path.join(outdir, "%04d.png" % i)
+        if os.path.exists(fp) and os.path.getsize(fp) > 1000 and not os.environ.get('RD_FORCE'): continue
+        sc.frame_set(i)
+        sc.render.filepath = fp + ".tmp.png"
+        bpy.ops.render.render(write_still=True)
+        os.replace(fp + ".tmp.png", fp)
+
+
+# ---------------------------------------------------------------- UV-mapped stonework builder
+class UB:
+    """Quads with explicit UVs (for the hall's tiling stone textures: 0.25 UV per metre)."""
+    T = 0.25
+    def __init__(s): s.v = []; s.f = []; s.uv = []; s.mi = []; s.mats = []
+    def m(s, mt):
+        if mt not in s.mats: s.mats.append(mt)
+        return s.mats.index(mt)
+    def poly(s, mt, pts, uvs):
+        n = len(s.v); s.v += [tuple(p) for p in pts]; s.f.append(tuple(range(n, n + len(pts))))
+        s.uv += [tuple(u) for u in uvs]; s.mi.append(s.m(mt))
+    def wall(s, mt, a, b, z0, z1, u0=0.0):
+        """Vertical quad from a=(x,y) to b=(x,y); its normal points to the right of a->b."""
+        L = (Vector(b) - Vector(a)).length; T = s.T
+        s.poly(mt, [(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1)],
+               [(u0 * T, z0 * T), ((u0 + L) * T, z0 * T), ((u0 + L) * T, z1 * T), (u0 * T, z1 * T)])
+    def flat(s, mt, pts, z, up=True):
+        """Horizontal polygon; pts counter-clockwise seen from above when up."""
+        T = s.T
+        if not up: pts = list(reversed(pts))
+        s.poly(mt, [(p[0], p[1], z) for p in pts], [(p[0] * T, p[1] * T) for p in pts])
+    def box(s, mside, mtop, c, tg, ht, hn, z0, z1, top=True, bottom=False):
+        """Upright box centred at c=(x,y); tg = unit direction of its long axis, ht/hn = half sizes."""
+        tg = Vector((tg[0], tg[1])); nr = Vector((tg.y, -tg.x)); c = Vector((c[0], c[1]))
+        p = [c - tg * ht - nr * hn, c - tg * ht + nr * hn, c + tg * ht + nr * hn, c + tg * ht - nr * hn]
+        # seen from above with tg=+y, nr=+x: p0 (-x,-y), p1 (+x,-y), p2 (+x,+y), p3 (-x,+y): counter-clockwise
+        for k in range(4):
+            a, b = p[k], p[(k + 1) % 4]
+            s.wall(mside, a, b, z0, z1)
+        if top: s.flat(mtop or mside, p, z1, True)
+        if bottom: s.flat(mtop or mside, p, z0, False)
+    def obj(s, name, smooth_shade=False, shadow=True):
+        me = bpy.data.meshes.new(name); me.from_pydata(s.v, [], s.f)
+        for mt in s.mats: me.materials.append(mt)
+        uvl = me.uv_layers.new(name='UVMap')
+        for i, uv in enumerate(s.uv): uvl.data[i].uv = uv
+        for p in me.polygons:
+            p.material_index = s.mi[p.index]; p.use_smooth = smooth_shade
+        me.update()
+        o = link(bpy.data.objects.new(name, me)); o.visible_shadow = shadow
+        return o
+
+
+def ballistic(p0, v0, tau, g=14.0, floor=0.0, rest=0.35, fric=0.55):
+    """Position after tau seconds of a thrown thing that bounces on the floor."""
+    p = Vector(p0); v = Vector(v0); t = max(0.0, tau)
+    for _ in range(3):
+        c = p.z - floor
+        disc = v.z * v.z + 2 * g * max(c, 0.0)
+        th = (v.z + math.sqrt(disc)) / g
+        if t <= th: break
+        vz = -(v.z - g * th) * rest
+        p = Vector((p.x + v.x * th, p.y + v.y * th, floor)); v = Vector((v.x * fric, v.y * fric, vz)); t -= th
+        if vz < 0.6:
+            s = min(t, 0.3); return Vector((p.x + v.x * s * 0.5, p.y + v.y * s * 0.5, floor))
+    return Vector((p.x + v.x * t, p.y + v.y * t, max(floor, p.z + v.z * t - 0.5 * g * t * t)))
+
+
+# ---------------------------------------------------------------- Forma (headless CSG modeller) -> Blender
+def forma_kit(path, rebuild=None):
+    """Build a .forma file with the Forma CLI when its .glb is missing or older, import the .glb and
+    return {part name: (mesh, forma material name)}. Meshes are in metres, Z up, in each part's own frame.
+    The imported objects are removed again, so the caller instances the meshes itself.
+    FORMA_CMD overrides the command (default: the published npm package, pinned)."""
+    import subprocess, shlex
+    glb = os.path.splitext(path)[0] + ".glb"
+    stale = (not os.path.exists(glb)) or os.path.getmtime(glb) < os.path.getmtime(path)
+    if rebuild or (rebuild is None and stale):
+        cmd = shlex.split(os.environ.get('FORMA_CMD', 'npx -y forma-3d@0.4.6')) + ['eval', '--scene', '--out', glb, path]
+        r = subprocess.run(cmd, capture_output=True, text=True, cwd=os.path.dirname(path))
+        if r.returncode != 0 or not os.path.exists(glb):
+            raise RuntimeError("forma failed (%d):\n%s\n%s" % (r.returncode, r.stdout[-2000:], r.stderr[-2000:]))
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=glb)
+    new = [o for o in bpy.data.objects if o not in before]
+    bpy.context.view_layer.update()
+    kit = {}
+    for o in new:
+        if o.type != 'MESH': continue
+        me = o.data; me.transform(o.matrix_world); me.update()
+        mname = me.materials[0].name.split('.')[0] if me.materials and me.materials[0] else ''
+        me.use_fake_user = True
+        kit[o.name.split('.')[0]] = (me, mname)
+    for o in new: bpy.data.objects.remove(o, do_unlink=True)
+    return kit

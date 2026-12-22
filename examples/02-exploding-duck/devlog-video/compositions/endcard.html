@@ -129,7 +129,7 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     const later = (v) => Object.assign({ immediateRender: false }, v);
-    // local time = video time - 23.85; the card lands at 24.05 (local 0.20)
+    // local time = video time - 24.35; the card lands at 24.55 (local 0.20); the video ends at local 1.25
     tl.set("#ec-rig", { opacity: 1, visibility: "visible" }, 0.03);
     tl.fromTo(
       "#ec-rig",
@@ -140,12 +140,12 @@
     // squash on impact, then spring back
     tl.fromTo("#ec-rig", { scaleX: 0.84, scaleY: 0.84, y: 0 }, later({ scaleX: 0.93, scaleY: 0.66, y: 34, duration: 0.05, ease: "none" }), 0.2);
     tl.fromTo("#ec-rig", { scaleX: 0.93, scaleY: 0.66, y: 34 }, later({ scaleX: 0.84, scaleY: 0.84, y: 0, duration: 0.22, ease: "back.out(3)" }), 0.25);
-    tl.fromTo("#ec-rig", { rotation: -4 }, later({ rotation: -2.5, duration: 1.2, ease: "sine.inOut" }), 0.5);
+    tl.fromTo("#ec-rig", { rotation: -4 }, later({ rotation: -2.5, duration: 0.75, ease: "sine.out" }), 0.5);
 
-    // 24.45 · the duck's answer
-    tl.set("#ec-bruh", { opacity: 1, visibility: "visible" }, 0.6);
-    tl.fromTo("#ec-bruh", { scale: 0.2, rotation: 10 }, { scale: 1, rotation: -7, duration: 0.12, ease: "back.out(2.6)" }, 0.6);
-    tl.fromTo("#ec-bruh", { rotation: -7 }, later({ rotation: -4, duration: 1.4, ease: "sine.out" }), 0.75);
+    // 24.90 · the duck's answer
+    tl.set("#ec-bruh", { opacity: 1, visibility: "visible" }, 0.55);
+    tl.fromTo("#ec-bruh", { scale: 0.2, rotation: 10 }, { scale: 1, rotation: -7, duration: 0.12, ease: "back.out(2.6)" }, 0.55);
+    tl.fromTo("#ec-bruh", { rotation: -7 }, later({ rotation: -4, duration: 0.55, ease: "sine.out" }), 0.7);
 
     window.__timelines["endcard"] = tl;
   </script>
