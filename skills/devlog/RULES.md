@@ -14,9 +14,10 @@ Remove silent gaps in the voice and slow stretches in the footage before showing
 ## 2. Keep it simple and short
 If a shot or line isn't needed, cut it. Don't add shots to fill a gap.
 - One clean take beats two clips joined together, above all at the ending.
+- The ending most of all: stop about a second after the last joke. No lingering end card.
 - **Bend it:** the escalating rounds need fast cuts. Simple means fewer ideas, not a slower pace.
 
-*Asked: episode 01, three separate rounds.*
+*Asked: episode 01, three separate rounds; episode 02 (the ending was far too long).*
 
 ## 3. Every line gets the right picture
 Match each line to footage that shows exactly that thing and looks good. List what is missing early.
@@ -34,11 +35,17 @@ fix the differences, and compare again before showing it.
 *Asked: the style analysis, episode 02 (several times), and a reel to match in episode 01.*
 
 ## 5. Make it look good, not just present
-Footage and effects must look finished. A game shot should read as a real game, and VFX should
-have impact: build-up, flash, debris, aftermath.
+Footage, levels and effects must look finished.
+- A game shot reads as a real **web game**, and shows where it runs: a browser with the nilo.io
+  address, the game's HUD, the key to press. "Not just whatever."
+- A level has one clear theme. When the user points at a scene they like, build the rest of the
+  game in that style.
+- VFX have impact: build-up, flash, shockwave, debris, aftermath.
+- How: `parts/1-footage.md`, sections 4 and 5.
 - **Bend it:** nothing. If time is short, make fewer shots and make them well.
 
-*Asked: episode 02 (web-game look, then better VFX), D&D video (weak footage).*
+*Asked: episode 02 (web-game look, twice; better VFX; a better map in the dungeon's style; then
+"show that this is a web game", "inside nilo.io"), D&D video (weak footage).*
 
 ## 6. Music has to carry energy and fit
 No sad or generic background track. Pick something exciting that suits the video, and line up its
@@ -51,11 +58,14 @@ drop with a cut.
 A sound should land on a joke, a meme or a hit the viewer can see.
 - Dev-log or process video (episode 01): the user removed all whooshes, pops and clicks and kept
   only the vine boom. Start with almost none.
-- Meme or story video (episode 02): the user asked for memes and sounds everywhere. Use the full
-  set in `parts/2-audio.md`.
+- Meme or story video (episode 02): the user asked for memes and sounds everywhere, then for
+  more memes after seeing the cut. Use the full set in `parts/2-audio.md`, and don't stop at
+  four memes if there are more jokes to land.
+- Something visible that hits, breaks or gets squashed needs its own sound on that frame.
 - If you can't tell which kind it is, start with fewer.
 
-*Asked: episode 01 (remove effects, add vine boom), episode 02 (add memes and sounds, add a squish).*
+*Asked: episode 01 (remove effects, add vine boom), episode 02 (add memes and sounds, add a
+squish, add more memes).*
 
 ## 8. Use what already exists
 3D items made for one video get reused in the next, and some footage can be too. Start with
@@ -75,10 +85,14 @@ commands to run. They judge by watching.
 ## 10. Fixed tools
 - **Voice:** ElevenLabs, model v4, with the user's key.
 - **Editing:** HyperFrames, in the browser Studio, not the desktop app.
-- **Downloads:** yt-dlp.
+- **Downloads:** yt-dlp, always, for every meme, meme sound and clip of another game. Write down
+  the source and the licence.
+- **Game footage:** Blender, rendered without opening it. Not the Nilo MCP: the user stopped
+  that in episode 02. The game is still shown as a Nilo web game, drawn in the edit.
 - **Bend it:** only when the user names something else.
 
-*Asked: every video so far.*
+*Asked: every video so far; episode 02 ("just go to Blender", "no more Nilo MCP", and always
+yt-dlp for all the needed memes).*
 
 ---
 

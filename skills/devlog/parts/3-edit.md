@@ -48,18 +48,86 @@ default because it matches the duck's blue.
 - **Explainer graphic:** same blue background; real cover art as tiles; things slam, knock and
   crush in 6–10 frames with motion blur; the one number that matters is huge.
 - **Comment avalanche:** real comment screenshots stacking faster and faster until the screen is full.
+- **Browser window and browser bar (the game is a web game on nilo.io):** the first game shot
+  opens inside a browser window that punches in to full screen, then a thin address bar stays
+  on every game shot. Copy both from episode 02 (`#b-chrome` in `index.html`, `#web-bar` in
+  `compositions/hud.html`). How to get
+  the address and logo right: `parts/1-footage.md`, section 4. Hide the bar under a full-screen
+  meme and under the end card.
+- **End card:** about 1 s after the last word, with the vine boom, then stop. The user cut a
+  longer ending in episode 02 (rule 2).
 
 ## 6. Memes
 
-2–4 per video, each replacing a sentence, about one beat long. Take templates from
-`assets/memes/originals/`; fetch new ones only from games the audience knows. Crop to vertical and
-drop captions, labels and HUD while the meme is up.
+Start with 2–4 per video, each replacing a sentence, about one beat long. Add more when the user
+asks (rule 7). Episode 02 has five: Victory Royale, Roblox oof, Metal Gear "!", YOU DIED and the
+vine boom. Take templates from `assets/memes/originals/`; download new ones with yt-dlp
+(`parts/2-audio.md`, section 2), only from games the audience knows.
+
+Two ways to show one:
+
+- **Full screen** (YOU DIED): the meme replaces the picture. Crop to vertical and drop captions,
+  labels, HUD and browser bar while it is up. Use it for the biggest joke.
+- **On top of the game** (Victory Royale banner, Metal Gear "!"): the game keeps playing under
+  it and the caption stays. Lighter, so several fit in one video. It needs a transparent
+  picture, made from a green-screen upload.
+
+Spread them out: one per story beat, not two inside the same second. Each needs its own sound
+on the same frame.
+
+**Make a green-screen meme transparent**
+
+```sh
+# 1. Read the real green from a corner. It is rarely pure 00ff00.
+ffmpeg -v error -ss 1.5 -i meme.mp4 -frames:v 1 -vf "crop=8:8:10:10,scale=1:1" -f rawvideo -pix_fmt rgb24 - | xxd -p
+
+# 2a. A moving meme: crop to the meme, key, and write a WebM with alpha.
+ffmpeg -ss 1.2 -t 1.5 -i meme.mp4 -an \
+  -vf "crop=900:390:520:40,chromakey=0x00ff01:0.17:0.07,despill=type=green:mix=0.6,fps=30,format=yuva420p" \
+  -c:v libvpx-vp9 -pix_fmt yuva420p -b:v 0 -crf 22 -auto-alt-ref 0 meme.webm
+
+# 2b. A still: one frame as a PNG.
+ffmpeg -ss 0.5 -i meme.mp4 -frames:v 1 -vf "crop=260:640:510:40,chromakey=0x00d700:0.20:0.06,despill=type=green,format=rgba" meme.png
+
+# 3. Look at the key on white and on black before using it.
+ffmpeg -y -c:v libvpx-vp9 -i meme.webm -filter_complex "color=white:s=900x390[w];color=black:s=900x390[b];[0:v]split[a][c];[w][a]overlay=shortest=1[t];[b][c]overlay=shortest=1[u];[t][u]vstack" -ss 0.6 -frames:v 1 key-check.png
+```
+
+- `-auto-alt-ref 0` is needed, or the alpha is lost. `-c:v libvpx-vp9` **before** `-i` is needed
+  to read the alpha back; the default decoder drops it.
+- `ffprobe` shows a keyed WebM as `yuv420p` with `alpha_mode=1`. That is correct.
+- Green fringe: raise the first chromakey number a little. Holes in the meme: lower it.
+- Speed a slow meme up (`setpts=PTS/1.35`) so it fits one beat.
+- A still on a busy game shot needs an outline to read. The Metal Gear "!" has a white and a
+  black one.
+
+In HyperFrames the WebM is a normal timed clip. Give it its own wrapper, time the video and
+animate the wrapper:
+
+```html
+<div id="vr-wrap" data-layout-allow-overflow>
+  <video id="meme-vr" class="clip" src="assets/memes/victory-royale.webm" data-start="8.0" data-duration="1.07" data-track-index="1" muted playsinline></video>
+</div>
+```
+
+The transparent WebM renders correctly: checked in the final file of episode 02.
 
 ## 7. Check, show, render
 
-1. Run the HyperFrames `check` and fix every error. Note the warnings you keep and why.
-2. Compare frames with `references/screenshots/`, fix, and compare again (rule 4).
-3. Go through `RULES.md` and the checklist in `SKILL.md`.
-4. Open the preview for the user and give the link.
-5. Render to `renders/`, measure the loudness, and watch the result as contact sheets.
-6. Write `REVIEW.md`: what changed, what was measured, what was only looked at, what nobody checked.
+1. Run the HyperFrames `check` and fix every error. It takes over two minutes on a full episode:
+   run it in the background and keep working. Note the warnings you keep and why. Expected in
+   this style: `outside_safe_zone` for the browser bar and HUD, which sit at the top on purpose,
+   and `line_unread` for a one-second end card.
+2. Snapshot every moment you changed and look at the frames. A passing check doesn't show how
+   it looks.
+3. Compare frames with `references/screenshots/`, fix, and compare again (rule 4).
+4. Go through `RULES.md` and the checklist in `SKILL.md`.
+5. Open the preview for the user and give the link.
+6. Anything new to the project (a transparent video, a new overlay, a new font): make a draft
+   render first and pull frames from the file. The snapshot is not the render.
+7. Render to `renders/` under a **new file name** (`-v2`, `-v3`). Never overwrite a render the
+   user has seen.
+8. Measure the loudness, run `scripts/mixcheck.py` (`parts/2-audio.md`, section 5), and watch
+   the result as contact sheets:
+   `ffmpeg -i render.mp4 -vf "fps=4,scale=180:-1,tile=13x4" sheet_%d.png`
+9. Write `REVIEW.md`: what changed, what was measured, what was only looked at, what nobody checked.

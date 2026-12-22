@@ -39,24 +39,57 @@ ffmpeg -i kevin.mp3 -af "highpass=f=80,acompressor=threshold=-22dB:ratio=4:attac
 
 ## 2. Meme sounds
 
-A meme sound replaces a sentence. Use 2–4 a video, each on a joke.
+A meme sound replaces a sentence. Start with 2–4 a video, each on a joke. Go higher when the user
+asks: episode 02 ended with five after "add more memes".
 
 | Sound | Use it for | File |
 |---|---|---|
 | Vine boom | An unexpected statement, a burn, the end card | episodes 01 and 02, `vine-boom.mp3` |
 | YOU DIED sting | Failing, a level that is too hard | `assets/memes/originals/dark-souls-you-died_*` |
 | Among Us reveal | Someone is not what they seem | `assets/memes/originals/among-us-*` |
-| Victory Royale | A win, or a fake win | `assets/memes/originals/fortnite-victory-royale_*` |
+| Victory Royale | A win, or a fake win | `assets/memes/originals/fortnite-victory-royale_*` (the fanfare is in the green-screen clip) |
+| Metal Gear alert "!" | Being spotted, danger arriving | `assets/memes/originals/metal-gear-alert_*` |
+| Roblox "oof" | Something small gets hurt | `assets/memes/originals/roblox-oof_sound.mp3` |
 | Slap | A comment that hurts | `assets/memes/originals/oscars-slap_*` |
 | Duck squeak | The duck appears or reacts | episode 02, `duck-squeak.mp3` |
 | Splat, boing, growl, horror hit | Something is squashed, jumps, threatens, turns scary | episode 02, `assets/sfx/` |
+| Squish, giant step, stomp boom | Something is stepped on by something huge | episode 02, `assets/sfx/` |
 
 - Put the **loudest moment** of the sound on the frame of the hit, not the start of the file.
+  Find it with `python3 scripts/loudest.py <file>`. Then
+  `data-start = hit time − (loudest moment − data-media-start)`. Example: the Victory Royale
+  fanfare is loudest 1.75 s into its clip, so playing it from 1.08 s at 8.0 s puts the peak at
+  8.67 s, on the "#1".
 - Pair it with a picture change: a snap zoom, a cut or a shake.
 - Use the game's own sting when its screen is the meme.
 - Trim the tail so it doesn't sit under the next words.
 - Never use the same meme sound twice for the same joke.
-- For a new one: check earlier episodes, then `media-use`, then yt-dlp. Note the source and licence.
+- For a new one: check earlier episodes and `assets/memes/originals/`, then download it with
+  yt-dlp (rule 10). `media-use` is for plain effects such as whooshes and clicks.
+
+**Download a meme or a meme sound with yt-dlp.** Search first, pick a short clean upload, then
+download it into its own empty folder:
+
+```sh
+yt-dlp --ignore-config --flat-playlist --print "%(id)s | %(duration)s | %(title)s | %(channel)s" "ytsearch8:metal gear alert sound effect"
+yt-dlp --ignore-config --no-playlist -q -f bestaudio -x --audio-format wav -o "dl/<id>/a.%(ext)s" \
+  --print-to-file "%(id)s | %(title)s | %(channel)s | %(webpage_url)s | %(license)s" dl/<id>/info.txt "https://www.youtube.com/watch?v=<id>"
+```
+
+- Keep the search words about the meme only. Nothing about the user or the project.
+- Drop `-x --audio-format wav` and use `-f "bv*[height<=1080]+ba/b"` when you need the picture too.
+- A green-screen upload is the best find for a picture meme: it can sit on top of the game
+  (`parts/3-edit.md`, section 6).
+- `%(license)s` is empty for the standard YouTube licence, which gives no permission to reuse.
+
+**Credit every download.** In the episode's `.media/audio/sfx/CREDITS.md`, write the file, the
+part you cut, the title, the channel, the link and the licence.
+
+- CC BY: the credit has to appear wherever the video is posted. Tell the user.
+- No stated licence, or another game's own sound or screen: tell the user, and keep the file out
+  of the public repo (check `.gitignore` covers it before anyone commits).
+- Add the template to `assets/memes/originals/` and a row to `assets/memes/README.md`, so the next
+  episode doesn't download it again.
 
 Take the sound out of a meme video:
 
@@ -88,5 +121,11 @@ Trim each file to start on the sound and peak at about −3 dB, so volumes in th
 - Whole video: −14 to −17 LUFS, peak under −1 dB. Measure it with
   `ffmpeg -i render.mp4 -af ebur128=peak=true -f null -`.
 - Starting volumes from episode 02: voice 1, music 0.34, whoosh 0.3–0.4, thud 0.16, splat 0.4,
-  vine boom 0.45, sting 0.7.
+  vine boom 0.45, YOU DIED sting 0.7, squish 1.25, stomp boom 0.7, giant step 0.3.
+- A meme sound **under spoken words** sits much lower than one in a gap: Victory Royale fanfare
+  0.32, Metal Gear alert 0.34, Roblox oof 0.24, growl 0.14. One that plays in silence can be loud.
+- Check the words stay on top: `python3 scripts/mixcheck.py <project folder> <render.mp4>`. It
+  rebuilds the voice from the project, compares it with everything else every 0.1 s, and lists
+  where the rest comes within 3 dB of the voice. Lower those sounds, unless the spot is a gap
+  between words or a hit the viewer is meant to feel.
 - You can measure sound but not hear it. Say so, and ask the user to listen.

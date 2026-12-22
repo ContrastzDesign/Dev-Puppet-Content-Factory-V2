@@ -28,6 +28,15 @@ examples/*/devlog-video/.media/audio/bgm/
 examples/01-card-game/devlog-video/assets/footage/flat-cards-*.mp4
 examples/02-exploding-duck/devlog-video/assets/memes/
 
+# Sounds downloaded for example 02 with no stated reuse licence.
+# Sources are in its .media/audio/sfx/CREDITS.md.
+examples/02-exploding-duck/devlog-video/assets/sfx/giant-step.mp3
+examples/02-exploding-duck/devlog-video/assets/sfx/stomp-boom.mp3
+examples/02-exploding-duck/devlog-video/assets/sfx/mgs-alert.mp3
+examples/02-exploding-duck/devlog-video/assets/sfx/roblox-oof.mp3
+examples/02-exploding-duck/devlog-video/.media/audio/sfx/yt_h9z8tocA5AQ.mp3
+examples/02-exploding-duck/devlog-video/.media/audio/sfx/yt_nKI__J_Vkas.mp3
+
 # Kept out because the repo is public: frames from other creators' videos, and renders
 # that contain copyrighted music and memes.
 skills/devlog/references/screenshots/

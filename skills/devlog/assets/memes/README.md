@@ -20,6 +20,23 @@ Identifications were made by eye from frames. Nothing was checked by ear.
 | `fortnite-victory-royale_green-screen.mp4` (4.5 s) | Fortnite "#1 Victory Royale" banner on green | v2 32.7 s | https://www.youtube.com/watch?v=mX7QXdRk7iI | High |
 | `crazy-cattle-3d_gameplay-NOT-same-footage.mp4` (14.2 s) | Crazy Cattle 3D gameplay. **Same game, different footage** from the short, landscape not vertical | v2 18.6–22.9 s | https://www.youtube.com/watch?v=Q141PhG166o | High that it is the same game; it is a stand-in, not the original clip |
 
+## Added for episode 02 (Exploding Duck)
+
+Downloaded with yt-dlp or cut from the clips above. Ready to drop into an edit. None of them has
+a stated reuse licence (standard YouTube licence, and each is another game's own picture or
+sound), so they stay out of the public repo like the rest of this folder. The loudest moments
+were measured with `scripts/loudest.py`. Nothing was checked by ear.
+
+| File in `originals/` | What it is | Made from | Notes |
+|---|---|---|---|
+| `fortnite-victory-royale_keyed-alpha.webm` (1.1 s, 900×390) | The "#1 Victory Royale" banner with the green removed. VP9 with alpha, sits on top of a game shot | `fortnite-victory-royale_green-screen.mp4`, 1.2–2.7 s, cropped, keyed, sped up 1.35× | The fanfare is in the green-screen clip: it starts at 0.45 s and is loudest at 1.75 s. Episode 02 plays it from 1.08 s |
+| `metal-gear-alert_green-screen.mp4` (2.1 s, 1280×720) | Metal Gear Solid "!" alert on green, with the alert sound | https://www.youtube.com/watch?v=WQ-8AmuImYE ("Metal Gear "Exclamation Mark" \| Green Screen" by Foruku) | High. Its green is `00d700`, not pure green |
+| `metal-gear-alert_keyed.png` (320×700) | The "!" alone, transparent, with a white and a black outline added so it reads on a busy shot | One frame of the clip above | The outline is ours, not part of the original |
+| `metal-gear-alert_sound.mp3` (1.25 s) | The alert sound | The clip above, 0.32–1.57 s | Loudest 0.20 s in |
+| `roblox-oof_sound.mp3` (0.42 s) | Roblox death sound, "oof" | https://www.youtube.com/watch?v=3w-2gUSus34 ("Roblox Death Sound (Oof) - Sound Effect (HD)" by Gaming Sound FX), 0.55–0.97 s, lowered 3 dB | Loudest 0.15 s in. Roblox replaced this sound in the game in 2022; the old one is still the meme |
+
+How the green was removed: `parts/3-edit.md`, section 6.
+
 ## Clips from the reference videos
 
 | File in `from-reference/` | What it is | Stock meme? | Clean original |

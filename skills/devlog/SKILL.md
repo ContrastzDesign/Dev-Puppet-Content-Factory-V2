@@ -13,10 +13,10 @@ shorts (Michael Rivera, Goofi, Vedinad ×2); the host is the armoured rubber duc
 | File | What it covers | When |
 |---|---|---|
 | `RULES.md` | Feedback the user has given more than once | Always, before anything else |
-| `LIBRARY.md` | 3D items and footage that already exist | Before making any picture |
-| `parts/1-footage.md` | Shot list, Blender scenes, the duck, other footage | Making or finding any picture |
-| `parts/2-audio.md` | ElevenLabs voice, then meme sounds, effects, music, mix | Making or finding any sound |
-| `parts/3-edit.md` | Putting it together in HyperFrames: cuts, captions, cards, memes | Editing |
+| `LIBRARY.md` | 3D items, footage, overlays and memes that already exist | Before making any picture |
+| `parts/1-footage.md` | Shot list, Blender scenes, Forma, the web-game look, VFX, the duck | Making or finding any picture |
+| `parts/2-audio.md` | ElevenLabs voice, then meme sounds (yt-dlp), effects, music, mix | Making or finding any sound |
+| `parts/3-edit.md` | Putting it together in HyperFrames: cuts, captions, cards, memes, render | Editing |
 | `references/style-analysis.md` | The full style breakdown. Sections 1 and 5 are the short version | Before every edit |
 
 If a part disagrees with `RULES.md`, `RULES.md` wins. What the user says now beats both.
@@ -34,8 +34,8 @@ If a part disagrees with `RULES.md`, `RULES.md` wins. What the user says now bea
    timings set how long each shot must be. Then make or find a picture for every line.
 2. **Audio** (`parts/2-audio.md`). Voice, meme sounds, effects, music.
 3. **Edit** (`parts/3-edit.md`). Assemble in HyperFrames, check, render.
-4. **Save for next time.** Feedback: "Adding a rule" in `RULES.md`. New 3D items and clips:
-   "After each episode" in `LIBRARY.md`.
+4. **Save for next time.** Feedback: "Adding a rule" in `RULES.md`. New 3D items, clips,
+   overlays and meme templates: "After each episode" in `LIBRARY.md`.
 
 ## What is in this folder
 
@@ -47,6 +47,8 @@ If a part disagrees with `RULES.md`, `RULES.md` wins. What the user says now bea
 | `assets/memes/originals/` | Clean meme templates. `assets/memes/README.md` lists source and confidence. |
 | `assets/memes/from-reference/` | 39 clips cut from the reference shorts — study timing, do not publish. |
 | `scripts/tts.py` | ElevenLabs voice with word timings. |
+| `scripts/loudest.py` | Finds the loudest moment of a sound, so its hit lands on the right frame. |
+| `scripts/mixcheck.py` | Compares the voice with everything else in a render and lists where the words get covered. |
 | `../../examples/NN-name/` | In the repo, next to `skills/`. One folder per episode: `Script/`, `Raw Recordings/`, Blender scripts, the HyperFrames project. |
 
 The meme clips are not in the GitHub repo. If those folders are missing, get the templates from
@@ -59,9 +61,11 @@ the sources in `assets/memes/README.md`.
 - [ ] Hook comment on screen in the first frame
 - [ ] Average shot 1.1–1.6 s; exactly one long hold
 - [ ] Every named thing shown when named
+- [ ] Game shots read as a web game on nilo.io: browser bar, an address in the real format, HUD
 - [ ] Silence before the reversal; at most one music drop
 - [ ] Duck unchanged from the locked look
-- [ ] New 3D items and clips added to `LIBRARY.md`
+- [ ] Every downloaded meme and sound credited, with its licence, in the episode's `CREDITS.md`
+- [ ] New 3D items, clips and meme templates added to `LIBRARY.md`
 - [ ] No reference creators' footage, captions or voices in the output
 - [ ] Watched the render start to finish (or said plainly that you could not)
 - [ ] Told the user nobody has listened to the mix, if that is the case
