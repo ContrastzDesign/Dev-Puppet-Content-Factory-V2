@@ -4,7 +4,7 @@ from mathutils import Vector, Euler, Matrix, noise
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-SKILL = os.path.join(REPO, "skills", "roman-duck-video")
+SKILL = os.path.join(REPO, "skills", "devlog")
 DUCK = os.path.join(SKILL, "assets", "duck-character", "duck-character.blend")
 HALL = os.path.join(SKILL, "assets", "3d", "dungeon-hall.blend")
 WIZ = os.path.join(SKILL, "assets", "3d", "skeleton-wizard.glb")

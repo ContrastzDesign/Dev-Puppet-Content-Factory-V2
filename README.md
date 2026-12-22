@@ -6,7 +6,7 @@ style, plus the episodes made while building it.
 ## Layout
 
 ```
-skills/roman-duck-video/     the skill
+skills/devlog/               the skill
   SKILL.md                   start here: workflow and final checklist
   LIBRARY.md                 3D items and footage to reuse
   assets/3d/                 the reusable 3D items
@@ -32,10 +32,10 @@ From the root of this repo:
 
 ```sh
 mkdir -p ~/.claude/skills
-ln -s "$PWD/skills/roman-duck-video" ~/.claude/skills/roman-duck-video
+ln -s "$PWD/skills/devlog" ~/.claude/skills/devlog
 ```
 
-Then ask Claude Code for a Roman Duck episode, or type `/roman-duck-video`.
+Then ask Claude Code for a dev-log episode, or type `/devlog`.
 
 You also need the HyperFrames skills, Node.js, ffmpeg, Blender (duck renders and expressions)
 and an ElevenLabs API key (voiceover) in `ELEVENLABS_API_KEY`. Never commit the key.

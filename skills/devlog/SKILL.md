@@ -1,9 +1,9 @@
 ---
-name: roman-duck-video
+name: devlog
 description: Edit a Roman Duck channel video — a 25–50 s vertical game dev-log short in the channel's locked style (fake-comment hook, 1–3 word captions, one-beat memes, armoured-duck host). Use when given a script or topic for a Roman Duck episode, or asked to cut, caption, meme, or sound-design one.
 ---
 
-# Roman Duck video skill
+# Devlog skill (Roman Duck channel)
 
 Turns a script into a finished 9:16 dev-log short. The style is copied from four reference
 shorts (Michael Rivera, Goofi, Vedinad ×2); the host is the armoured rubber duck.
