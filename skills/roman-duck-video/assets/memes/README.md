@@ -1,0 +1,78 @@
+# Meme folder
+
+- `from-reference/` — every meme moment cut straight out of the four reference shorts (h264 + aac, 608×1080, creator's captions and voice still on them). File name = `<video>_<start time>s_<meme>.mp4`.
+- `originals/` — clean standalone versions found on YouTube, without the creator's captions. Only 4 memes in these videos are stock templates; everything else was built by the creators, so there is nothing clean to download for it.
+
+Videos: v1 = ohTkYnuunXc (parry), v2 = kGZHvxYwfLM (Among Us), v3 = QehSvrRwvPY (launch), v4 = x4_RVFb7EPM (cooked).
+
+Identifications were made by eye from frames. Nothing was checked by ear.
+
+## Originals (clean)
+
+| File in `originals/` | Meme | Used in | Source | How sure |
+|---|---|---|---|---|
+| `dark-souls-you-died_black-bg.mp4` (9.7 s) | Dark Souls "YOU DIED" death screen, with sound | v1 4.9 s | https://www.youtube.com/watch?v=-ZGlaAxB7nI | High. The short shows thinner red text on pure black with no dark band, so the creator probably retyped it rather than using this clip |
+| `dark-souls-you-died_green-screen.mp4` (7.2 s) | Same, on green for keying | v1 4.9 s | https://www.youtube.com/watch?v=sKJ5XI7SK9c | High |
+| `oscars-slap_wide-shot.mp4` (7.9 s) | 2022 Oscars slap, wide stage shot (same camera angle the short uses) | v2 4.0 s | https://www.youtube.com/watch?v=myjEoDypUD8 (trimmed 36.1–44.0 s) | High. Has a "Clip courtesy A.M.P.A.S." line and a channel logo burned in |
+| `among-us-impostor-reveal_caps-style.mp4` (4.2 s) | Among Us role reveal, all-caps "IMPOSTOR" with red glow — the style the short copies | v2 24.8 s | https://www.youtube.com/watch?v=m24Yir3WCSc (trimmed 24.4–28.6 s) | High on the meme. The clip is a fan-made template, not a game capture |
+| `among-us-impostor-reveal_alt-style.mp4` (5.9 s) | Same reveal, older lower-case "Impostor" style | v2 24.8 s | https://www.youtube.com/watch?v=AOeab2D0axU | High on the meme; this style is not the one in the short |
+| `among-us-role-reveal_sound-only.mp4` (4.5 s) | The role-reveal sound (picture is just a speaker icon) | v2 24.8 s | https://www.youtube.com/watch?v=ekL881PJMjI | Medium — not confirmed by ear that the short uses this sound |
+| `fortnite-victory-royale_green-screen.mp4` (4.5 s) | Fortnite "#1 Victory Royale" banner on green | v2 32.7 s | https://www.youtube.com/watch?v=mX7QXdRk7iI | High |
+| `crazy-cattle-3d_gameplay-NOT-same-footage.mp4` (14.2 s) | Crazy Cattle 3D gameplay. **Same game, different footage** from the short, landscape not vertical | v2 18.6–22.9 s | https://www.youtube.com/watch?v=Q141PhG166o | High that it is the same game; it is a stand-in, not the original clip |
+
+## Clips from the reference videos
+
+| File in `from-reference/` | What it is | Stock meme? | Clean original |
+|---|---|---|---|
+| `v1_parry_0.0s_fake-comment-hook.mp4` | Fake YouTube comment "PLEASEEEE add parrying!" | No, creator-made | none |
+| `v1_parry_4.92s_you-died-dark-souls.mp4` | "YOU DIED" on black | Yes | `dark-souls-you-died_*` |
+| `v1_parry_7.375s_nerd-stuff-code-flash.mp4` | Code close-up, "NERD STUFF" | No, creator's own screen | none |
+| `v1_parry_8.083s_datamosh-glitch-transition.mp4` | Half-second pixel-smear glitch between shots (not in style-analysis.md) | Effect, not a template | none |
+| `v1_parry_9.0s_baby-caption.mp4` | "BABY" caption | No | none |
+| `v1_parry_14.4s_juice-escalation.mp4` | Needs juice → more juice → too much juice | No, gameplay | none |
+| `v1_parry_25.42s_outro-comment.mp4` | Comment card returns | No | none |
+| `v2_amongus_0.0s_fake-comment-hook.mp4` | Fake comment with crewmate avatar | No | none |
+| `v2_amongus_1.75s_chat-sheep-stare.mp4` | Sheep stares, "CHAT" | No, own game | none |
+| `v2_amongus_4.0s_oscars-slap.mp4` | Oscars slap with farm photo and crewmate pasted on | Yes | `oscars-slap_wide-shot.mp4` |
+| `v2_amongus_8.3s_goat-simulator-ragdoll.mp4` | Goat Simulator footage | Game footage | not fetched — could not tell which Goat Simulator game it is |
+| `v2_amongus_9.33s_but-it-gets-worse-card.mp4` | Black card, red "WORSE" | No, plain text card | none |
+| `v2_amongus_13.3s_comment-avalanche.mp4` | Pile of "Crazy cattle 3d" comments | No, real comments | none |
+| `v2_amongus_17.4s_search-bar-typing.mp4` | Typing "crazy cattle 3d", game title screen | No, screen recording | none |
+| `v2_amongus_18.63s_crazy-cattle-3d-distracted.mp4` | Playing Crazy Cattle 3D | Game footage | stand-in only |
+| `v2_amongus_21.6s_crazy-cattle-explosion-you-are-dead.mp4` | Sheep explodes, "you are dead" | Game footage (see corrections) | stand-in only |
+| `v2_amongus_24.77s_among-us-impostor-reveal.mp4` | "IMPOSTOR" reveal with sheep | Yes | `among-us-impostor-reveal_*` |
+| `v2_amongus_32.7s_fortnite-victory-royale.mp4` | "#1 Victory Royale" over podium | Yes | `fortnite-victory-royale_green-screen.mp4` |
+| `v2_amongus_34.1s_right-click-delete.mp4` | Right-click menu deletes the banner | No, screen recording | none |
+| `v3_launch_0.0s_fake-comment-hook.mp4` | Fake comment "do NOT release your game today!" | No | none |
+| `v3_launch_8.67s_on-steroids-pitch.mp4` | "Kinda like Vampire Survivors on steroids" | No, gameplay | none |
+| `v3_launch_10.85s_but-big-problem-black-card.mp4` | Black card "BUT WE HAVE A BIG PROBLEM…" | No | none |
+| `v3_launch_12.15s_comment-avalanche.mp4` | Pile of real warning comments | No | none |
+| `v3_launch_14.93s_cover-art-stack.mp4` | Game covers stack up | No, motion graphic | none |
+| `v3_launch_18.08s_censored-fake-out.mp4` | Knight sits down, "…if I was a little b—" | No | none |
+| `v3_launch_23.5s_release-button-boom.mp4` | Steam "Release Now" click, "BOOM!" | No, screen recording | none |
+| `v3_launch_26.11s_special-price-my-friend.mp4` | "Special price for you, my friend… $8.50" | Unsure — a spoken bit; could not check by ear whether it is a sampled sound | none |
+| `v4_cooked_0.0s_fake-comment-hook.mp4` | Fake comment from "calcium" | No | none |
+| `v4_cooked_8.72s_on-crack-pitch.mp4` | "Vampire Survivors but in 3D on crack" | No, gameplay | none |
+| `v4_cooked_11.6s_but-heres-the-problem-black-card.mp4` | Black card "BUT HERE'S THE PROBLEM.." | No | none |
+| `v4_cooked_14.37s_timeline-okay-fine-tilt.mp4` | Silksong lands on the timeline, "OKAY FINE" tilt | No, motion graphic | none |
+| `v4_cooked_17.92s_gets-worse-card.mp4` | Black card "GETS WORSE…" | No | none |
+| `v4_cooked_18.85s_sandwiched-timeline.mp4` | Sandwiched between Borderlands 4 and Dying Light | No | none |
+| `v4_cooked_22.46s_but-it-gets-worse-card.mp4` | Black card "BUT IT GETS WORSE…" | No | none |
+| `v4_cooked_23.7s_cover-crush.mp4` | Dying Light cover crushes the game's cover | No | none |
+| `v4_cooked_26.98s_chat-im-cooked.mp4` | Skeleton in sunglasses, "CHAT.. IM COOKED" | No, the game's own character | none |
+| `v4_cooked_28.55s_wishlist-4000000-vs-80k.mp4` | Steam top wishlists, 4 000 000 then scroll to 80K | No, screen recording | none |
+| `v4_cooked_36.0s_but-im-stupid.mp4` | "BUT I'M STUPID" into "I'm not delaying anything!" | No | none |
+| `v4_cooked_47.0s_brand-commenters-end-card.mp4` | End card with Dying Light / Borderlands 4 as commenters (0.55 s) | No | none |
+
+## Corrections to style-analysis.md
+
+- **v2 22.0 s "low-res explosion + you are dead"** — this is Crazy Cattle 3D's own death (the sheep explodes in that game and the "has been eliminated / remain." text is its HUD), continuing the gameplay shot. It is not a separate stock explosion meme. Fairly sure.
+- **v2 34.4 s "Paint-style context menu"** — it is the Paint 3D right-click menu (Make sticker, Magic select, Make 3D). Sure.
+- **v1 8.1 s** — there is a half-second datamosh glitch transition the analysis does not list.
+- **Timings** — v4 "4 000 000" appears at about 30.5 s and "80K" at 32.0 s (analysis says 31.8); v4 "BUT" lands at 36.5 s and "STUPID" at 37.25 s (analysis says 37.1); v3 "ON STEROIDS" caption is at 10.0 s (analysis says 9.6).
+
+## Not found / not fetched
+
+- Goat Simulator footage — not fetched; which game in the series is unclear.
+- "Special price for you, my friend" — no original; unclear whether it is a stock sound.
+- Everything marked "none" above is creator-made and has no template.

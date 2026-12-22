@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #2e9bff;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #2e9bff;
+      }
+      /* The channel's blue grid; shows behind the hook card, the browser window and above the duck. */
+      #bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: #2e9bff url("assets/img/blue-grid.png") 0 0 / 1080px 1920px no-repeat;
+      }
+      /* Untimed wrapper per shot: punch-ins and shakes move this, never the timed <video>. */
+      .frame {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        transform-origin: 50% 50%;
+        z-index: 1;
+      }
+      .frame video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      #a-frame { transform-origin: 50% 47%; }
+      #b-frame { transform-origin: 50% 80%; }
+      #e-frame { transform-origin: 42% 52%; }
+      #h2-frame { transform-origin: 50% 55%; }
+      #h3-frame { transform-origin: 50% 42%; }
+      #i-frame { transform-origin: 50% 36%; }
+      #j-frame { transform-origin: 50% 47%; }
+      #yd-frame { z-index: 25; opacity: 0; }
+
+      /* Browser window around the first gameplay shot (4.55-5.15): it is a web game. */
+      #b-chrome {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+      }
+      #b-edge {
+        position: absolute;
+        left: -10px;
+        top: -10px;
+        width: 1100px;
+        height: 1940px;
+        border: 10px solid #0b0b0b;
+        box-shadow: 22px 26px 0 #0b0b0b;
+        background: #0b0b0b;
+      }
+      #b-bar {
+        position: absolute;
+        left: -10px;
+        top: -150px;
+        width: 1100px;
+        height: 150px;
+        border: 10px solid #0b0b0b;
+        border-bottom: 0;
+        border-radius: 30px 30px 0 0;
+        background: #e9ebf0;
+        box-shadow: 22px 26px 0 #0b0b0b;
+      }
+      .b-dot {
+        position: absolute;
+        top: 52px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 4px solid #0b0b0b;
+      }
+      #b-url {
+        position: absolute;
+        left: 230px;
+        top: 26px;
+        width: 640px;
+        height: 88px;
+        border-radius: 44px;
+        border: 5px solid #0b0b0b;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        font-family: Roboto;
+        font-weight: 700;
+        font-size: 50px;
+        line-height: 1;
+        letter-spacing: -1px;
+        color: #0b0b0b;
+        white-space: nowrap;
+      }
+      #b-url svg {
+        width: 44px;
+        height: 44px;
+        fill: #0b0b0b;
+        flex: none;
+      }
+      #flash {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        background: #ffffff;
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0.0"
+      data-duration="26.2"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="bg" data-layout-ignore></div>
+
+      <!-- ── V1: footage, back to back. Everything is rendered in Blender (duck .blend, DND hallway, Wizard skelly). ── -->
+
+      <!-- A · the duck answers the comment. Sits 120 px (one grid cell) low so the card fits above it. -->
+      <div id="a-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-a" class="clip" src="assets/footage/duck-a.mp4" data-start="2.1" data-duration="2.45" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- B · "I'm building a game called": follow-cam gameplay in a browser window that punches to full screen -->
+      <div id="b-frame" class="frame" data-layout-allow-overflow>
+        <div id="b-chrome" data-layout-ignore>
+          <div id="b-edge"></div>
+          <div id="b-bar">
+            <div class="b-dot" style="left: 40px; background: #ff5f57"></div>
+            <div class="b-dot" style="left: 92px; background: #febc2e"></div>
+            <div class="b-dot" style="left: 144px; background: #28c840"></div>
+            <div id="b-url">
+              <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" /></svg>
+              <span>explodingduck.io</span>
+            </div>
+          </div>
+        </div>
+        <video id="shot-b" class="clip" src="assets/footage/walk.mp4" data-start="4.55" data-duration="1.3" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- C · "Exploding Duck": surrounded, it blows up at 6.18 -->
+      <div id="c-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-c" class="clip" src="assets/footage/explode.mp4" data-start="5.85" data-duration="1.1" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- D1 · "Your goal is to make it": crane up the path to the nest marker -->
+      <div id="d1-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-d1" class="clip" src="assets/footage/path.mp4" data-start="6.95" data-duration="1.05" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- D2 · "back to your nest" -->
+      <div id="d2-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-d2" class="clip" src="assets/footage/nest.mp4" data-start="8.0" data-duration="1.07" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- E · "without harming your eggs": one egg is shot and breaks at 9.70 -->
+      <div id="e-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-e" class="clip" src="assets/footage/eggs.mp4" data-start="9.07" data-duration="1.58" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- F · black card 10.65-11.92 (compositions/blackcard.html) -->
+
+      <!-- G · "you're going to encounter": the horde chases the duck at the camera -->
+      <div id="g-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-g" class="clip" src="assets/footage/horde.mp4" data-start="11.92" data-duration="1.05" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- H1-H4 · the boss hall (user's DND hallway): walk in, front view, the gate, the "tutorial" -->
+      <div id="h1-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-h1" class="clip" src="assets/footage/enter.mp4" data-start="12.97" data-duration="1.08" data-track-index="0" muted playsinline></video>
+      </div>
+      <div id="h2-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-h2" class="clip" src="assets/footage/front.mp4" data-start="14.05" data-duration="1.5" data-track-index="0" muted playsinline></video>
+      </div>
+      <div id="h3-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-h3" class="clip" src="assets/footage/scary.mp4" data-start="15.55" data-duration="0.95" data-track-index="0" muted playsinline></video>
+      </div>
+      <!-- H4 runs 0.1 s past the cut so the death screen dims over its last frames -->
+      <div id="h4-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-h4" class="clip" src="assets/footage/tutorial.mp4" data-start="16.5" data-duration="1.0" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- MEME · Dark Souls YOU DIED (assets/memes/originals), re-framed to 9:16; its sting is a separate clip -->
+      <div id="yd-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-yd" class="clip" src="assets/memes/you-died.mp4" data-start="17.4" data-duration="1.3" data-track-index="1" muted playsinline></video>
+      </div>
+
+      <!-- I · the hold: the skeleton wizard (user's Wizard skelly) charges a ball and throws it at the camera -->
+      <div id="i-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-i" class="clip" src="assets/footage/wizard.mp4" data-start="18.7" data-duration="2.95" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- J · a silent 0.35 s beat, then the duck asks the question; the end card lands on it at 24.05 -->
+      <div id="j-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-j" class="clip" src="assets/footage/duck-j.mp4" data-start="21.65" data-duration="4.55" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <div id="flash" data-layout-ignore></div>
+
+      <!-- ── Graphics ── -->
+      <div id="hud" data-composition-id="hud" data-composition-src="compositions/hud.html" data-start="0.0" data-duration="26.2" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <div id="labels" data-composition-id="labels" data-composition-src="compositions/labels.html" data-start="0.0" data-duration="26.2" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 12"></div>
+      <div id="blackcard" data-composition-id="blackcard" data-composition-src="compositions/blackcard.html" data-start="10.65" data-duration="1.27" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 14"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="4.55" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 15"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="23.85" data-duration="2.35" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 15"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0.0" data-duration="26.2" data-track-index="5" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 20"></div>
+
+      <!-- ── Voice: ElevenLabs. The comment is a cartoon voice; the narrator is Kevin, cut per sentence with the breaths out. ── -->
+      <audio id="vo-comment" class="clip" src="assets/voice/comment.wav" data-start="0.05" data-duration="2.3" data-track-index="6" data-volume="1.3" data-fade-out="0.08"></audio>
+      <audio id="vo-1" class="clip" src="assets/voice/kevin.wav" data-start="2.15" data-duration="0.8" data-media-start="0.02" data-track-index="7" data-volume="1" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-2" class="clip" src="assets/voice/kevin.wav" data-start="3.0" data-duration="1.5" data-media-start="0.98" data-track-index="7" data-volume="1" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-3" class="clip" src="assets/voice/kevin.wav" data-start="4.55" data-duration="2.32" data-media-start="2.98" data-track-index="7" data-volume="1" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-4" class="clip" src="assets/voice/kevin.wav" data-start="6.95" data-duration="2.08" data-media-start="5.6" data-track-index="7" data-volume="1" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-5" class="clip" src="assets/voice/kevin.wav" data-start="9.07" data-duration="1.45" data-media-start="7.82" data-track-index="7" data-volume="1" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-6" class="clip" src="assets/voice/kevin.wav" data-start="10.65" data-duration="2.24" data-media-start="9.61" data-track-index="7" data-volume="1" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-7" class="clip" src="assets/voice/kevin.wav" data-start="12.97" data-duration="4.4" data-media-start="12.3" data-track-index="7" data-volume="1" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-8" class="clip" src="assets/voice/kevin.wav" data-start="18.7" data-duration="1.96" data-media-start="17.14" data-track-index="7" data-volume="1" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-9" class="clip" src="assets/voice/kevin.wav" data-start="22.0" data-duration="2.06" data-media-start="19.44" data-track-index="7" data-volume="1" data-fade-in="0.01" data-fade-out="0.04"></audio>
+
+      <!-- ── Music: the channel bed from episode 1 ("Runaway" instrumental). Its beat drops 2.78 s in; starting 0.68 s in
+           puts the drop on the duck's entrance (2.10). Out for YOU DIED, low under the hold, silent 0.4 s before the
+           punchline and under it, back on the end card. ── -->
+      <audio id="bgm-1" class="clip" src="assets/music/runaway.mp3" data-start="0.0" data-duration="17.4" data-media-start="0.68" data-track-index="8" data-volume="0.34" data-fade-out="0.05"></audio>
+      <audio id="bgm-2" class="clip" src="assets/music/runaway.mp3" data-start="18.7" data-duration="2.55" data-media-start="19.38" data-track-index="8" data-volume="0.26" data-fade-in="0.2" data-fade-out="0.12"></audio>
+      <audio id="bgm-3" class="clip" src="assets/music/runaway.mp3" data-start="24.05" data-duration="2.15" data-media-start="23.8" data-track-index="8" data-volume="1.3" data-fade-in="0.02" data-fade-out="0.9"></audio>
+
+      <!-- ── Sound effects (lanes 9-11). Sources: episode 1, the HyperFrames library (hf-*), CC0 from Openverse (see .media/audio/sfx/CREDITS.md). ── -->
+      <!-- hook -->
+      <audio id="sfx-card-in" class="clip" src="assets/sfx/whoosh.mp3" data-start="0.0" data-duration="0.57" data-track-index="9" data-volume="0.3"></audio>
+      <audio id="sfx-type-1" class="clip" src="assets/sfx/hf-typing.mp3" data-start="0.12" data-duration="0.68" data-track-index="10" data-volume="1.6"></audio>
+      <audio id="sfx-punch-in" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="1.0" data-duration="0.57" data-track-index="9" data-volume="0.32"></audio>
+      <audio id="sfx-type-2" class="clip" src="assets/sfx/hf-typing.mp3" data-start="1.1" data-duration="0.62" data-media-start="0.3" data-track-index="10" data-volume="1.6"></audio>
+      <audio id="sfx-shrink" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="1.86" data-duration="0.66" data-track-index="9" data-volume="0.32"></audio>
+      <audio id="sfx-duck-pop" class="clip" src="assets/sfx/pop.mp3" data-start="2.1" data-duration="0.7" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="sfx-squeak" class="clip" src="assets/sfx/duck-squeak.mp3" data-start="2.2" data-duration="0.6" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="sfx-nudge" class="clip" src="assets/sfx/click.mp3" data-start="3.86" data-duration="0.36" data-track-index="9" data-volume="0.6"></audio>
+      <!-- the game -->
+      <audio id="sfx-window" class="clip" src="assets/sfx/pop.mp3" data-start="4.55" data-duration="0.3" data-track-index="9" data-volume="0.4" data-fade-out="0.05"></audio>
+      <audio id="sfx-zoom" class="clip" src="assets/sfx/whoosh.mp3" data-start="4.85" data-duration="0.57" data-track-index="9" data-volume="0.38"></audio>
+      <audio id="sfx-explosion" class="clip" src="assets/sfx/explosion.mp3" data-start="6.21" data-duration="1.9" data-track-index="9" data-volume="0.5" data-fade-out="0.4"></audio>
+      <audio id="sfx-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="8.0" data-duration="1.07" data-track-index="10" data-volume="0.3" data-fade-out="0.25"></audio>
+      <audio id="sfx-egg-crack" class="clip" src="assets/sfx/egg-crack.mp3" data-start="9.72" data-duration="0.9" data-track-index="9" data-volume="0.65"></audio>
+      <audio id="sfx-splat" class="clip" src="assets/sfx/splat.mp3" data-start="9.76" data-duration="0.45" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="sfx-harming" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="9.73" data-duration="0.9" data-track-index="11" data-volume="0.14" data-fade-out="0.3"></audio>
+      <!-- black card: thud on the cut, a tick per line, thud on the red word -->
+      <audio id="sfx-black-cut" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="10.65" data-duration="0.84" data-track-index="9" data-volume="0.16" data-fade-out="0.3"></audio>
+      <audio id="sfx-tick-1" class="clip" src="assets/sfx/hf-click-soft.mp3" data-start="10.71" data-duration="0.3" data-track-index="10" data-volume="0.55"></audio>
+      <audio id="sfx-tick-2" class="clip" src="assets/sfx/hf-click-soft.mp3" data-start="11.04" data-duration="0.36" data-track-index="10" data-volume="0.55"></audio>
+      <audio id="sfx-monsters" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="11.51" data-duration="1.0" data-track-index="9" data-volume="0.2" data-fade-out="0.4"></audio>
+      <audio id="sfx-growl" class="clip" src="assets/sfx/monster-growl.mp3" data-start="11.92" data-duration="1.05" data-track-index="10" data-volume="0.3" data-fade-out="0.15"></audio>
+      <!-- boss hall -->
+      <audio id="sfx-hall" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="12.97" data-duration="0.66" data-track-index="9" data-volume="0.4"></audio>
+      <audio id="sfx-horror" class="clip" src="assets/sfx/horror-hit.mp3" data-start="15.55" data-duration="1.85" data-track-index="9" data-volume="0.32" data-fade-out="0.12"></audio>
+      <audio id="sfx-scary" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="16.27" data-duration="0.5" data-track-index="10" data-volume="0.16" data-fade-out="0.2"></audio>
+      <audio id="sfx-tutorial" class="clip" src="assets/sfx/hf-chime.mp3" data-start="16.55" data-duration="0.85" data-track-index="11" data-volume="0.65" data-fade-out="0.1"></audio>
+      <audio id="sfx-jump" class="clip" src="assets/sfx/boing.mp3" data-start="16.8" data-duration="0.6" data-track-index="10" data-volume="0.4" data-fade-out="0.05"></audio>
+      <!-- the meme's own sting -->
+      <audio id="sfx-you-died" class="clip" src="assets/memes/you-died-sting.wav" data-start="17.4" data-duration="1.35" data-media-start="0.45" data-track-index="9" data-volume="0.7" data-fade-in="0.02" data-fade-out="0.3"></audio>
+      <!-- the wizard -->
+      <audio id="sfx-boss-in" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="18.9" data-duration="0.9" data-track-index="10" data-volume="0.16" data-fade-out="0.3"></audio>
+      <audio id="sfx-charge" class="clip" src="assets/sfx/magic-charge.mp3" data-start="19.0" data-duration="2.6" data-track-index="11" data-volume="0.32" data-fade-in="0.3" data-fade-out="0.05"></audio>
+      <audio id="sfx-fireball" class="clip" src="assets/sfx/fireball-impact.mp3" data-start="20.96" data-duration="0.82" data-track-index="9" data-volume="0.8" data-fade-out="0.14"></audio>
+      <!-- end card -->
+      <audio id="sfx-slam-in" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="23.82" data-duration="0.26" data-track-index="9" data-volume="0.3" data-fade-out="0.04"></audio>
+      <audio id="sfx-vine-boom" class="clip" src="assets/sfx/vine-boom.mp3" data-start="24.08" data-duration="1.3" data-track-index="9" data-volume="0.45"></audio>
+      <audio id="sfx-bruh" class="clip" src="assets/sfx/pop.mp3" data-start="24.45" data-duration="0.7" data-track-index="10" data-volume="0.45"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const later = (v) => Object.assign({ immediateRender: false }, v);
+      const F = 1 / 30;
+      // Deterministic decaying shake: one offset per frame from a fixed table.
+      const SH = [[1, -0.7], [-0.8, 0.9], [0.6, 0.5], [-0.5, -0.8], [0.4, 0.3], [-0.3, -0.4], [0.2, 0.2], [-0.1, -0.1], [0.1, 0.05]];
+      function shake(sel, t, amp, n, by) {
+        for (let i = 0; i < n; i++) {
+          const k = 1 - i / n;
+          tl.set(sel, { x: SH[i % SH.length][0] * amp * k, y: (by || 0) + SH[i % SH.length][1] * amp * k }, t + i * F);
+        }
+        tl.set(sel, { x: 0, y: by || 0 }, t + n * F);
+      }
+
+      // A · duck sits one grid cell low; snap in on "kinda right"
+      tl.set("#a-frame", { y: 120 }, 0);
+      tl.fromTo("#a-frame", { scale: 1 }, { scale: 1.14, duration: 0.12, ease: "power3.out" }, 3.86);
+
+      // B · browser window pops in tilted, then punches to full screen on "a game called"
+      tl.set("#b-chrome", { opacity: 1 }, 4.55);
+      tl.fromTo("#b-frame", { scale: 0.56, rotation: -2.5 }, { scale: 0.66, rotation: -2.5, duration: 0.16, ease: "back.out(1.8)" }, 4.55);
+      tl.fromTo("#b-frame", { scale: 0.66, rotation: -2.5 }, later({ scale: 1, rotation: 0, duration: 0.3, ease: "power3.inOut" }), 4.85);
+      tl.set("#b-chrome", { opacity: 0 }, 5.2);
+      tl.fromTo("#b-frame", { scale: 1 }, later({ scale: 1.05, duration: 0.65, ease: "none" }), 5.2);
+
+      // C · the explosion (6.18): snap in and shake
+      tl.fromTo("#c-frame", { scale: 1 }, { scale: 1.12, duration: 0.1, ease: "power4.out" }, 6.18);
+      tl.fromTo("#c-frame", { scale: 1.12 }, later({ scale: 1.04, duration: 0.6, ease: "power2.out" }), 6.3);
+      shake("#c-frame", 6.2, 30, 9);
+
+      // D1 / D2 · each cut lands slightly large and settles; snap on "nest"
+      tl.fromTo("#d1-frame", { scale: 1.07 }, { scale: 1, duration: 0.3, ease: "expo.out" }, 6.95);
+      tl.fromTo("#d2-frame", { scale: 1.1 }, { scale: 1, duration: 0.35, ease: "expo.out" }, 8.0);
+      tl.fromTo("#d2-frame", { scale: 1 }, later({ scale: 1.1, duration: 0.1, ease: "power3.out" }), 8.59);
+
+      // E · the egg breaks (9.72): snap in on it and shake
+      tl.fromTo("#e-frame", { scale: 1.06 }, { scale: 1, duration: 0.3, ease: "expo.out" }, 9.07);
+      tl.fromTo("#e-frame", { scale: 1 }, later({ scale: 1.2, duration: 0.09, ease: "power3.out" }), 9.72);
+      tl.fromTo("#e-frame", { scale: 1.2 }, later({ scale: 1.26, duration: 0.8, ease: "none" }), 9.82);
+      shake("#e-frame", 9.73, 18, 6);
+
+      // G · the horde: lands large, then pushes in as they close on the camera
+      tl.fromTo("#g-frame", { scale: 1.14 }, { scale: 1, duration: 0.25, ease: "expo.out" }, 11.92);
+      tl.fromTo("#g-frame", { scale: 1 }, later({ scale: 1.08, duration: 0.8, ease: "power1.in" }), 12.17);
+
+      // H1-H4 · boss hall
+      tl.fromTo("#h1-frame", { scale: 1.08 }, { scale: 1, duration: 0.35, ease: "expo.out" }, 12.97);
+      tl.fromTo("#h2-frame", { scale: 1 }, { scale: 1.1, duration: 1.5, ease: "none" }, 14.05);
+      shake("#h2-frame", 15.23, 7, 9);
+      tl.fromTo("#h3-frame", { scale: 1 }, { scale: 1.18, duration: 0.08, ease: "power3.out" }, 16.26);
+      shake("#h3-frame", 16.27, 16, 6);
+      tl.fromTo("#h4-frame", { scale: 1.07 }, { scale: 1, duration: 0.3, ease: "expo.out" }, 16.5);
+
+      // YOU DIED · the death screen dims in over the frozen game in 3 frames, then creeps in
+      tl.fromTo("#yd-frame", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, 17.4);
+      tl.fromTo("#yd-frame", { scale: 1 }, { scale: 1.08, duration: 1.3, ease: "none" }, 17.4);
+      tl.set("#yd-frame", { opacity: 0 }, 18.7);
+
+      // I · the hold: slow push on the wizard, the frame rattles harder as the ball comes in
+      tl.fromTo("#i-frame", { scale: 1 }, { scale: 1.07, duration: 2.95, ease: "sine.inOut" }, 18.7);
+      for (let i = 0; i < 14; i++) {
+        const a = 2 + i * 1.7;
+        tl.set("#i-frame", { x: SH[i % SH.length][0] * a, y: SH[i % SH.length][1] * a }, 21.17 + i * F);
+      }
+      tl.set("#i-frame", { x: 0, y: 0 }, 21.65);
+
+      // the one white flash: the ball hits the lens, cut to the duck
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 1, duration: 0.034, ease: "none" }, 21.6);
+      tl.to("#flash", { opacity: 0, duration: 0.14, ease: "power1.out" }, 21.667);
+
+      // J · duck, one grid cell low; silent beat, snap on "too hard"; the end card lands at 24.05
+      tl.set("#j-frame", { y: 120 }, 0);
+      tl.fromTo("#j-frame", { scale: 1.14 }, { scale: 1.14, duration: 0.01 }, 21.6);
+      tl.fromTo("#j-frame", { scale: 1.14 }, later({ scale: 1.22, duration: 0.1, ease: "power3.out" }), 22.54);
+      tl.fromTo("#j-frame", { scale: 1.22 }, later({ scale: 1.14, duration: 0.25, ease: "power2.inOut" }), 23.8);
+      shake("#j-frame", 24.05, 34, 7, 120);
+      tl.fromTo("#j-frame", { scale: 1.14 }, later({ scale: 1.2, duration: 1.8, ease: "sine.inOut" }), 24.35);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* Context label: white rounded box, bold black sentence-case phrase, centre y = 347 px (18%). */
+    .lb {
+      position: absolute;
+      left: 0;
+      top: 296px;
+      width: 1080px;
+      height: 102px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .lb-box {
+      height: 102px;
+      padding: 0 28px;
+      border-radius: 16px;
+      background: #ffffff;
+      font-family: Roboto;
+      font-weight: 700;
+      font-size: 62px;
+      line-height: 102px;
+      letter-spacing: -1px;
+      color: #0b0b0b;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="labels" data-width="1080" data-height="1920">
+    <div id="lb1" class="lb"><div class="lb-box">They called me out...</div></div>
+    <div id="lb1b" class="lb"><div class="lb-box">It runs in a browser...</div></div>
+    <div id="lb1c" class="lb"><div class="lb-box">So many monsters...</div></div>
+    <div id="lb2" class="lb"><div class="lb-box">My first boss level...</div></div>
+    <div id="lb3" class="lb"><div class="lb-box">I made it worse...</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function show(sel, start, end, from) {
+      tl.set(sel, { opacity: 1, visibility: "visible" }, start);
+      tl.fromTo(sel, { scale: from }, { scale: 1, duration: 0.12, ease: "back.out(2)" }, start);
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    }
+    show("#lb1", 0, 4.55, 0.9); // hook and the duck's answer
+    show("#lb1b", 4.55, 10.65, 0.5); // the pitch: browser window, goal, eggs
+    show("#lb1c", 11.92, 12.97, 0.5); // the horde
+    show("#lb2", 12.97, 17.5, 0.5); // boss hall
+    show("#lb3", 21.65, 24.05, 0.5); // the duck after the fireball
+    window.__timelines["labels"] = tl;
+  </script>
+</template>

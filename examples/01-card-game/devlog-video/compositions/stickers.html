@@ -1,0 +1,76 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Lilita One";
+      src: url("assets/fonts/LilitaOne-Regular.ttf") format("truetype");
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .stk {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      overflow: visible;
+    }
+    .stk .box {
+      display: inline-block;
+      background: #ffffff;
+      color: #111111;
+      font-family: "Lilita One";
+      font-weight: 400;
+      font-size: 46px;
+      line-height: 1;
+      white-space: nowrap;
+      padding: 16px 26px 13px;
+      border: 4px solid #111111;
+      border-radius: 16px;
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);
+      transform-origin: 0% 100%;
+    }
+    .stk .box.big {
+      font-size: 84px;
+      padding: 14px 30px 9px;
+      border-width: 5px;
+      border-radius: 20px;
+    }
+    .stk .lbl {
+      color: #6b6b6b;
+    }
+  </style>
+  <div id="root" data-composition-id="stickers" data-width="1080" data-height="1920">
+    <div id="stk-day" class="stk clip" data-layout-allow-overflow data-start="0" data-duration="2.78" data-track-index="0">
+      <div id="stk-day-box" class="box big">DEV LOG</div>
+    </div>
+    <div id="stk-prompt" class="stk clip" data-layout-allow-overflow data-start="8.278" data-duration="1.522" data-track-index="0">
+      <div id="stk-prompt-box" class="box"><span class="lbl">prompt:</span> dark souls skeleton wizard</div>
+    </div>
+    <div id="stk-name" class="stk clip" data-layout-allow-overflow data-start="11.12" data-duration="2.03" data-track-index="0">
+      <div id="stk-name-box" class="box"><span class="lbl">name:</span> Mr. Wiz Skilly</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // DEV LOG is already on frame 0 (the thumbnail): tilted, no entrance. It leaves on the cut to black.
+    tl.fromTo("#stk-day-box", { rotation: -4, scale: 1 }, { rotation: -4, scale: 1, duration: 0.01 }, 0);
+
+    // Stickers slap on: scale overshoots, opacity snaps. They leave on their shot's cut.
+    function slap(sel, at, tilt) {
+      tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, at);
+      tl.fromTo(
+        sel,
+        { scale: 0.5, rotation: tilt - 6 },
+        { scale: 1, rotation: tilt, duration: 0.26, ease: "back.out(2.2)" },
+        at,
+      );
+    }
+    slap("#stk-prompt-box", 8.278, -3);
+    slap("#stk-name-box", 11.12, 2.5);
+
+    window.__timelines["stickers"] = tl;
+  </script>
+</template>

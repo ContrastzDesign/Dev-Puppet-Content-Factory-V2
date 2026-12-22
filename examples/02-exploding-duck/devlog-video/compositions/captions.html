@@ -1,0 +1,118 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* One caption line, centre y = 1368 px (71% of 1920), as measured on the reference. */
+    .cap {
+      position: absolute;
+      left: 0;
+      top: 1206px;
+      width: 1080px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: visible;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap .t {
+      font-family: Roboto;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -1px;
+      white-space: nowrap;
+      color: #ffffff;
+      -webkit-text-stroke: 9px #0a0a0a;
+      paint-order: stroke fill;
+      text-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+    }
+    .cap .r {
+      color: #e8253f;
+    }
+    .cap .y {
+      color: #ffd21f;
+    }
+    .cap.punch .t {
+      -webkit-text-stroke: 12px #0a0a0a;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cp0" class="cap" data-cap-start="2.2" data-cap-end="3.05"><span class="t" style="font-size:118px">WELL...</span></div>
+    <div id="cp1" class="cap" data-cap-start="3.13" data-cap-end="3.86"><span class="t" style="font-size:113px">THEY MIGHT BE</span></div>
+    <div id="cp2" class="cap" data-cap-start="3.86" data-cap-end="4.55"><span class="t" style="font-size:118px">KINDA RIGHT</span></div>
+    <div id="cp3" class="cap" data-cap-start="4.6" data-cap-end="5.09"><span class="t" style="font-size:118px">I&#x27;M BUILDING</span></div>
+    <div id="cp4" class="cap" data-cap-start="5.09" data-cap-end="5.9"><span class="t" style="font-size:110px">A GAME CALLED</span></div>
+    <div id="cp5" class="cap" data-cap-start="5.9" data-cap-end="6.95"><span class="t" style="font-size:112px"><span class="y">EXPLODING DUCK</span></span></div>
+    <div id="cp6" class="cap" data-cap-start="7.11" data-cap-end="7.78"><span class="t" style="font-size:118px">YOUR GOAL IS</span></div>
+    <div id="cp7" class="cap" data-cap-start="7.78" data-cap-end="8.26"><span class="t" style="font-size:118px">TO MAKE IT</span></div>
+    <div id="cp8" class="cap" data-cap-start="8.26" data-cap-end="8.59"><span class="t" style="font-size:118px">BACK TO</span></div>
+    <div id="cp9" class="cap" data-cap-start="8.59" data-cap-end="9.2"><span class="t" style="font-size:118px">YOUR <span class="y">NEST</span></span></div>
+    <div id="cp10" class="cap" data-cap-start="9.37" data-cap-end="9.72"><span class="t" style="font-size:118px">WITHOUT</span></div>
+    <div id="cp11" class="cap" data-cap-start="9.72" data-cap-end="10.01"><span class="t" style="font-size:118px"><span class="r">HARMING</span></span></div>
+    <div id="cp12" class="cap" data-cap-start="10.01" data-cap-end="10.65"><span class="t" style="font-size:118px">YOUR EGGS</span></div>
+    <div id="cp13" class="cap" data-cap-start="11.95" data-cap-end="12.3"><span class="t" style="font-size:118px">YOU&#x27;RE GOING</span></div>
+    <div id="cp14" class="cap" data-cap-start="12.3" data-cap-end="12.97"><span class="t" style="font-size:113px">TO ENCOUNTER</span></div>
+    <div id="cp15" class="cap" data-cap-start="13.09" data-cap-end="13.54"><span class="t" style="font-size:118px">THE FIRST</span></div>
+    <div id="cp16" class="cap" data-cap-start="13.54" data-cap-end="14.07"><span class="t" style="font-size:118px">BOSS LEVEL</span></div>
+    <div id="cp17" class="cap" data-cap-start="14.1" data-cap-end="14.8"><span class="t" style="font-size:118px">I WORKED ON</span></div>
+    <div id="cp18" class="cap" data-cap-start="14.8" data-cap-end="15.23"><span class="t" style="font-size:118px">ENDED UP</span></div>
+    <div id="cp19" class="cap" data-cap-start="15.23" data-cap-end="15.62"><span class="t" style="font-size:118px">LOOKING</span></div>
+    <div id="cp20" class="cap" data-cap-start="15.68" data-cap-end="16.26"><span class="t" style="font-size:118px">WAY TOO</span></div>
+    <div id="cp21" class="cap punch" data-cap-start="16.26" data-cap-end="16.53"><span class="t" style="font-size:210px"><span class="r">SCARY</span></span></div>
+    <div id="cp22" class="cap" data-cap-start="16.55" data-cap-end="16.95"><span class="t" style="font-size:118px">FOR THE</span></div>
+    <div id="cp23" class="cap" data-cap-start="16.95" data-cap-end="17.4"><span class="t" style="font-size:118px">TUTORIAL</span></div>
+    <div id="cp24" class="cap" data-cap-start="18.81" data-cap-end="19.21"><span class="t" style="font-size:118px">I ADDED</span></div>
+    <div id="cp25" class="cap" data-cap-start="19.21" data-cap-end="19.84"><span class="t" style="font-size:118px">A SKELETON</span></div>
+    <div id="cp26" class="cap" data-cap-start="19.84" data-cap-end="20.75"><span class="t" style="font-size:118px">WITH <span class="r">POWERS</span></span></div>
+    <div id="cp27" class="cap" data-cap-start="22.13" data-cap-end="22.54"><span class="t" style="font-size:118px">IS THIS</span></div>
+    <div id="cp28" class="cap" data-cap-start="22.54" data-cap-end="23.0"><span class="t" style="font-size:118px">TOO <span class="r">HARD</span></span></div>
+    <div id="cp29" class="cap" data-cap-start="23.0" data-cap-end="23.36"><span class="t" style="font-size:118px">FOR A</span></div>
+    <div id="cp30" class="cap" data-cap-start="23.36" data-cap-end="24.05"><span class="t" style="font-size:99px">TUTORIAL LEVEL?</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Each group: on at its first word, pops tiny -> full in 2.5 frames, hard kill at the next group.
+    function show(sel, start, end, from) {
+      tl.set(sel, { opacity: 1, visibility: "visible" }, start);
+      tl.fromTo(sel, { scale: from || 0.3 }, { scale: 1, duration: 0.085, ease: "back.out(2)" }, start);
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    }
+    show("#cp0", 2.2, 3.05);
+    show("#cp1", 3.13, 3.86);
+    show("#cp2", 3.86, 4.55);
+    show("#cp3", 4.6, 5.09);
+    show("#cp4", 5.09, 5.9);
+    show("#cp5", 5.9, 6.95, 0.22);
+    show("#cp6", 7.11, 7.78);
+    show("#cp7", 7.78, 8.26);
+    show("#cp8", 8.26, 8.59);
+    show("#cp9", 8.59, 9.2);
+    show("#cp10", 9.37, 9.72);
+    show("#cp11", 9.72, 10.01);
+    show("#cp12", 10.01, 10.65);
+    show("#cp13", 11.95, 12.3);
+    show("#cp14", 12.3, 12.97);
+    show("#cp15", 13.09, 13.54);
+    show("#cp16", 13.54, 14.07);
+    show("#cp17", 14.1, 14.8);
+    show("#cp18", 14.8, 15.23);
+    show("#cp19", 15.23, 15.62);
+    show("#cp20", 15.68, 16.26);
+    show("#cp21", 16.26, 16.53, 0.22);
+    show("#cp22", 16.55, 16.95);
+    show("#cp23", 16.95, 17.4);
+    show("#cp24", 18.81, 19.21);
+    show("#cp25", 19.21, 19.84);
+    show("#cp26", 19.84, 20.75);
+    show("#cp27", 22.13, 22.54);
+    show("#cp28", 22.54, 23.0);
+    show("#cp29", 23.0, 23.36);
+    show("#cp30", 23.36, 24.05);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

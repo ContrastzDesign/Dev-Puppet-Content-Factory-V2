@@ -1,0 +1,34 @@
+# System
+.DS_Store
+__pycache__/
+node_modules/
+
+# Secrets
+.env
+*API Key*
+
+# HyperFrames caches and local history (rebuilt automatically)
+.hyperframes/
+.thumbnails/
+.transcode-cache/
+.waveform-cache/
+
+# Too big for GitHub, or leftovers
+examples/*/Raw Recordings/
+examples/*/Downloads/
+examples/*/devlog-video/renders/draft*.mp4
+examples/*/devlog-video/assets/footage/.mp4
+
+# Other people's video and music. Kept on disk, left out of the repo.
+# If the repo is private and you want them in it, delete this block.
+skills/roman-duck-video/assets/memes/from-reference/
+skills/roman-duck-video/assets/memes/originals/
+examples/*/devlog-video/assets/music/
+examples/*/devlog-video/.media/audio/bgm/
+examples/01-card-game/devlog-video/assets/footage/flat-cards-*.mp4
+examples/02-exploding-duck/devlog-video/assets/memes/
+
+# Kept out because the repo is public: frames from other creators' videos, and renders
+# that contain copyrighted music and memes.
+skills/roman-duck-video/references/screenshots/
+examples/*/devlog-video/renders/

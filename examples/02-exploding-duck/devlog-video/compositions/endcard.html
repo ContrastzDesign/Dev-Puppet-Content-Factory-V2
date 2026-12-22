@@ -1,0 +1,152 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Lilita One";
+      src: url("assets/fonts/LilitaOne-Regular.ttf") format("truetype");
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* Same comment card as the hook; it slams onto the duck from above. */
+    #ec-rig {
+      position: absolute;
+      left: 90px;
+      top: 232px;
+      width: 900px;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      visibility: hidden;
+    }
+    #ec-card {
+      background: #ffffff;
+      border: 9px solid #0b0b0b;
+      border-radius: 8px;
+      box-shadow: 14px 16px 0 #0b0b0b;
+      padding: 28px 34px 24px;
+      font-family: Roboto;
+    }
+    .ec-head {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      height: 116px;
+    }
+    .ec-av {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      flex: none;
+      background: #2a2140 url("assets/img/avatar-wizard.png") center / cover no-repeat;
+    }
+    .ec-user {
+      font-weight: 400;
+      font-size: 58px;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      color: #3a3a3a;
+      white-space: nowrap;
+    }
+    .ec-badge {
+      width: 56px;
+      height: 56px;
+      flex: none;
+      margin-left: -6px;
+    }
+    .ec-text {
+      margin-top: 8px;
+      height: 138px;
+      font-weight: 700;
+      font-size: 128px;
+      line-height: 132px;
+      letter-spacing: -5px;
+      color: #0b0b0b;
+      white-space: nowrap;
+    }
+    .ec-actions {
+      margin-top: 14px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-weight: 500;
+      font-size: 34px;
+      line-height: 1;
+      color: #606060;
+      white-space: nowrap;
+    }
+    .ec-actions svg {
+      width: 40px;
+      height: 40px;
+      fill: #606060;
+      flex: none;
+    }
+    .ec-actions .n {
+      margin-left: -18px;
+    }
+    /* the duck's one-word answer, comic style */
+    #ec-bruh {
+      position: absolute;
+      left: 590px;
+      top: 720px;
+      font-family: "Lilita One";
+      font-size: 104px;
+      line-height: 1;
+      color: #ffd21f;
+      -webkit-text-stroke: 14px #0b0b0b;
+      paint-order: stroke fill;
+      white-space: nowrap;
+      transform-origin: 0% 50%;
+      opacity: 0;
+      visibility: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="ec-rig" data-layout-allow-overflow>
+      <div id="ec-card">
+        <div class="ec-head">
+          <div class="ec-av"></div>
+          <div class="ec-user">@skeleton_wizard</div>
+          <svg class="ec-badge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3b82f6" /><path d="M10.2 16.6 6 12.4l1.6-1.6 2.6 2.6 6.2-6.2L18 8.8z" fill="#ffffff" /></svg>
+        </div>
+        <div class="ec-text">skill issue</div>
+        <div class="ec-actions">
+          <span>REPLY</span>
+          <span>666 replies</span>
+          <svg viewBox="0 0 24 24" style="margin-left:-18px"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" /></svg>
+          <svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" /></svg>
+          <span class="n">9.9K</span>
+          <svg viewBox="0 0 24 24"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z" /></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /></svg>
+        </div>
+      </div>
+    </div>
+    <div id="ec-bruh">— BRUH</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const later = (v) => Object.assign({ immediateRender: false }, v);
+    // local time = video time - 23.85; the card lands at 24.05 (local 0.20)
+    tl.set("#ec-rig", { opacity: 1, visibility: "visible" }, 0.03);
+    tl.fromTo(
+      "#ec-rig",
+      { y: -980, scale: 1.25, scaleY: 1.25, rotation: -16 },
+      { y: 0, scale: 0.84, scaleY: 0.84, rotation: -4, duration: 0.17, ease: "power4.in" },
+      0.03,
+    );
+    // squash on impact, then spring back
+    tl.fromTo("#ec-rig", { scaleX: 0.84, scaleY: 0.84, y: 0 }, later({ scaleX: 0.93, scaleY: 0.66, y: 34, duration: 0.05, ease: "none" }), 0.2);
+    tl.fromTo("#ec-rig", { scaleX: 0.93, scaleY: 0.66, y: 34 }, later({ scaleX: 0.84, scaleY: 0.84, y: 0, duration: 0.22, ease: "back.out(3)" }), 0.25);
+    tl.fromTo("#ec-rig", { rotation: -4 }, later({ rotation: -2.5, duration: 1.2, ease: "sine.inOut" }), 0.5);
+
+    // 24.45 · the duck's answer
+    tl.set("#ec-bruh", { opacity: 1, visibility: "visible" }, 0.6);
+    tl.fromTo("#ec-bruh", { scale: 0.2, rotation: 10 }, { scale: 1, rotation: -7, duration: 0.12, ease: "back.out(2.6)" }, 0.6);
+    tl.fromTo("#ec-bruh", { rotation: -7 }, later({ rotation: -4, duration: 1.4, ease: "sine.out" }), 0.75);
+
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

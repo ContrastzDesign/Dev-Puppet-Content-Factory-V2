@@ -1,0 +1,76 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #bc-bg {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+    }
+    /* Three lines built on the voice; the block is centred on 53% of the frame height. */
+    .bc-line {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .bc-line span {
+      font-family: Roboto;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -1px;
+      white-space: nowrap;
+      color: #ffffff;
+    }
+    #bc-1 {
+      top: 800px;
+      height: 124px;
+    }
+    #bc-2 {
+      top: 924px;
+      height: 124px;
+    }
+    #bc-3 {
+      top: 1054px;
+      height: 190px;
+    }
+    #bc-1 span,
+    #bc-2 span {
+      font-size: 118px;
+    }
+    #bc-3 span {
+      font-size: 172px;
+      letter-spacing: -3px;
+      color: #e8253f;
+    }
+  </style>
+  <div id="root" data-composition-id="blackcard" data-width="1080" data-height="1920">
+    <div id="bc-bg"></div>
+    <div id="bc-1" class="bc-line"><span>BUT THERE&#x27;S</span></div>
+    <div id="bc-2" class="bc-line"><span>GONNA BE</span></div>
+    <div id="bc-3" class="bc-line"><span>MONSTERS</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // local time = video time - 10.65
+    function pop(sel, at, from, dur) {
+      tl.set(sel, { opacity: 1, visibility: "visible" }, at);
+      tl.fromTo(sel, { scale: from }, { scale: 1, duration: dur, ease: "back.out(2)" }, at);
+    }
+    pop("#bc-1", 0.06, 0.3, 0.085); // 10.71  "But there's"
+    pop("#bc-2", 0.39, 0.3, 0.085); // 11.04  "gonna be"
+    pop("#bc-3", 0.86, 2.2, 0.12); //  11.51  "monsters" slams down from large
+    // the two white lines get shoved up as the red word lands
+    tl.fromTo("#bc-1", { y: 0 }, { y: -14, duration: 0.1, ease: "power3.out", immediateRender: false }, 0.93);
+    tl.fromTo("#bc-2", { y: 0 }, { y: -8, duration: 0.1, ease: "power3.out", immediateRender: false }, 0.93);
+    tl.fromTo("#bc-3", { scale: 1 }, { scale: 1.05, duration: 0.29, ease: "none", immediateRender: false }, 0.98);
+    window.__timelines["blackcard"] = tl;
+  </script>
+</template>

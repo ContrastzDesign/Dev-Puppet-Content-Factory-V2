@@ -1,0 +1,178 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* The rig is what the "camera" moves: punch-in on line 2, then shrink to the top-left. */
+    #hk-rig {
+      position: absolute;
+      left: 90px;
+      top: 575px;
+      width: 900px;
+      transform-origin: 50% 50%;
+    }
+    #hk-card {
+      background: #ffffff;
+      border: 9px solid #0b0b0b;
+      border-radius: 8px;
+      box-shadow: 14px 16px 0 #0b0b0b;
+      padding: 28px 34px 24px;
+      font-family: Roboto;
+    }
+    .hk-head {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      height: 116px;
+    }
+    .hk-av {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex: none;
+    }
+    .hk-user {
+      font-weight: 400;
+      font-size: 60px;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      color: #3a3a3a;
+      white-space: nowrap;
+    }
+    .hk-text {
+      margin-top: 14px;
+      height: 172px;
+      font-weight: 700;
+      font-size: 78px;
+      line-height: 86px;
+      letter-spacing: -2.5px;
+      color: #0b0b0b;
+    }
+    .hk-line {
+      height: 86px;
+      white-space: pre;
+    }
+    .hk-ch {
+      display: none;
+    }
+    .hk-cur {
+      display: inline-block;
+      width: 7px;
+      height: 68px;
+      margin-left: 5px;
+      vertical-align: -9px;
+      background: #0b0b0b;
+    }
+    #hk-cur2 {
+      opacity: 0;
+    }
+    .hk-actions {
+      margin-top: 14px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-weight: 500;
+      font-size: 34px;
+      line-height: 1;
+      color: #606060;
+      white-space: nowrap;
+    }
+    .hk-actions svg {
+      width: 40px;
+      height: 40px;
+      fill: #606060;
+      flex: none;
+    }
+    .hk-actions .n {
+      margin-left: -18px;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-rig" data-layout-allow-overflow>
+      <div id="hk-card">
+        <div class="hk-head">
+          <div class="hk-av">
+            <!-- avatar: a sword in a bonfire -->
+            <svg viewBox="0 0 116 116" width="116" height="116">
+              <rect width="116" height="116" fill="#1f212b" />
+              <ellipse cx="58" cy="98" rx="34" ry="8" fill="#4b3a2e" />
+              <rect x="54" y="12" width="8" height="20" rx="3" fill="#6b4a2f" />
+              <rect x="42" y="30" width="32" height="7" rx="2" fill="#9a9da6" />
+              <rect x="55" y="37" width="6" height="60" fill="#dfe3ea" />
+              <path d="M58 40 C72 58 86 64 82 82 C79 95 68 100 58 100 C48 100 37 95 34 82 C30 64 44 58 58 40Z" fill="#ff7a1a" />
+              <path d="M58 60 C66 70 72 74 70 84 C68 92 63 96 58 96 C53 96 48 92 46 84 C44 74 50 70 58 60Z" fill="#ffd21f" />
+              <rect x="55" y="37" width="6" height="26" fill="#dfe3ea" />
+            </svg>
+          </div>
+          <div class="hk-user">@parry_god_1997</div>
+        </div>
+        <div class="hk-text" data-layout-allow-overlap>
+          <div class="hk-line" id="hk-l1">You&#x27;re <span class="hk-ch" id="hk-a0">j</span><span class="hk-ch" id="hk-a1">u</span><span class="hk-ch" id="hk-a2">s</span><span class="hk-ch" id="hk-a3">t</span><span class="hk-ch" id="hk-a4"> </span><span class="hk-ch" id="hk-a5">c</span><span class="hk-ch" id="hk-a6">o</span><span class="hk-ch" id="hk-a7">p</span><span class="hk-ch" id="hk-a8">y</span><span class="hk-ch" id="hk-a9">i</span><span class="hk-ch" id="hk-a10">n</span><span class="hk-ch" id="hk-a11">g</span><span class="hk-cur" id="hk-cur1"></span></div>
+          <div class="hk-line" id="hk-l2"><span class="hk-ch" id="hk-b0">d</span><span class="hk-ch" id="hk-b1">a</span><span class="hk-ch" id="hk-b2">r</span><span class="hk-ch" id="hk-b3">k</span><span class="hk-ch" id="hk-b4"> </span><span class="hk-ch" id="hk-b5">s</span><span class="hk-ch" id="hk-b6">o</span><span class="hk-ch" id="hk-b7">u</span><span class="hk-ch" id="hk-b8">l</span><span class="hk-ch" id="hk-b9">s</span><span class="hk-ch" id="hk-b10">!</span><span class="hk-cur" id="hk-cur2"></span></div>
+        </div>
+        <div class="hk-actions">
+          <span>REPLY</span>
+          <span>7 replies</span>
+          <svg viewBox="0 0 24 24" style="margin-left:-18px"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" /></svg>
+          <svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" /></svg>
+          <span class="n">4</span>
+          <svg viewBox="0 0 24 24"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z" /></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const RIG = "#hk-rig";
+
+    // 0.00 · card is already on screen with "You're" typed; it settles from slightly large.
+    tl.fromTo(RIG, { scale: 1.1, x: 0, y: 0, rotation: -3 }, { scale: 1, x: 0, y: 0, rotation: -3, duration: 0.24, ease: "expo.out" }, 0);
+
+    // typing, line 1: "just copying"
+    for (let i = 0; i < 12; i++) tl.set("#hk-a" + i, { display: "inline" }, 0.12 + i * 0.055);
+    // line 2: "dark souls!" (the cursor jumps down)
+    tl.set("#hk-cur1", { opacity: 0 }, 1.06);
+    tl.set("#hk-cur2", { opacity: 1 }, 1.06);
+    for (let i = 0; i < 11; i++) tl.set("#hk-b" + i, { display: "inline" }, 1.1 + i * 0.055);
+    // cursor blink once the line is typed
+    [1.95, 2.45, 2.95, 3.45, 3.95, 4.45].forEach((t) => tl.set("#hk-cur2", { opacity: 0 }, t));
+    [2.2, 2.7, 3.2, 3.7, 4.2].forEach((t) => tl.set("#hk-cur2", { opacity: 1 }, t));
+
+    // 1.03 · punch in on line 2
+    tl.fromTo(
+      RIG,
+      { scale: 1, x: 0, y: 0, rotation: -3 },
+      { scale: 1.42, x: 160, y: -70, rotation: -1.5, duration: 0.2, ease: "power3.out", immediateRender: false },
+      1.03,
+    );
+    tl.fromTo(RIG, { scale: 1.42 }, { scale: 1.47, duration: 0.63, ease: "none", immediateRender: false }, 1.24);
+
+    // 1.88 · shrink and re-tilt to the top-left, making room for the duck
+    tl.fromTo(
+      RIG,
+      { scale: 1.47, x: 160, y: -70, rotation: -1.5 },
+      { scale: 0.56, x: -196, y: -218, rotation: -6, duration: 0.2, ease: "power3.inOut", immediateRender: false },
+      1.88,
+    );
+    // 2.10 · the duck pops up: the card hops
+    tl.fromTo(RIG, { y: -218 }, { y: -244, duration: 0.07, ease: "power2.out", immediateRender: false }, 2.12);
+    tl.fromTo(RIG, { y: -244 }, { y: -218, duration: 0.16, ease: "bounce.out", immediateRender: false }, 2.19);
+    // slow lean while the duck talks, then a nudge on "kinda right"
+    tl.fromTo(RIG, { rotation: -6 }, { rotation: -4.5, duration: 1.4, ease: "sine.inOut", immediateRender: false }, 2.4);
+    tl.fromTo(
+      RIG,
+      { scale: 0.56, rotation: -4.5 },
+      { scale: 0.62, rotation: -8, duration: 0.14, ease: "back.out(2.5)", immediateRender: false },
+      3.86,
+    );
+    tl.fromTo(RIG, { rotation: -8 }, { rotation: -7, duration: 0.5, ease: "sine.out", immediateRender: false }, 4.02);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

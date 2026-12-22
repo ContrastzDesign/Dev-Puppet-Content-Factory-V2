@@ -1,0 +1,65 @@
+# Part 3 — Edit in HyperFrames
+
+Load the `hyperframes` skill first. Preview in the browser Studio, not the desktop app.
+
+## 1. Set up
+
+1. Make the project at `../../examples/NN-name/devlog-video/`: 1080×1920, 30 fps. Episode 02 is
+   the best one to copy from.
+2. Put the clips from part 1 in `assets/footage/`, and the sounds from part 2 in `assets/voice/`,
+   `assets/sfx/`, `assets/music/` and `assets/memes/`.
+3. Write `SPEC.md`: every shot with its time, line, picture and sound.
+
+## 2. Put it together, in this order
+
+1. **Voice** on the timeline. It is the clock: everything else is timed to its words.
+2. **Footage** cut to the first word of each clause.
+3. **Captions** from the word timings.
+4. **Cards, labels, HUD and memes.**
+5. **Meme sounds and effects** on the frame of each hit.
+6. **Music** last, under everything.
+
+## 3. Cuts
+
+- New picture every 1–1.6 s; nothing static for more than ~0.5 s (type, zoom, push, slide).
+- Cut on the first word of each clause. The voice drives the edit, not the music.
+- Hard cuts by default. Once each per video at most: white flash, whip blur, glitch, 3D tilt-away.
+- Punch in 1.3–2× instead of cutting when one clip carries a second line.
+- One 3–4 s hold, for the setup of the reversal. Nowhere else.
+- Never: face cam, intro, "hey guys", full-sentence subtitles, cross-dissolves, explaining a meme.
+
+## 4. Captions (default: system A)
+
+Bold grotesque sans (Roboto Black style), ALL CAPS, white, thin black outline + soft shadow, ~68%
+down the frame, 1–3 words, one line. Pop in: tiny to full size in 2–3 frames, hard-replaced by the
+next. Red = danger word, yellow = game name / price / number. Punchline word alone at 2–3× size. A
+casual context label sits ~12% from the top and changes each section.
+
+System B and Goofi's variant are in the analysis. The channel has not formally chosen; A is the
+default because it matches the duck's blue.
+
+## 5. Recurring devices
+
+- **Comment card (hook, 0–2.5 s):** white card, thick black border, hard black offset shadow,
+  tilted 3–8°, on flat blue `#2E9BFF`. Username and avatar carry a joke. Types on with a cursor;
+  camera punches in on line 2; then shrinks to make room for the reaction.
+- **Black card (the turn):** pure black, white bold caps, built one or two words at a time on the
+  voice, last word bigger and/or red, 0.8–1.3 s. Reuse the identical card each round.
+- **Explainer graphic:** same blue background; real cover art as tiles; things slam, knock and
+  crush in 6–10 frames with motion blur; the one number that matters is huge.
+- **Comment avalanche:** real comment screenshots stacking faster and faster until the screen is full.
+
+## 6. Memes
+
+2–4 per video, each replacing a sentence, about one beat long. Take templates from
+`assets/memes/originals/`; fetch new ones only from games the audience knows. Crop to vertical and
+drop captions, labels and HUD while the meme is up.
+
+## 7. Check, show, render
+
+1. Run the HyperFrames `check` and fix every error. Note the warnings you keep and why.
+2. Compare frames with `references/screenshots/`, fix, and compare again (rule 4).
+3. Go through `RULES.md` and the checklist in `SKILL.md`.
+4. Open the preview for the user and give the link.
+5. Render to `renders/`, measure the loudness, and watch the result as contact sheets.
+6. Write `REVIEW.md`: what changed, what was measured, what was only looked at, what nobody checked.
