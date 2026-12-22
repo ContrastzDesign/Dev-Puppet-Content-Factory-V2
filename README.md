@@ -1,4 +1,4 @@
-# Dev Puppet (Content Factory)
+# Dev Puppet (Content Factory) V2
 
 A Claude Code skill that turns a script into a vertical game dev-log short in the Roman Duck
 style, plus the episodes made while building it.
