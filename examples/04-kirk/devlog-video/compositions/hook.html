@@ -1,0 +1,173 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* The rig is what the "camera" moves: punch-in on "Kirk", then shrink to the top-left. */
+    #hk-rig {
+      position: absolute;
+      left: 90px;
+      top: 575px;
+      width: 900px;
+      transform-origin: 50% 50%;
+    }
+    #hk-card {
+      background: #ffffff;
+      border: 9px solid #0b0b0b;
+      border-radius: 8px;
+      box-shadow: 14px 16px 0 #0b0b0b;
+      padding: 28px 34px 24px;
+      font-family: Roboto;
+    }
+    .hk-head {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      height: 116px;
+    }
+    .hk-av {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex: none;
+      background: #ffb02e;
+    }
+    .hk-av img {
+      display: block;
+      width: 116px;
+      height: 116px;
+      object-fit: cover;
+      object-position: 50% 30%;
+    }
+    .hk-user {
+      font-weight: 400;
+      font-size: 60px;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      color: #3a3a3a;
+      white-space: nowrap;
+    }
+    .hk-text {
+      margin-top: 14px;
+      height: 172px;
+      font-weight: 700;
+      font-size: 72px;
+      line-height: 86px;
+      letter-spacing: -2.5px;
+      color: #0b0b0b;
+    }
+    .hk-line {
+      height: 86px;
+      white-space: pre;
+    }
+    .hk-ch {
+      display: none;
+    }
+    .hk-cur {
+      display: inline-block;
+      width: 7px;
+      height: 64px;
+      margin-left: 5px;
+      vertical-align: -9px;
+      background: #0b0b0b;
+    }
+    #hk-cur2 {
+      opacity: 0;
+    }
+    .hk-actions {
+      margin-top: 14px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-weight: 500;
+      font-size: 34px;
+      line-height: 1;
+      color: #606060;
+      white-space: nowrap;
+    }
+    .hk-actions svg {
+      width: 40px;
+      height: 40px;
+      fill: #606060;
+      flex: none;
+    }
+    .hk-actions .n {
+      margin-left: -18px;
+    }
+    /* The face the comment is asking for: rises from under the card on the word "Kirk". */
+    #hk-kirk {
+      position: absolute;
+      left: 190px;
+      top: 900px;
+      width: 700px;
+      height: 905px;
+      opacity: 0;
+      transform-origin: 50% 80%;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <img id="hk-kirk" data-layout-ignore src="assets/memes/kirk-sticker.png" alt="" />
+    <div id="hk-rig" data-layout-allow-overflow>
+      <div id="hk-card">
+        <div class="hk-head">
+          <div class="hk-av"><img src="assets/memes/kirk-head-smile.png" alt="" /></div>
+          <div class="hk-user">@kirkify_everything</div>
+        </div>
+        <div class="hk-text" data-layout-allow-overlap>
+          <div class="hk-line" id="hk-l1">Can <span class="hk-ch" id="hk-a0">y</span><span class="hk-ch" id="hk-a1">o</span><span class="hk-ch" id="hk-a2">u</span><span class="hk-ch" id="hk-a3"> </span><span class="hk-ch" id="hk-a4">a</span><span class="hk-ch" id="hk-a5">d</span><span class="hk-ch" id="hk-a6">d</span><span class="hk-ch" id="hk-a7"> </span><span class="hk-ch" id="hk-a8">K</span><span class="hk-ch" id="hk-a9">i</span><span class="hk-ch" id="hk-a10">r</span><span class="hk-ch" id="hk-a11">k</span><span class="hk-cur" id="hk-cur1"></span></div>
+          <div class="hk-line" id="hk-l2"><span class="hk-ch" id="hk-b0">t</span><span class="hk-ch" id="hk-b1">o</span><span class="hk-ch" id="hk-b2"> </span><span class="hk-ch" id="hk-b3">y</span><span class="hk-ch" id="hk-b4">o</span><span class="hk-ch" id="hk-b5">u</span><span class="hk-ch" id="hk-b6">r</span><span class="hk-ch" id="hk-b7"> </span><span class="hk-ch" id="hk-b8">g</span><span class="hk-ch" id="hk-b9">a</span><span class="hk-ch" id="hk-b10">m</span><span class="hk-ch" id="hk-b11">e</span><span class="hk-ch" id="hk-b12"> </span><span class="hk-ch" id="hk-b13">p</span><span class="hk-ch" id="hk-b14">l</span><span class="hk-ch" id="hk-b15">e</span><span class="hk-ch" id="hk-b16">a</span><span class="hk-ch" id="hk-b17">s</span><span class="hk-ch" id="hk-b18">e</span><span class="hk-ch" id="hk-b19">?</span><span class="hk-cur" id="hk-cur2"></span></div>
+        </div>
+        <div class="hk-actions">
+          <span>REPLY</span>
+          <span>2.4K replies</span>
+          <svg viewBox="0 0 24 24" style="margin-left:-18px"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" /></svg>
+          <svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" /></svg>
+          <span class="n">47K</span>
+          <svg viewBox="0 0 24 24"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z" /></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const RIG = "#hk-rig";
+
+    // 0.00 · the card is already on screen with "Can" typed; it settles from slightly large.
+    tl.fromTo(RIG, { scale: 1.1, x: 0, y: 0, rotation: -3 }, { scale: 1, x: 0, y: 0, rotation: -3, duration: 0.24, ease: "expo.out" }, 0);
+
+    // typing follows the comment voice: "you add" from 0.12, "Kirk" on the word (0.77), line 2 from 1.17
+    for (let i = 0; i < 12; i++) tl.set("#hk-a" + i, { display: "inline" }, i < 8 ? 0.12 + i * 0.075 : 0.77 + (i - 8) * 0.07);
+    tl.set("#hk-cur1", { opacity: 0 }, 1.15);
+    tl.set("#hk-cur2", { opacity: 1 }, 1.15);
+    for (let i = 0; i < 20; i++) tl.set("#hk-b" + i, { display: "inline" }, 1.17 + i * 0.042);
+    [2.45, 2.95, 3.45, 3.95, 4.45, 4.95, 5.45].forEach((t) => tl.set("#hk-cur2", { opacity: 0 }, t));
+    [2.7, 3.2, 3.7, 4.2, 4.7, 5.2].forEach((t) => tl.set("#hk-cur2", { opacity: 1 }, t));
+
+    const go = (from, to, d, ease, at) => tl.fromTo(RIG, from, Object.assign({ duration: d, ease, immediateRender: false }, to), at);
+    // 0.77 · punch in on "Kirk"; his face rises from under the card
+    go({ scale: 1, x: 0, y: 0, rotation: -3 }, { scale: 1.06, x: 0, y: -132, rotation: -1.5 }, 0.16, "power3.out", 0.77);
+    go({ scale: 1.06 }, { scale: 1.07 }, 1.1, "none", 0.94);
+    tl.set("#hk-kirk", { opacity: 1 }, 0.77);
+    tl.fromTo("#hk-kirk", { y: 1000, rotation: -9, scale: 1 }, { y: 0, rotation: -4, scale: 1, duration: 0.18, ease: "back.out(1.5)" }, 0.77);
+    tl.fromTo("#hk-kirk", { rotation: -4, scale: 1 }, { rotation: 3, scale: 1.05, duration: 1.1, ease: "sine.inOut", immediateRender: false }, 0.97);
+    tl.fromTo("#hk-kirk", { y: 0 }, { y: 1100, duration: 0.15, ease: "power2.in", immediateRender: false }, 2.09);
+    tl.set("#hk-kirk", { opacity: 0 }, 2.25);
+
+    // 2.10 · shrink to the top-left; 2.25 the vine boom and the duck: the card hops
+    go({ scale: 1.07, x: 0, y: -132, rotation: -1.5 }, { scale: 0.56, x: -196, y: -218, rotation: -6 }, 0.16, "power3.inOut", 2.1);
+    go({ y: -218 }, { y: -262 }, 0.07, "power2.out", 2.27);
+    go({ y: -262 }, { y: -218 }, 0.18, "bounce.out", 2.34);
+    go({ rotation: -6 }, { rotation: -4.5 }, 1.1, "sine.inOut", 2.55);
+    // 3.80 · "This has gotten way too far": the card flinches as the other comments start landing
+    go({ scale: 0.56, rotation: -4.5 }, { scale: 0.6, rotation: -8 }, 0.14, "back.out(2.5)", 3.8);
+    go({ rotation: -8 }, { rotation: -6.5 }, 1.0, "sine.out", 3.96);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

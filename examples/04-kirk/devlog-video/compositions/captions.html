@@ -1,0 +1,121 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* 1-3 words, Roboto Black caps, white with a black outline. Red = danger, yellow = the game or the joke word. */
+    .cap {
+      position: absolute;
+      left: 0;
+      top: 1206px;
+      width: 1080px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    /* portal and gallery: the duck stands in the usual band, so the words sit one row lower */
+    .cap.low {
+      top: 1356px;
+    }
+    .cap .t {
+      font-family: Roboto;
+      font-weight: 900;
+      font-size: 118px;
+      line-height: 1;
+      letter-spacing: -1px;
+      color: #ffffff;
+      -webkit-text-stroke: 9px #0a0a0a;
+      paint-order: stroke fill;
+      text-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+      white-space: nowrap;
+    }
+    .cap .r {
+      color: #e8253f;
+    }
+    .cap .y {
+      color: #ffd21f;
+    }
+    .cap.punch .t {
+      font-size: 170px;
+      -webkit-text-stroke-width: 12px;
+    }
+    .cap.s104 .t {
+      font-size: 104px;
+    }
+    .cap.s96 .t {
+      font-size: 96px;
+    }
+    .cap.p140 .t {
+      font-size: 140px;
+    }
+    .cap.p190 .t {
+      font-size: 190px;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cp0" class="cap" data-cap-start="2.80" data-cap-end="3.12"><span class="t">ARE YOU</span></div>
+    <div id="cp1" class="cap" data-cap-start="3.12" data-cap-end="3.74"><span class="t">OKAY...?</span></div>
+    <div id="cp2" class="cap" data-cap-start="3.80" data-cap-end="4.07"><span class="t">THIS HAS</span></div>
+    <div id="cp3" class="cap" data-cap-start="4.07" data-cap-end="4.47"><span class="t">GOTTEN</span></div>
+    <div id="cp4" class="cap" data-cap-start="4.47" data-cap-end="4.71"><span class="t">WAY</span></div>
+    <div id="cp5" class="cap punch" data-cap-start="4.71" data-cap-end="5.45"><span class="t r">TOO FAR!</span></div>
+    <div id="cp6" class="cap" data-cap-start="5.55" data-cap-end="6.02"><span class="t">YOU SEE,</span></div>
+    <div id="cp7" class="cap" data-cap-start="6.08" data-cap-end="6.60"><span class="t">I'M MAKING</span></div>
+    <div id="cp8" class="cap s104" data-cap-start="6.60" data-cap-end="7.16"><span class="t">A GAME CALLED</span></div>
+    <div id="cp9" class="cap s96" data-cap-start="7.16" data-cap-end="8.28"><span class="t y">EXPLODING DUCKS</span></div>
+    <div id="cp10" class="cap" data-cap-start="8.38" data-cap-end="8.70"><span class="t">IT'S AN</span></div>
+    <div id="cp11" class="cap punch p190" data-cap-start="8.70" data-cap-end="9.26"><span class="t y">RPG</span></div>
+    <div id="cp12" class="cap" data-cap-start="9.26" data-cap-end="9.58"><span class="t">GAME</span></div>
+    <div id="cp13" class="cap" data-cap-start="9.58" data-cap-end="9.90"><span class="t">WHERE YOU</span></div>
+    <div id="cp14" class="cap" data-cap-start="9.90" data-cap-end="10.22"><span class="t">TRY TO</span></div>
+    <div id="cp15" class="cap" data-cap-start="10.22" data-cap-end="10.54"><span class="t">GO BACK</span></div>
+    <div id="cp16" class="cap" data-cap-start="10.54" data-cap-end="10.86"><span class="t">TO YOUR</span></div>
+    <div id="cp17" class="cap punch p140" data-cap-start="10.86" data-cap-end="11.32"><span class="t y">NEST</span></div>
+    <div id="cp18" class="cap" data-cap-start="11.34" data-cap-end="11.50"><span class="t">WHILE</span></div>
+    <div id="cp19" class="cap" data-cap-start="11.50" data-cap-end="11.90"><span class="t r">FIGHTING</span></div>
+    <div id="cp20" class="cap" data-cap-start="11.90" data-cap-end="12.30"><span class="t">DIFFERENT</span></div>
+    <div id="cp21" class="cap punch" data-cap-start="12.30" data-cap-end="12.94"><span class="t r">BOSSES!</span></div>
+    <div id="cp22" class="cap" data-cap-start="12.99" data-cap-end="13.23"><span class="t">IF YOU</span></div>
+    <div id="cp23" class="cap" data-cap-start="13.23" data-cap-end="13.54"><span class="t">LOSE AN</span></div>
+    <div id="cp24" class="cap punch p140" data-cap-start="13.54" data-cap-end="14.10"><span class="t r">EGG...</span></div>
+    <div id="cp25" class="cap" data-cap-start="14.14" data-cap-end="14.58"><span class="t">YOU HAVE TO</span></div>
+    <div id="cp26" class="cap punch p140" data-cap-start="14.58" data-cap-end="15.22"><span class="t r">START OVER</span></div>
+    <div id="cp27" class="cap" data-cap-start="15.73" data-cap-end="16.05"><span class="t">I DON'T</span></div>
+    <div id="cp28" class="cap" data-cap-start="16.05" data-cap-end="16.37"><span class="t">EVEN KNOW</span></div>
+    <div id="cp29" class="cap" data-cap-start="16.37" data-cap-end="16.93"><span class="t">HOW TO ADD</span></div>
+    <div id="cp30" class="cap punch p190" data-cap-start="16.93" data-cap-end="17.41"><span class="t y">KIRK</span></div>
+    <div id="cp31" class="cap" data-cap-start="17.41" data-cap-end="17.90"><span class="t">HERE!</span></div>
+    <div id="cp32" class="cap" data-cap-start="18.02" data-cap-end="18.50"><span class="t">BUT TO</span></div>
+    <div id="cp33" class="cap" data-cap-start="18.50" data-cap-end="18.74"><span class="t">HONOR</span></div>
+    <div id="cp34" class="cap" data-cap-start="18.74" data-cap-end="19.38"><span class="t">YOUR GUYS'</span></div>
+    <div id="cp35" class="cap" data-cap-start="19.38" data-cap-end="19.92"><span class="t">REQUEST,</span></div>
+    <div id="cp36" class="cap low" data-cap-start="19.94" data-cap-end="20.30"><span class="t">I ADDED</span></div>
+    <div id="cp37" class="cap low" data-cap-start="20.30" data-cap-end="20.74"><span class="t y">A PAINTING</span></div>
+    <div id="cp38" class="cap low" data-cap-start="20.74" data-cap-end="21.02"><span class="t">OF HIM</span></div>
+    <div id="cp39" class="cap low" data-cap-start="21.02" data-cap-end="21.68"><span class="t">ON THE SIDE,</span></div>
+    <div id="cp40" class="cap low" data-cap-start="21.70" data-cap-end="22.02"><span class="t">WHERE YOU</span></div>
+    <div id="cp41" class="cap low" data-cap-start="22.02" data-cap-end="22.50"><span class="t">HAVE TO</span></div>
+    <div id="cp42" class="cap low s104" data-cap-start="22.50" data-cap-end="23.40"><span class="t">LOOK FOR HIM...</span></div>
+    <div id="cp43" class="cap" data-cap-start="25.53" data-cap-end="25.83"><span class="t y">WISHLIST</span></div>
+    <div id="cp44" class="cap" data-cap-start="25.83" data-cap-end="26.07"><span class="t">MY GAME</span></div>
+    <div id="cp45" class="cap" data-cap-start="26.07" data-cap-end="26.72"><span class="t">IN <span class="y">NILO!</span></span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Each caption pops tiny -> full in 2-3 frames on its first word and is gone when the next one lands.
+    const show = (sel, start, end, from) => {
+      tl.set(sel, { opacity: 1, visibility: "visible" }, start);
+      tl.fromTo(sel, { scale: from || 0.3 }, { scale: 1, duration: 0.085, ease: "back.out(2)" }, start);
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    };
+    document.querySelectorAll('[data-composition-id="captions"] .cap').forEach((el) => {
+      show("#" + el.id, parseFloat(el.dataset.capStart), parseFloat(el.dataset.capEnd), el.classList.contains("punch") ? 0.22 : 0.3);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

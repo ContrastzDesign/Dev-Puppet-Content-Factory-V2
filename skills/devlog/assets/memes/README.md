@@ -37,6 +37,40 @@ were measured with `scripts/loudest.py`. Nothing was checked by ear.
 
 How the green was removed: `parts/3-edit.md`, section 6.
 
+## Added for episode 03 (O ALGO)
+
+Downloaded with yt-dlp. No reuse licence on any of them, so they stay out of the public repo. Nothing was checked by ear.
+
+| File in `originals/` | What it is | Source | Part used |
+|---|---|---|---|
+| `confused-travolta_keyed-alpha.webm` | John Travolta looking around, Pulp Fiction, background removed | https://www.youtube.com/watch?v=Z9El4sPoMt0 | 5.35–6.7 s |
+| `emotional-damage_source.webm` | Steven He, "Emotional Damage" | https://www.youtube.com/watch?v=RUG1fY7aZ88 | 0.14–1.98 s |
+| `emotional-damage_keyed-alpha.webm`, `_sound.wav` | The same, cut out, at 1.25× | The clip above | |
+| `thanos-fine-ill-do-it-myself.mp4` | Avengers: Age of Ultron end scene | https://www.youtube.com/watch?v=EzWNBmjyv7Y | 11.2–13.0 s |
+| `o-algo_keyed-alpha.webm` | The O ALGO guy crossing his arms (AI-made meme), background removed | https://www.youtube.com/watch?v=aaHvFaJJ8sg | 0–1.5 s |
+| `o-algo-park-run.mp4` | The O ALGO guy chased by golden keys (AI-made meme) | https://www.youtube.com/watch?v=b43BTr9GKjA | 6.4–7.8 s |
+| `metal-pipe_sound.mp3` | The falling metal pipe | https://www.youtube.com/watch?v=iDLmYZ5HqgM | |
+
+## Added for episode 04 (Kirk)
+
+Downloaded with yt-dlp. No reuse licence unless the row says so, so they stay out of the public
+repo. Loudest moments measured with `scripts/loudest.py`. Nothing was checked by ear.
+
+| File in `originals/` | What it is | Source | Part used |
+|---|---|---|---|
+| `kirk-ironman_green-screen.mp4` (10.4 s, 1920×1080) | The Kirkified Iron Man meme: Charlie Kirk's face on Tony Stark in the Endgame team suit, on green. A tight head-and-collar shot; the hair is cut by the top edge in every frame | https://www.youtube.com/watch?v=Hi0RFSUKPuc ("Charlie Kirk Iron Man Meme (Green Screen)" by funny memes daily) | Whole clip. Its green is `00ff1a` |
+| `kirk-ironman_keyed.png` (1400×1080) | One frame of it, transparent | The clip above, 8.0 s | Key `0x00ff1a:0.22:0.06`. A real person and Marvel's character: say so to the user |
+| `kirk-head-smile_keyed.png`, `kirk-head-neutral_keyed.png` | Charlie Kirk's face alone, transparent, two expressions | https://www.youtube.com/watch?v=pKrlaIhTyZ8 ("Charlie Kirk Green screen" by Notyy) | Two frames |
+| `minecraft-tnt_green-screen.mp4` (5.8 s, 1920×1080) | A Minecraft TNT block blinks, swells and explodes into smoke, on green, with the fuse and the boom | https://www.youtube.com/watch?v=NDNlapT1PFs ("Minecraft TNT explosion 💥 green screen" by Gamer Click) | Whole clip. Its green is `00ff01`. Block 2.4–3.2 s, blast from 3.2 s |
+| `minecraft-tnt-block_keyed-alpha.webm` (0.8 s, 600×600) | The block alone, transparent: red, white blink, red, white swell | The clip above, 2.4–3.2 s, `crop=800:800:487:148` | In the clip's own timing the red block shows for only 6 frames. Episode 04 re-ordered the frames (10 red frames first); that version is in its `assets/memes/tnt-block.webm` |
+| `minecraft-tnt-blast_keyed-alpha.webm` (1.5 s, 1080×1920) | The blast alone, transparent, already vertical: smoke blocks fill the whole frame for 0.5 s, then break up | The clip above, 3.2–4.7 s, `crop=608:1080:656:0`, scaled with `flags=neighbor` to keep the pixels square | Smoke hangs in the top third to the end: fade the wrapper out over the last part |
+| `minecraft-tnt_sound.wav` (2.6 s) | The TNT sound | The clip above, from 2.4 s | The boom is 0.74 s in. The fuse before it is too quiet to hear |
+| `windows-xp-error_sound.wav` (0.9 s) | The Windows XP error sound | https://www.youtube.com/watch?v=kBNOZdXwzdg ("Windows XP Error Sound" by Legend) | All. Loudest 0.08 s in. The sound is Microsoft's |
+| `tape-rewind_sound.wav` (1.2 s) | A tape rewinding fast | https://www.youtube.com/watch?v=A73SVYJ4mfs ("Sound Effects - Tape Rewind Cinematic Transition [FREE]" by Sound of Music 🎵) | 0.55–1.75 s. "FREE" is in the title only; no licence is stated |
+| `angel-choir_sound.wav` (2.6 s) | A choir singing "aaah": something holy is revealed | https://www.youtube.com/watch?v=Mn0y2K9ByYg ("Angelic choir sound effect" by LewisSoundeffects4uall) | First 2.6 s. Full level from 0.08 s |
+| `wrong-buzzer_sound.wav` (0.9 s) | A game-show wrong-answer buzzer | https://www.youtube.com/watch?v=3GDr-eyhsSM ("EXTREMELY LOUD INCORRECT BUZZER" by EverGrown) | All. One flat, very loud buzz: play 0.2–0.35 s of it at volume 0.1–0.2 |
+| `stamp_sound.wav` (0.7 s) | A rubber stamp hitting paper | https://www.youtube.com/watch?v=VCz_pxMAv5s ("Stamp Sound Effect" by All Sound Effects). **Creative Commons Attribution: reuse allowed, credit required** | 0.27–0.97 s. The hit is 0.05 s in |
+
 ## Clips from the reference videos
 
 | File in `from-reference/` | What it is | Stock meme? | Clean original |

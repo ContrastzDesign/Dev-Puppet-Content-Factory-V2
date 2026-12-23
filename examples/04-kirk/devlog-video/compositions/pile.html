@@ -1,0 +1,179 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Lilita One";
+      src: url("assets/fonts/LilitaOne-Regular.ttf") format("truetype");
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* "But to honor your guys' request": the comment, then the whole pile of them, stamped. */
+    #pl-rig {
+      position: absolute;
+      left: 90px;
+      top: 575px;
+      width: 900px;
+      transform-origin: 50% 50%;
+    }
+    .mc-card {
+      background: #ffffff;
+      border: 9px solid #0b0b0b;
+      border-radius: 8px;
+      box-shadow: 14px 16px 0 #0b0b0b;
+      padding: 28px 34px 24px;
+      font-family: Roboto;
+    }
+    .mc-head {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      height: 116px;
+    }
+    .mc-av {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex: none;
+      background: #ffb02e;
+    }
+    .mc-av img {
+      display: block;
+      width: 116px;
+      height: 116px;
+      object-fit: cover;
+      object-position: 50% 30%;
+    }
+    .mc-user {
+      font-weight: 400;
+      font-size: 60px;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      color: #3a3a3a;
+      white-space: nowrap;
+    }
+    .mc-text {
+      margin-top: 14px;
+      height: 172px;
+      font-weight: 700;
+      font-size: 72px;
+      line-height: 86px;
+      letter-spacing: -2.5px;
+      color: #0b0b0b;
+      white-space: nowrap;
+    }
+    .mc-actions {
+      margin-top: 14px;
+      height: 44px;
+      font-weight: 500;
+      font-size: 34px;
+      line-height: 44px;
+      color: #606060;
+      white-space: nowrap;
+    }
+    .pl-s {
+      position: absolute;
+      height: 104px;
+      padding: 0 28px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #ffffff;
+      border: 7px solid #0b0b0b;
+      border-radius: 8px;
+      box-shadow: 9px 10px 0 #0b0b0b;
+      font-family: Roboto;
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      color: #0b0b0b;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    .pl-dot {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 5px solid #0b0b0b;
+      flex: none;
+    }
+    #pl-stamp {
+      position: absolute;
+      left: 140px;
+      top: 762px;
+      width: 800px;
+      height: 226px;
+      border: 16px solid #e8253f;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.82);
+      font-family: "Lilita One";
+      font-size: 156px;
+      line-height: 190px;
+      letter-spacing: 3px;
+      text-align: center;
+      color: #e8253f;
+      white-space: nowrap;
+      opacity: 0;
+      transform-origin: 50% 50%;
+    }
+  </style>
+  <div id="root" data-composition-id="pile" data-width="1080" data-height="1920">
+    <div class="pl-s" id="pl-s1" data-layout-ignore style="left: 110px; top: 590px"><div class="pl-dot" style="background: #ff5f57"></div><span>add kirk</span></div>
+    <div class="pl-s" id="pl-s2" data-layout-ignore style="left: 500px; top: 570px"><div class="pl-dot" style="background: #2e9bff"></div><span>KIRK WHEN??</span></div>
+    <div class="pl-s" id="pl-s3" data-layout-ignore style="left: 40px; top: 760px"><div class="pl-dot" style="background: #28c840"></div><span>kirk dlc pls</span></div>
+    <div class="pl-s" id="pl-s4" data-layout-ignore style="left: 570px; top: 740px"><div class="pl-dot" style="background: #ffd21f"></div><span>kirk or unsub</span></div>
+    <div class="pl-s" id="pl-s5" data-layout-ignore style="left: 60px; top: 950px"><div class="pl-dot" style="background: #ff7ac8"></div><span>where is kirk</span></div>
+    <div class="pl-s" id="pl-s6" data-layout-ignore style="left: 660px; top: 930px"><div class="pl-dot" style="background: #ff5f57"></div><span>ADD HIM</span></div>
+    <div class="pl-s" id="pl-s7" data-layout-ignore style="left: 120px; top: 1066px"><div class="pl-dot" style="background: #b04bff"></div><span>day 47 of asking for kirk</span></div>
+    <div class="pl-s" id="pl-s8" data-layout-ignore style="left: 600px; top: 1050px"><div class="pl-dot" style="background: #1c9a2b"></div><span>KIRK NOW</span></div>
+    <div id="pl-rig" data-layout-ignore>
+      <div class="mc-card">
+        <div class="mc-head">
+          <div class="mc-av"><img src="assets/memes/kirk-head-smile.png" alt="" /></div>
+          <div class="mc-user">@kirkify_everything</div>
+        </div>
+        <div class="mc-text">Can you add Kirk<br />to your game please?</div>
+        <div class="mc-actions">REPLY &nbsp; 2.4K replies</div>
+      </div>
+    </div>
+    <div id="pl-stamp" data-layout-ignore>APPROVED</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const later = (v) => Object.assign({ immediateRender: false }, v);
+    // local time = video time - 18.00
+    // 0.00 the comment, small, top-left over the duck
+    tl.fromTo("#pl-rig", { scale: 0.8, x: -196, y: -218, rotation: -12 }, { scale: 0.56, x: -196, y: -218, rotation: -5, duration: 0.14, ease: "back.out(2)" }, 0);
+    // 0.50 (18.50) "honor": it perks up
+    tl.fromTo("#pl-rig", { scale: 0.56, rotation: -5 }, later({ scale: 0.64, rotation: 3, duration: 0.12, ease: "back.out(3)" }), 0.5);
+
+    // 0.86 (18.86) "your guys'": every comment drops into a heap, and the first one lands on top
+    const rots = [-8, 6, 5, -5, -4, 9, 3, -7];
+    rots.forEach((rot, i) => {
+      const q = "#pl-s" + (i + 1), t = 0.86 + i * 0.025;
+      tl.set(q, { opacity: 1 }, t);
+      tl.fromTo(q, { y: -1500, rotation: rot * 4 }, { y: 0, rotation: rot, duration: 0.2, ease: "power2.in" }, t);
+      tl.fromTo(q, { y: 0 }, later({ y: -14, duration: 0.05, ease: "power2.out" }), t + 0.2);
+      tl.fromTo(q, { y: -14 }, later({ y: 0, duration: 0.12, ease: "bounce.out" }), t + 0.25);
+    });
+    tl.fromTo("#pl-rig", { scale: 0.64, x: -196, y: -218, rotation: 3 }, later({ scale: 0.84, x: 0, y: 65, rotation: -3, duration: 0.26, ease: "power3.inOut" }), 0.86);
+
+    // 1.38 (19.38) "request": the stamp
+    tl.set("#pl-stamp", { opacity: 1 }, 1.3);
+    tl.fromTo("#pl-stamp", { scale: 3.2, rotation: -30 }, { scale: 1, rotation: -12, duration: 0.08, ease: "power3.in" }, 1.3);
+    tl.fromTo("#pl-stamp", { scale: 1 }, later({ scale: 1.08, duration: 0.04, ease: "power2.out" }), 1.38);
+    tl.fromTo("#pl-stamp", { scale: 1.08 }, later({ scale: 1, duration: 0.2, ease: "elastic.out(1.2, 0.4)" }), 1.42);
+    tl.fromTo("#pl-rig", { y: 65, scale: 0.84 }, later({ y: 92, scale: 0.8, duration: 0.04, ease: "power2.out" }), 1.38);
+    tl.fromTo("#pl-rig", { y: 92, scale: 0.8 }, later({ y: 65, scale: 0.84, duration: 0.28, ease: "elastic.out(1.2, 0.35)" }), 1.42);
+    rots.forEach((rot, i) => {
+      const q = "#pl-s" + (i + 1);
+      tl.fromTo(q, { y: 0 }, later({ y: i % 2 ? -26 : 20, duration: 0.05, ease: "power2.out" }), 1.38);
+      tl.fromTo(q, { y: i % 2 ? -26 : 20 }, later({ y: 0, duration: 0.2, ease: "bounce.out" }), 1.43);
+    });
+    window.__timelines["pile"] = tl;
+  </script>
+</template>

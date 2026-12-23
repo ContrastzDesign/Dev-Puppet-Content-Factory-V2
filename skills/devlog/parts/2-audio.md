@@ -54,6 +54,12 @@ asks: episode 02 ended with five after "add more memes".
 | Duck squeak | The duck appears or reacts | episode 02, `duck-squeak.mp3` |
 | Splat, boing, growl, horror hit | Something is squashed, jumps, threatens, turns scary | episode 02, `assets/sfx/` |
 | Squish, giant step, stomp boom | Something is stepped on by something huge | episode 02, `assets/sfx/` |
+| Minecraft TNT | Something blows up, "this has gone too far" | `assets/memes/originals/minecraft-tnt_*` (the boom is 0.74 s into the sound) |
+| Windows XP error | Something fails or can't be done. Stack three, closer each time | `assets/memes/originals/windows-xp-error_sound.wav` |
+| Tape rewind | Going back to the start | `assets/memes/originals/tape-rewind_sound.wav` |
+| Wrong-answer buzzer | "Not this one", a wrong guess | `assets/memes/originals/wrong-buzzer_sound.wav` (very loud: play 0.2–0.35 s at 0.1–0.2) |
+| Angel choir | A secret or a treasure is revealed | `assets/memes/originals/angel-choir_sound.wav` |
+| Rubber stamp | APPROVED, DENIED | `assets/memes/originals/stamp_sound.wav` (CC BY) |
 
 - Put the **loudest moment** of the sound on the frame of the hit, not the start of the file.
   Find it with `python3 scripts/loudest.py <file>`. Then
@@ -107,13 +113,25 @@ ffmpeg -i meme.mp4 -vn -ac 2 -ar 48000 -c:a pcm_s16le meme-sting.wav
 
 Trim each file to start on the sound and peak at about −3 dB, so volumes in the edit are comparable.
 
+**Never make an effect in code** (rule 7). Episode 04's first cut used a set synthesised with
+Python: beeps, zaps and a chip-tune chime. The user's answer was "I dont like the retro sound
+effects". Each one was replaced with a real recording or a known meme sound, found with yt-dlp:
+the Windows XP error for the error beeps, a real tape rewind, a rubber stamp, a game-show buzzer,
+an angel choir for the secret. Search for the real thing first.
+
 ## 4. Music
 
 - Energetic, and it fits the video (rule 6). Line up the drop with a cut.
 - Out completely for 0.3–0.5 s before the punchline.
 - One drop per video at most, after the reversal, captions off, 4–6 s.
-- Tell the user if a track is copyrighted. "Runaway", used in both episodes, is: a platform may
-  mute it. The safe way is to post without it and add it from the app's own music picker.
+- Tell the user if a track is copyrighted. "Runaway", used in every episode so far, is: a
+  platform may mute it. The safe way is to post without it and add it from the app's own music
+  picker.
+- Don't write the music in code either. Episode 04's first cut had a chip tune; it went out with
+  the retro effects and "Runaway" came back. The user named only the effects, so the music part
+  is the editor's reading. Ask if a video seems to call for a chip tune.
+- "Runaway" has a quiet intro, the drop at 2.78 s, and a strong accent every 2.79 s after it
+  (5.57, 8.36, 11.15 …). Start a cut of it on one of those so a hit in the picture gets a beat.
 
 ## 5. Mix
 
@@ -124,6 +142,15 @@ Trim each file to start on the sound and peak at about −3 dB, so volumes in th
   vine boom 0.45, YOU DIED sting 0.7, squish 1.25, stomp boom 0.7, giant step 0.3.
 - A meme sound **under spoken words** sits much lower than one in a gap: Victory Royale fanfare
   0.32, Metal Gear alert 0.34, Roblox oof 0.24, growl 0.14. One that plays in silence can be loud.
+- Starting volumes from episode 04 (voice 0.99, music 0.33–0.37). Under spoken words: Windows XP
+  error 0.2–0.26, tape rewind 0.18, wrong-answer buzzer 0.08, explosion 0.42, bass impact
+  0.1–0.14, comment pops 0.29, egg crack 0.54, rubber stamp 0.53, Minecraft TNT boom 0.94 on the
+  one word it hits (the file is quiet). In a gap: vine boom 0.56, angel choir 0.59, buzzer
+  0.16–0.21, bass stomp 0.28. The first mix had every effect about 4 dB too loud under the words.
+- A hit that lands just before a line must be over when the words start. The vine boom rings for
+  a second: cut it to 0.6 s with a 0.3 s fade-out.
+- If the whole mix is too quiet, multiply every `data-volume` by the same number (1.17 is
+  +1.4 dB). Values above 1 work.
 - Check the words stay on top: `python3 scripts/mixcheck.py <project folder> <render.mp4>`. It
   rebuilds the voice from the project, compares it with everything else every 0.1 s, and lists
   where the rest comes within 3 dB of the voice. Lower those sounds, unless the spot is a gap

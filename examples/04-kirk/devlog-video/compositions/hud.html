@@ -1,0 +1,486 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Lilita One";
+      src: url("assets/fonts/LilitaOne-Regular.ttf") format("truetype");
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* The game's own HUD, drawn over the Blender footage so it reads as a browser game. */
+    #hud-all {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      font-family: "Lilita One";
+      color: #ffffff;
+    }
+    #hud-top,
+    #hud-bot {
+      position: absolute;
+      inset: 0;
+    }
+    #hud-top {
+      top: 70px;
+    }
+
+    /* The browser bar the game sits under: the same window as the pitch shot, now full screen on nilo.io. */
+    #web-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 132px;
+      border-bottom: 8px solid #0b0b0b;
+      background: #e9ebf0;
+      opacity: 0;
+      visibility: hidden;
+      font-family: Roboto;
+      font-weight: 700;
+      line-height: 1;
+      color: #0b0b0b;
+      white-space: nowrap;
+    }
+    .web-dot {
+      position: absolute;
+      top: 47px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 4px solid #0b0b0b;
+    }
+    #web-url {
+      position: absolute;
+      left: 164px;
+      top: 20px;
+      width: 740px;
+      height: 84px;
+      border-radius: 42px;
+      border: 5px solid #0b0b0b;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 44px;
+      letter-spacing: -1px;
+    }
+    #web-url svg {
+      width: 34px;
+      height: 34px;
+      fill: #0b0b0b;
+      flex: none;
+    }
+    #web-path {
+      color: #7a808a;
+    }
+    #web-logo {
+      position: absolute;
+      left: 922px;
+      top: 22px;
+      width: 132px;
+      height: 80px;
+    }
+    .hud-ink {
+      -webkit-text-stroke: 7px #1a1330;
+      paint-order: stroke fill;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* top-left: portrait, level, HP, eggs, XP */
+    #hud-portrait {
+      position: absolute;
+      left: 36px;
+      top: 80px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 7px solid #1a1330;
+      background: #2e9bff url("assets/img/duck-portrait.png") center / cover no-repeat;
+      box-shadow: 0 6px 0 rgba(26, 19, 48, 0.55);
+    }
+    #hud-lv {
+      position: absolute;
+      left: 22px;
+      top: 164px;
+      width: 96px;
+      height: 44px;
+      border-radius: 22px;
+      border: 5px solid #1a1330;
+      background: #ffd21f;
+      color: #1a1330;
+      font-size: 28px;
+      line-height: 34px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    #hud-lv5 {
+      display: none;
+    }
+    #hud-hp {
+      position: absolute;
+      left: 160px;
+      top: 90px;
+      width: 330px;
+      height: 44px;
+      padding: 6px;
+      border-radius: 15px;
+      background: #1a1330;
+      box-shadow: 0 6px 0 rgba(26, 19, 48, 0.55);
+    }
+    #hud-hp-back {
+      width: 318px;
+      height: 32px;
+      border-radius: 9px;
+      background: #4a2d4f;
+      overflow: hidden;
+    }
+    #hud-hp-fill {
+      width: 318px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(to bottom, #b9ff7a 0%, #6df04a 45%, #2fc93b 100%);
+      transform-origin: 0% 50%;
+    }
+    #hud-eggs {
+      position: absolute;
+      left: 164px;
+      top: 146px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transform-origin: 0% 50%;
+    }
+    .hud-egg {
+      width: 32px;
+      height: 42px;
+      border: 5px solid #1a1330;
+      border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+      background: #fff6df;
+      flex: none;
+    }
+    .hud-count {
+      margin-left: 8px;
+      font-size: 38px;
+    }
+    #hud-n2 {
+      display: none;
+      color: #ff8a96;
+    }
+    #hud-minus {
+      position: absolute;
+      left: 330px;
+      top: 144px;
+      font-size: 44px;
+      color: #ff3b52;
+      opacity: 0;
+    }
+    #hud-xp {
+      position: absolute;
+      left: 160px;
+      top: 200px;
+      width: 330px;
+      height: 20px;
+      padding: 4px;
+      border-radius: 10px;
+      background: #1a1330;
+    }
+    #hud-xp-fill {
+      width: 322px;
+      height: 12px;
+      border-radius: 6px;
+      background: #46c7ff;
+      transform-origin: 0% 50%;
+    }
+    /* "LEVEL UP!" over the play on "RPG" (8.70) */
+    #hud-lvup {
+      position: absolute;
+      left: 0;
+      top: 500px;
+      width: 1080px;
+      text-align: center;
+      font-size: 128px;
+      color: #ffd21f;
+      -webkit-text-stroke: 16px #1a1330;
+      paint-order: stroke fill;
+      line-height: 1;
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    /* top-right: zone */
+    .hud-zone {
+      position: absolute;
+      right: 36px;
+      top: 88px;
+      height: 56px;
+      padding: 0 24px;
+      border-radius: 28px;
+      border: 5px solid #1a1330;
+      background: rgba(26, 19, 48, 0.82);
+      font-size: 32px;
+      line-height: 46px;
+      white-space: nowrap;
+      transform-origin: 100% 50%;
+    }
+    #hud-zone-b {
+      background: #b3121f;
+      opacity: 0;
+    }
+    #hud-zone-c {
+      background: #1f7ae0;
+      opacity: 0;
+    }
+
+    /* bottom: touch controls */
+    #hud-stick {
+      position: absolute;
+      left: 58px;
+      top: 1546px;
+      width: 216px;
+      height: 216px;
+      border-radius: 50%;
+      border: 6px solid rgba(255, 255, 255, 0.75);
+      background: rgba(26, 19, 48, 0.28);
+    }
+    #hud-knob {
+      position: absolute;
+      left: 54px;
+      top: 54px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 6px solid #1a1330;
+      background: rgba(255, 255, 255, 0.92);
+    }
+    #hud-btn {
+      position: absolute;
+      left: 820px;
+      top: 1552px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 8px solid #1a1330;
+      background: radial-gradient(circle at 50% 35%, #ffb02e 0%, #ff6a1f 55%, #e8253f 100%);
+      box-shadow: 0 8px 0 rgba(26, 19, 48, 0.6);
+      overflow: hidden;
+    }
+    #hud-btn-cd {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 19, 48, 0.78);
+      transform-origin: 50% 100%;
+      opacity: 0;
+    }
+    #hud-btn-label {
+      position: absolute;
+      left: 760px;
+      top: 1618px;
+      width: 320px;
+      text-align: center;
+      font-size: 40px;
+    }
+    #hud-btn-key {
+      position: absolute;
+      left: 860px;
+      top: 1724px;
+      width: 120px;
+      height: 50px;
+      border-radius: 12px;
+      border: 5px solid #1a1330;
+      background: #ffffff;
+      color: #1a1330;
+      font-size: 28px;
+      line-height: 40px;
+      text-align: center;
+      box-shadow: 0 5px 0 #1a1330;
+    }
+
+    /* boss bar: one per boss in the 11.34-12.94 montage */
+    #hud-boss {
+      position: absolute;
+      left: 110px;
+      top: 1444px;
+      width: 860px;
+      height: 80px;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .hud-boss-name {
+      position: absolute;
+      left: 4px;
+      top: -8px;
+      font-family: "EB Garamond";
+      font-weight: 500;
+      font-size: 50px;
+      line-height: 1;
+      letter-spacing: 1px;
+      color: #f1ead9;
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.9), 0 0 3px #000;
+      white-space: nowrap;
+      display: none;
+    }
+    #hud-boss-bar {
+      position: absolute;
+      left: 0;
+      top: 50px;
+      width: 860px;
+      height: 26px;
+      border: 3px solid #6b5a41;
+      background: rgba(0, 0, 0, 0.8);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+    #hud-boss-fill {
+      width: 854px;
+      height: 20px;
+      background: linear-gradient(to bottom, #c21a2a 0%, #8e0f1b 100%);
+      transform-origin: 0% 50%;
+    }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920">
+    <div id="web-bar" data-layout-allow-overflow>
+      <div class="web-dot" style="left: 28px; background: #ff5f57"></div>
+      <div class="web-dot" style="left: 68px; background: #febc2e"></div>
+      <div class="web-dot" style="left: 108px; background: #28c840"></div>
+      <div id="web-url">
+        <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" /></svg>
+        <span>play.nilo.io<span id="web-path">/play/exploding-ducks</span></span>
+      </div>
+      <img id="web-logo" src="assets/img/nilo-logo-black.svg" alt="Nilo" />
+    </div>
+    <div id="hud-all" data-layout-allow-overflow data-layout-allow-caption-zone>
+      <div id="hud-top">
+        <div id="hud-portrait"></div>
+        <div id="hud-lv" data-layout-allow-overlap><span id="hud-lv4">LV 4</span><span id="hud-lv5">LV 5</span></div>
+        <div id="hud-hp"><div id="hud-hp-back"><div id="hud-hp-fill"></div></div></div>
+        <div id="hud-eggs">
+          <div class="hud-egg" id="hud-egg1"></div>
+          <div class="hud-egg" id="hud-egg2"></div>
+          <div class="hud-egg" id="hud-egg3"></div>
+          <div class="hud-count hud-ink" id="hud-n3">3/3</div>
+          <div class="hud-count hud-ink" id="hud-n2">2/3</div>
+        </div>
+        <div id="hud-minus" class="hud-ink">-1</div>
+        <div id="hud-xp"><div id="hud-xp-fill"></div></div>
+        <div class="hud-zone" id="hud-zone-a">CRYPT 1-1</div>
+        <div class="hud-zone" id="hud-zone-b" data-layout-allow-overlap>BOSS ROOM</div>
+        <div class="hud-zone" id="hud-zone-c" data-layout-allow-overlap>MODERN WING</div>
+      </div>
+      <div id="hud-lvup" data-layout-ignore>LEVEL UP!</div>
+      <div id="hud-bot">
+        <div id="hud-stick"><div id="hud-knob"></div></div>
+        <div id="hud-btn"><div id="hud-btn-cd"></div></div>
+        <div id="hud-btn-label" class="hud-ink">EXPLODE</div>
+        <div id="hud-btn-key">SPACE</div>
+      </div>
+      <div id="hud-boss">
+        <div class="hud-boss-name" id="hud-boss-n1">King Slime</div>
+        <div class="hud-boss-name" id="hud-boss-n2" data-layout-allow-overlap>Bone Wizard</div>
+        <div class="hud-boss-name" id="hud-boss-n3" data-layout-allow-overlap>Giant Foot</div>
+        <div id="hud-boss-bar"><div id="hud-boss-fill"></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const on = { opacity: 1, visibility: "visible" };
+    const off = { opacity: 0, visibility: "hidden" };
+    const later = (v) => Object.assign({ immediateRender: false }, v);
+
+    // ── on screen: the pitch 6.38-14.12, the failed import 16.37-18.00, portal and gallery 19.94-25.43 ──
+    tl.set("#hud-boss", off, 0);
+    ["#hud-all", "#web-bar"].forEach((q) => {
+      tl.set(q, on, 6.38); tl.set(q, off, 14.12);
+      tl.set(q, on, 16.37); tl.set(q, off, 18.0);
+      tl.set(q, on, 19.94); tl.set(q, off, 25.43);
+    });
+    tl.fromTo("#hud-top", { y: -210 }, { y: 0, duration: 0.2, ease: "back.out(1.8)" }, 6.38);
+    tl.fromTo("#hud-bot", { y: 130 }, { y: 0, duration: 0.2, ease: "back.out(1.8)" }, 6.38);
+    tl.fromTo("#web-bar", { y: -140 }, { y: 0, duration: 0.18, ease: "power3.out" }, 6.38);
+
+    // ── joystick follows the play ──
+    const knob = [
+      [6.42, 0, -34], [7.05, 18, -22], [7.4, 0, 0], [8.28, 0, -36], [10.64, 0, -8], [11.34, 0, 32], [11.9, -30, 10],
+      [12.3, 28, -18], [12.7, 0, 0], [12.94, 22, -28], [13.54, 0, 0],
+      [19.96, 0, -34], [20.24, 0, 0], [20.8, 26, -26], [21.05, 0, 0], [21.72, 0, -30], [22.5, -22, -22], [23.3, 22, -24], [23.86, 0, 0],
+    ];
+    let kx = 0, ky = 0;
+    knob.forEach(([t, x, y], i) => {
+      const from = { x: kx, y: ky }, to = { x, y, duration: 0.14, ease: "power2.out" };
+      tl.fromTo("#hud-knob", from, i ? later(to) : to, t);
+      kx = x; ky = y;
+    });
+
+    // ── 7.38 the explosion: button press, cooldown wipe, HP cost ──
+    tl.fromTo("#hud-btn", { scale: 1 }, { scale: 0.84, duration: 0.05, ease: "power2.in" }, 7.32);
+    tl.fromTo("#hud-btn", { scale: 0.84 }, later({ scale: 1, duration: 0.14, ease: "back.out(3)" }), 7.38);
+    tl.set("#hud-btn-cd", { opacity: 1 }, 7.38);
+    tl.fromTo("#hud-btn-cd", { scaleY: 1 }, { scaleY: 0, duration: 2.6, ease: "none" }, 7.38);
+    tl.fromTo("#hud-hp-fill", { scaleX: 1 }, { scaleX: 0.72, duration: 0.22, ease: "power3.out" }, 7.4);
+    tl.fromTo("#hud-hp", { scale: 1.12 }, later({ scale: 1, duration: 0.25, ease: "elastic.out(1, 0.5)" }), 7.4);
+
+    // ── 8.28 "an RPG": the XP bar fills and the level ticks over on the word (8.70) ──
+    tl.fromTo("#hud-xp-fill", { scaleX: 0.62 }, { scaleX: 1, duration: 0.4, ease: "power2.in" }, 8.3);
+    tl.set("#hud-lv4", { display: "none" }, 8.7);
+    tl.set("#hud-lv5", { display: "inline" }, 8.7);
+    tl.fromTo("#hud-lv", { scale: 1.8 }, later({ scale: 1, duration: 0.3, ease: "elastic.out(1, 0.45)" }), 8.7);
+    tl.fromTo("#hud-xp-fill", { scaleX: 1 }, later({ scaleX: 0.08, duration: 0.2, ease: "power2.out" }), 8.76);
+    tl.set("#hud-lvup", { opacity: 1 }, 8.7);
+    tl.fromTo("#hud-lvup", { scale: 0.3, rotation: -10 }, { scale: 1, rotation: -4, duration: 0.14, ease: "back.out(2.4)" }, 8.7);
+    tl.fromTo("#hud-lvup", { y: 0 }, { y: -40, duration: 0.42, ease: "none" }, 8.84);
+    tl.set("#hud-lvup", { opacity: 0 }, 9.26);
+
+    // the zone pill steps aside for the in-world "NEST 40m" marker
+    tl.set("#hud-zone-a", { opacity: 0 }, 9.48);
+    tl.set("#hud-zone-a", { opacity: 1 }, 10.64);
+
+    // ── 11.34 the bosses: red pill, a name plate and a full bar per cut; the foot takes most of the HP (12.70) ──
+    tl.set("#hud-zone-a", { opacity: 0 }, 11.34);
+    tl.set("#hud-zone-b", { opacity: 1 }, 11.34);
+    tl.fromTo("#hud-zone-b", { scale: 1.5 }, { scale: 1, duration: 0.2, ease: "back.out(2)" }, 11.34);
+    tl.set("#hud-boss", on, 11.34);
+    [["#hud-boss-n1", 11.34], ["#hud-boss-n2", 11.9], ["#hud-boss-n3", 12.3]].forEach(([q, t], i) => {
+      tl.set(".hud-boss-name", { display: "none" }, t);
+      tl.set(q, { display: "block" }, t + 0.001);
+      tl.fromTo("#hud-boss", { y: 30 }, i ? later({ y: 0, duration: 0.14, ease: "power3.out" }) : { y: 0, duration: 0.14, ease: "power3.out" }, t);
+      tl.fromTo("#hud-boss-fill", { scaleX: 0 }, i ? later({ scaleX: 1, duration: 0.26, ease: "power2.out" }) : { scaleX: 1, duration: 0.26, ease: "power2.out" }, t + 0.02);
+    });
+    tl.fromTo("#hud-hp-fill", { scaleX: 0.72 }, later({ scaleX: 0.18, duration: 0.12, ease: "power3.out" }), 12.7);
+    tl.fromTo("#hud-hp", { scale: 1.25 }, later({ scale: 1, duration: 0.22, ease: "elastic.out(1, 0.45)" }), 12.7);
+    tl.set("#hud-boss", off, 12.94);
+    tl.set("#hud-zone-b", { opacity: 0 }, 12.94);
+    tl.set("#hud-zone-a", { opacity: 1 }, 12.94);
+
+    // ── 13.54 an egg breaks ──
+    tl.set("#hud-egg3", { backgroundColor: "#5d5870", opacity: 0.55 }, 13.54);
+    tl.set("#hud-n3", { display: "none" }, 13.54);
+    tl.set("#hud-n2", { display: "block" }, 13.54);
+    tl.fromTo("#hud-eggs", { scale: 1.45 }, later({ scale: 1, duration: 0.3, ease: "elastic.out(1, 0.45)" }), 13.54);
+    tl.set("#hud-minus", { opacity: 1 }, 13.54);
+    tl.fromTo("#hud-minus", { y: 0, scale: 1.6 }, { y: -34, scale: 1, duration: 0.5, ease: "power2.out" }, 13.54);
+    tl.set("#hud-minus", { opacity: 0 }, 14.1);
+
+    // ── 16.37 a fresh run after the restart: everything back to full ──
+    tl.set("#hud-egg3", { backgroundColor: "#fff6df", opacity: 1 }, 16.37);
+    tl.set("#hud-n3", { display: "block" }, 16.37);
+    tl.set("#hud-n2", { display: "none" }, 16.37);
+    tl.set("#hud-hp-fill", { scaleX: 1 }, 16.37);
+    tl.set("#hud-xp-fill", { scaleX: 0 }, 16.37);
+    tl.set("#hud-lv4", { display: "inline" }, 16.37);
+    tl.set("#hud-lv5", { display: "none" }, 16.37);
+    tl.set("#hud-btn-cd", { opacity: 0 }, 16.37);
+
+    // ── 21.70 through the portal: a new zone ──
+    tl.set("#hud-zone-a", { opacity: 0 }, 21.7);
+    tl.set("#hud-zone-c", { opacity: 1 }, 21.7);
+    tl.fromTo("#hud-zone-c", { scale: 1.6 }, { scale: 1, duration: 0.22, ease: "back.out(2)" }, 21.72);
+
+    window.__timelines["hud"] = tl;
+  </script>
+</template>

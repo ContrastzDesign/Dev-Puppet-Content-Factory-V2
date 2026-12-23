@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* White context pill, about 15% from the top: one per section. */
+    .lb {
+      position: absolute;
+      left: 0;
+      top: 296px;
+      width: 1080px;
+      height: 102px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .lb-box {
+      height: 102px;
+      padding: 0 32px;
+      border-radius: 16px;
+      background: #ffffff;
+      font-family: Roboto;
+      font-weight: 700;
+      font-size: 62px;
+      line-height: 102px;
+      letter-spacing: -1px;
+      color: #0b0b0b;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+  <div id="root" data-composition-id="labels" data-width="1080" data-height="1920">
+    <div id="lb0" class="lb"><div class="lb-box">They asked for Kirk...</div></div>
+    <div id="lb1" class="lb"><div class="lb-box">A web game on nilo.io...</div></div>
+    <div id="lb1b" class="lb"><div class="lb-box">Get your eggs home...</div></div>
+    <div id="lb2" class="lb"><div class="lb-box">One small problem...</div></div>
+    <div id="lb3" class="lb"><div class="lb-box">A compromise...</div></div>
+    <div id="lb4" class="lb"><div class="lb-box">A secret portal...</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const show = (sel, start, end, from) => {
+      tl.set(sel, { opacity: 1, visibility: "visible" }, start);
+      tl.fromTo(sel, { scale: from || 0.4 }, { scale: 1, duration: 0.12, ease: "back.out(2)" }, start);
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    };
+    show("#lb0", 0, 5.52, 0.9);
+    show("#lb1", 5.52, 8.28);
+    show("#lb1b", 8.28, 14.12);
+    show("#lb2", 15.7, 18.0);
+    show("#lb3", 18.0, 19.94);
+    show("#lb4", 19.94, 21.7);
+    window.__timelines["labels"] = tl;
+  </script>
+</template>

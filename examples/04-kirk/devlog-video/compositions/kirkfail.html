@@ -1,0 +1,261 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* ── the comment, small, top-left, while the duck talks (15.70-16.37) ── */
+    #kf-mini {
+      position: absolute;
+      inset: 0;
+    }
+    #kf-rig {
+      position: absolute;
+      left: 90px;
+      top: 575px;
+      width: 900px;
+      transform-origin: 50% 50%;
+    }
+    .mc-card {
+      background: #ffffff;
+      border: 9px solid #0b0b0b;
+      border-radius: 8px;
+      box-shadow: 14px 16px 0 #0b0b0b;
+      padding: 28px 34px 24px;
+      font-family: Roboto;
+    }
+    .mc-head {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      height: 116px;
+    }
+    .mc-av {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex: none;
+      background: #ffb02e;
+    }
+    .mc-av img {
+      display: block;
+      width: 116px;
+      height: 116px;
+      object-fit: cover;
+      object-position: 50% 30%;
+    }
+    .mc-user {
+      font-weight: 400;
+      font-size: 60px;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      color: #3a3a3a;
+      white-space: nowrap;
+    }
+    .mc-text {
+      margin-top: 14px;
+      height: 172px;
+      font-weight: 700;
+      font-size: 72px;
+      line-height: 86px;
+      letter-spacing: -2.5px;
+      color: #0b0b0b;
+      white-space: nowrap;
+    }
+    .mc-actions {
+      margin-top: 14px;
+      height: 44px;
+      font-weight: 500;
+      font-size: 34px;
+      line-height: 44px;
+      color: #606060;
+      white-space: nowrap;
+    }
+
+    /* ── the failed import (16.37-18.00): the game, a dragged-in sticker, three error boxes ── */
+    #kf-scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #14101f;
+      opacity: 0;
+      visibility: hidden;
+    }
+    #kf-still {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 55% 52%;
+    }
+    #kf-drag {
+      position: absolute;
+      left: 30px;
+      top: 730px;
+      width: 330px;
+      height: 427px;
+      transform-origin: 50% 60%;
+    }
+    #kf-kirk {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 330px;
+      height: 427px;
+    }
+    #kf-no {
+      position: absolute;
+      left: 226px;
+      top: -34px;
+      width: 132px;
+      height: 132px;
+      opacity: 0;
+    }
+    #kf-cur {
+      position: absolute;
+      left: 190px;
+      top: 250px;
+      width: 120px;
+      height: 120px;
+      transform-origin: 10% 10%;
+    }
+    .kf-dlg {
+      position: absolute;
+      width: 720px;
+      background: #ffffff;
+      border: 8px solid #0b0b0b;
+      border-radius: 14px;
+      box-shadow: 12px 14px 0 #0b0b0b;
+      overflow: hidden;
+      font-family: Roboto;
+      opacity: 0;
+      transform-origin: 50% 50%;
+    }
+    .kf-bar {
+      height: 64px;
+      padding: 0 18px 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 6px solid #0b0b0b;
+      background: #d9dce3;
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 1;
+      color: #3a3a3a;
+      white-space: nowrap;
+    }
+    .kf-bar svg {
+      width: 34px;
+      height: 34px;
+      flex: none;
+    }
+    .kf-body {
+      height: 150px;
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .kf-body svg {
+      width: 92px;
+      height: 92px;
+      flex: none;
+    }
+    .kf-msg {
+      font-weight: 700;
+      font-size: 46px;
+      line-height: 1;
+      letter-spacing: -1px;
+      color: #0b0b0b;
+      white-space: nowrap;
+    }
+    .kf-foot {
+      height: 92px;
+      padding: 0 26px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+    }
+    .kf-ok {
+      width: 170px;
+      height: 66px;
+      border-radius: 12px;
+      border: 6px solid #0b0b0b;
+      background: #1f7ae0;
+      font-weight: 900;
+      font-size: 36px;
+      line-height: 54px;
+      text-align: center;
+      color: #ffffff;
+    }
+  </style>
+  <div id="root" data-composition-id="kirkfail" data-width="1080" data-height="1920">
+    <div id="kf-mini">
+      <div id="kf-rig" data-layout-ignore>
+        <div class="mc-card">
+          <div class="mc-head">
+            <div class="mc-av"><img src="assets/memes/kirk-head-smile.png" alt="" /></div>
+            <div class="mc-user">@kirkify_everything</div>
+          </div>
+          <div class="mc-text">Can you add Kirk<br />to your game please?</div>
+          <div class="mc-actions">REPLY &nbsp; 2.4K replies</div>
+        </div>
+      </div>
+    </div>
+    <div id="kf-scene" data-layout-allow-overflow>
+      <img id="kf-still" data-layout-ignore src="assets/img/game-still.png" alt="" />
+      <div id="kf-drag" data-layout-ignore>
+        <img id="kf-kirk" src="assets/memes/kirk-sticker.png" alt="" />
+        <svg id="kf-no" viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="#e8253f" stroke="#0b0b0b" stroke-width="8" /><path d="M32 32 68 68M68 32 32 68" stroke="#ffffff" stroke-width="13" stroke-linecap="round" /></svg>
+        <svg id="kf-cur" viewBox="0 0 24 24"><path d="M4 2l15 11.2-6.6.9L16 21.4l-3 1.4-3.5-7.4L4 20z" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6" stroke-linejoin="round" /></svg>
+      </div>
+      <div class="kf-dlg" id="kf-d1" data-layout-ignore style="left: 310px; top: 440px">
+        <div class="kf-bar"><span>Exploding Ducks</span><svg viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19" stroke="#3a3a3a" stroke-width="4" stroke-linecap="round" /></svg></div>
+        <div class="kf-body"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="#e8253f" stroke="#0b0b0b" stroke-width="8" /><path d="M33 33 67 67M67 33 33 67" stroke="#ffffff" stroke-width="12" stroke-linecap="round" /></svg><div class="kf-msg">Can't add kirk.png</div></div>
+        <div class="kf-foot"><div class="kf-ok">OK</div></div>
+      </div>
+      <div class="kf-dlg" id="kf-d2" data-layout-ignore style="left: 340px; top: 600px">
+        <div class="kf-bar"><span>Exploding Ducks</span><svg viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19" stroke="#3a3a3a" stroke-width="4" stroke-linecap="round" /></svg></div>
+        <div class="kf-body"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="#e8253f" stroke="#0b0b0b" stroke-width="8" /><path d="M33 33 67 67M67 33 33 67" stroke="#ffffff" stroke-width="12" stroke-linecap="round" /></svg><div class="kf-msg">Kirk is not a duck</div></div>
+        <div class="kf-foot"><div class="kf-ok">OK</div></div>
+      </div>
+      <div class="kf-dlg" id="kf-d3" data-layout-ignore style="left: 300px; top: 760px">
+        <div class="kf-bar"><span>Exploding Ducks</span><svg viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19" stroke="#3a3a3a" stroke-width="4" stroke-linecap="round" /></svg></div>
+        <div class="kf-body"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="#e8253f" stroke="#0b0b0b" stroke-width="8" /><path d="M33 33 67 67M67 33 33 67" stroke="#ffffff" stroke-width="12" stroke-linecap="round" /></svg><div class="kf-msg">Kirk not found in lore</div></div>
+        <div class="kf-foot"><div class="kf-ok">OK</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const later = (v) => Object.assign({ immediateRender: false }, v);
+    // local time = video time - 15.70
+    // 0.00 the comment comes back, small, as the duck says "I don't even know..."
+    tl.fromTo("#kf-rig", { scale: 0.8, x: -196, y: -218, rotation: -12 }, { scale: 0.56, x: -196, y: -218, rotation: -5, duration: 0.14, ease: "back.out(2)" }, 0);
+    tl.fromTo("#kf-rig", { rotation: -5 }, later({ rotation: -7, duration: 0.5, ease: "sine.inOut" }), 0.16);
+    tl.set("#kf-mini", { opacity: 0 }, 0.67);
+
+    // 0.67 (16.37) "how to add": the game, and a cursor dragging the sticker in from the right
+    tl.set("#kf-scene", { opacity: 1, visibility: "visible" }, 0.67);
+    tl.fromTo("#kf-still", { scale: 1 }, { scale: 1.08, duration: 1.63, ease: "none" }, 0.67);
+    tl.fromTo("#kf-drag", { x: 1100, y: -160, rotation: 10, scale: 1.12 }, { x: 0, y: 0, rotation: -6, scale: 1.12, duration: 0.5, ease: "power3.out" }, 0.67);
+
+    // 1.23 (16.93) "Kirk": dropped. The game refuses, three times (1.23, 1.50, 1.71).
+    tl.fromTo("#kf-drag", { scale: 1.12 }, later({ scale: 1, duration: 0.1, ease: "back.out(3)" }), 1.23);
+    tl.set("#kf-cur", { opacity: 0 }, 1.25);
+    tl.set("#kf-no", { opacity: 1 }, 1.25);
+    tl.fromTo("#kf-no", { scale: 0.2, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.12, ease: "back.out(2.6)" }, 1.25);
+    [["#kf-d1", 1.23, -3], ["#kf-d2", 1.5, 2], ["#kf-d3", 1.71, -2]].forEach(([q, t, rot]) => {
+      tl.set(q, { opacity: 1 }, t);
+      tl.fromTo(q, { scale: 0.6, rotation: rot * 3 }, { scale: 1, rotation: rot, duration: 0.1, ease: "back.out(2)" }, t);
+    });
+    // each new box knocks the sticker; on the third it drops out of the game
+    tl.fromTo("#kf-drag", { rotation: -6 }, later({ rotation: 7, duration: 0.12, ease: "back.out(3)" }), 1.5);
+    tl.fromTo("#kf-drag", { y: 0, rotation: 7 }, later({ y: 1400, rotation: -50, duration: 0.4, ease: "power2.in" }), 1.71);
+    window.__timelines["kirkfail"] = tl;
+  </script>
+</template>

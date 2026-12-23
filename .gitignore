@@ -37,6 +37,32 @@ examples/02-exploding-duck/devlog-video/assets/sfx/roblox-oof.mp3
 examples/02-exploding-duck/devlog-video/.media/audio/sfx/yt_h9z8tocA5AQ.mp3
 examples/02-exploding-duck/devlog-video/.media/audio/sfx/yt_nKI__J_Vkas.mp3
 
+# The same for example 03.
+examples/03-o-algo/devlog-video/assets/memes/
+examples/03-o-algo/devlog-video/assets/sfx/metal-pipe.mp3
+examples/03-o-algo/devlog-video/assets/sfx/boss-roar.mp3
+examples/03-o-algo/devlog-video/assets/sfx/key-hit.mp3
+examples/03-o-algo/devlog-video/assets/sfx/keys-jingle.mp3
+examples/03-o-algo/devlog-video/assets/sfx/stomp-boom.mp3
+
+# Example 04: a real person's face on a film character, a game's TNT clip and sounds, all from
+# YouTube with no reuse licence, and everything that shows them. Sources are in its
+# .media/audio/sfx/CREDITS.md.
+examples/04-kirk/devlog-video/assets/memes/
+examples/04-kirk/blender/tex/
+examples/04-kirk/devlog-video/assets/footage/portal.mp4
+examples/04-kirk/devlog-video/assets/footage/gallery.mp4
+examples/04-kirk/devlog-video/assets/footage/found.mp4
+examples/04-kirk/devlog-video/assets/sfx/tnt-explosion.wav
+examples/04-kirk/devlog-video/assets/sfx/xp-error.wav
+examples/04-kirk/devlog-video/assets/sfx/tape-rewind.wav
+examples/04-kirk/devlog-video/assets/sfx/angel-choir.wav
+examples/04-kirk/devlog-video/assets/sfx/wrong-buzzer.wav
+# Its two chip tunes are made in code (examples/04-kirk/audio/synth.py), so they can be in the
+# repo. "Runaway" is a copyrighted song and stays out.
+!examples/04-kirk/devlog-video/assets/music/
+examples/04-kirk/devlog-video/assets/music/runaway.mp3
+
 # Kept out because the repo is public: frames from other creators' videos, and renders
 # that contain copyrighted music and memes.
 skills/devlog/references/screenshots/

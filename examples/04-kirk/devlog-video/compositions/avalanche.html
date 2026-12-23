@@ -1,0 +1,83 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* "This has gotten way too far": one more Kirk comment per beat, faster and faster, until the duck is buried.
+       A TNT block (index.html) lands on the pile at 4.36 and goes off at 5.03, so every card is down by 4.91. */
+    .av-card {
+      position: absolute;
+      height: 104px;
+      padding: 0 28px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #ffffff;
+      border: 7px solid #0b0b0b;
+      border-radius: 8px;
+      box-shadow: 9px 10px 0 #0b0b0b;
+      font-family: Roboto;
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      color: #0b0b0b;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    .av-dot {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 5px solid #0b0b0b;
+      flex: none;
+    }
+  </style>
+  <div id="root" data-composition-id="avalanche" data-width="1080" data-height="1920">
+    <div class="av-card" id="av1" data-layout-ignore style="left: 36px; top: 800px"><div class="av-dot" style="background: #ff5f57"></div><span>add kirk</span></div>
+    <div class="av-card" id="av2" data-layout-ignore style="left: 560px; top: 610px"><div class="av-dot" style="background: #2e9bff"></div><span>KIRK WHEN??</span></div>
+    <div class="av-card" id="av3" data-layout-ignore style="left: 30px; top: 1040px"><div class="av-dot" style="background: #28c840"></div><span>kirk dlc pls</span></div>
+    <div class="av-card" id="av4" data-layout-ignore style="left: 370px; top: 1450px"><div class="av-dot" style="background: #ffb02e"></div><span>no kirk no wishlist</span></div>
+    <div class="av-card" id="av5" data-layout-ignore style="left: 50px; top: 1600px"><div class="av-dot" style="background: #b04bff"></div><span>day 47 of asking for kirk</span></div>
+    <div class="av-card" id="av6" data-layout-ignore style="left: 430px; top: 1050px"><div class="av-dot" style="background: #ff5f57"></div><span>add kirk or i riot</span></div>
+    <div class="av-card" id="av7" data-layout-ignore style="left: 430px; top: 450px"><div class="av-dot" style="background: #1c9a2b"></div><span>kirk boss fight??</span></div>
+    <div class="av-card" id="av8" data-layout-ignore style="left: 20px; top: 920px"><div class="av-dot" style="background: #2e9bff"></div><span>KIRK KIRK KIRK</span></div>
+    <div class="av-card" id="av9" data-layout-ignore style="left: 550px; top: 860px"><div class="av-dot" style="background: #ffd21f"></div><span>kirk or unsub</span></div>
+    <div class="av-card" id="av10" data-layout-ignore style="left: 130px; top: 640px"><div class="av-dot" style="background: #ff7ac8"></div><span>where is kirk</span></div>
+    <div class="av-card" id="av11" data-layout-ignore style="left: 640px; top: 740px"><div class="av-dot" style="background: #ff5f57"></div><span>ADD HIM</span></div>
+    <div class="av-card" id="av12" data-layout-ignore style="left: 420px; top: 1720px"><div class="av-dot" style="background: #28c840"></div><span>kirk.</span></div>
+    <div class="av-card" id="av13" data-layout-ignore style="left: 338px; top: 760px"><div class="av-dot" style="background: #b04bff"></div><span>KIRK NOW</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // local time = video time - 3.77. [id, video time, fly-in dx, dy, resting rotation, resting scale]
+    const cards = [
+      ["#av1", 3.8, -700, 0, -7, 1],
+      ["#av2", 3.95, 700, -200, 6, 1],
+      ["#av3", 4.08, -700, 200, 5, 1],
+      ["#av4", 4.19, 300, 700, -4, 1],
+      ["#av5", 4.32, -500, 600, 3, 1],
+      ["#av6", 4.42, 800, 100, -6, 1],
+      ["#av7", 4.51, 500, -700, 4, 1],
+      ["#av8", 4.59, -800, -100, -9, 1],
+      ["#av9", 4.66, 800, 0, 8, 1],
+      ["#av10", 4.73, -600, -600, -4, 1],
+      ["#av11", 4.79, 700, -300, 7, 1],
+      ["#av12", 4.85, 0, 500, -3, 1],
+      ["#av13", 4.91, 0, -900, -5, 1.45],
+    ];
+    cards.forEach(([q, T, dx, dy, rot, sc]) => {
+      const t = T - 3.77;
+      tl.set(q, { opacity: 1 }, t);
+      tl.fromTo(q, { x: dx, y: dy, scale: sc * 1.35, rotation: rot * 3 }, { x: 0, y: 0, scale: sc, rotation: rot, duration: 0.12, ease: "power3.out" }, t);
+    });
+    // the last one lands on the duck's face: every card that has already settled jumps
+    cards.slice(0, 10).forEach(([q], i) => {
+      tl.fromTo(q, { y: 0 }, { y: i % 2 ? -22 : 18, duration: 0.05, ease: "power2.out", immediateRender: false }, 4.91 - 3.77);
+      tl.fromTo(q, { y: i % 2 ? -22 : 18 }, { y: 0, duration: 0.16, ease: "bounce.out", immediateRender: false }, 4.96 - 3.77);
+    });
+    window.__timelines["avalanche"] = tl;
+  </script>
+</template>

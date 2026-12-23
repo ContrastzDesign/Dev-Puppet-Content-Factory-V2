@@ -1,0 +1,254 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Lilita One";
+      src: url("assets/fonts/LilitaOne-Regular.ttf") format("truetype");
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* ── "a painting of him": a mystery picture, top-left over the portal ── */
+    #sr-myst {
+      position: absolute;
+      left: 60px;
+      top: 440px;
+      width: 240px;
+      height: 310px;
+      opacity: 0;
+      transform-origin: 50% 50%;
+    }
+    #sr-myst-pic {
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      width: 200px;
+      height: 270px;
+      border: 14px solid #e9b23c;
+      outline: 6px solid #0b0b0b;
+      background: #2a2340 url("assets/memes/painting-blur.png") center / cover no-repeat;
+      box-shadow: 10px 12px 0 #0b0b0b;
+    }
+    #sr-myst-q {
+      position: absolute;
+      left: 0;
+      top: 44px;
+      width: 240px;
+      text-align: center;
+      font-family: "Lilita One";
+      font-size: 210px;
+      line-height: 1;
+      color: #ffffff;
+      -webkit-text-stroke: 16px #0b0b0b;
+      paint-order: stroke fill;
+    }
+
+    /* ── the quest tracker (game UI, where the context pill usually sits) ── */
+    #sr-quest {
+      position: absolute;
+      left: 36px;
+      top: 300px;
+      height: 84px;
+      padding: 0 26px 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-radius: 20px;
+      border: 6px solid #1a1330;
+      background: rgba(26, 19, 48, 0.88);
+      font-family: "Lilita One";
+      font-size: 46px;
+      line-height: 1;
+      color: #ffffff;
+      white-space: nowrap;
+      opacity: 0;
+      transform-origin: 0% 50%;
+    }
+    #sr-quest svg {
+      width: 50px;
+      height: 50px;
+      flex: none;
+    }
+    #sr-q-on,
+    #sr-q-n1 {
+      display: none;
+    }
+    #sr-q-n0 {
+      color: #ffd21f;
+    }
+    #sr-q-n1 {
+      color: #7dff5a;
+    }
+
+    /* ── the search: a magnifier, three wrong guesses, then the plant ── */
+    #sr-mag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 240px;
+      height: 240px;
+      opacity: 0;
+      transform-origin: 37.5% 37.5%;
+    }
+    .sr-no {
+      position: absolute;
+      height: 84px;
+      padding: 0 26px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: 42px;
+      border: 7px solid #0b0b0b;
+      background: #e8253f;
+      box-shadow: 0 8px 0 rgba(11, 11, 11, 0.55);
+      font-family: Roboto;
+      font-weight: 900;
+      font-size: 50px;
+      line-height: 1;
+      color: #ffffff;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    .sr-no svg {
+      width: 46px;
+      height: 46px;
+      flex: none;
+    }
+    #sr-bang {
+      position: absolute;
+      left: 670px;
+      top: 640px;
+      width: 200px;
+      text-align: center;
+      font-family: "Lilita One";
+      font-size: 280px;
+      line-height: 1;
+      color: #ffd21f;
+      -webkit-text-stroke: 20px #0b0b0b;
+      paint-order: stroke fill;
+      opacity: 0;
+      transform-origin: 50% 80%;
+    }
+
+    /* ── found ── */
+    #sr-star {
+      position: absolute;
+      left: 320px;
+      top: 1270px;
+      width: 440px;
+      height: 440px;
+      opacity: 0;
+      transform-origin: 50% 50%;
+    }
+    #sr-found {
+      position: absolute;
+      left: 0;
+      top: 1431px;
+      width: 1080px;
+      text-align: center;
+      font-family: "Lilita One";
+      font-size: 118px;
+      line-height: 1;
+      color: #ffd21f;
+      -webkit-text-stroke: 18px #0b0b0b;
+      paint-order: stroke fill;
+      white-space: nowrap;
+      opacity: 0;
+      transform-origin: 50% 50%;
+    }
+  </style>
+  <div id="root" data-composition-id="search" data-width="1080" data-height="1920">
+    <div id="sr-myst" data-layout-ignore>
+      <div id="sr-myst-pic"></div>
+      <div id="sr-myst-q">?</div>
+    </div>
+
+    <div id="sr-quest" data-layout-ignore>
+      <svg id="sr-q-off" viewBox="0 0 50 50"><rect x="5" y="5" width="40" height="40" rx="9" fill="none" stroke="#ffffff" stroke-width="6" /></svg>
+      <svg id="sr-q-on" viewBox="0 0 50 50"><rect x="5" y="5" width="40" height="40" rx="9" fill="#1c9a2b" stroke="#ffffff" stroke-width="6" /><path d="M14 26 22 34 37 16" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span>FIND KIRK</span>
+      <span id="sr-q-n0">0/1</span>
+      <span id="sr-q-n1">1/1</span>
+    </div>
+
+    <div class="sr-no" id="sr-n1" data-layout-ignore style="left: 187px; top: 748px"><svg viewBox="0 0 50 50"><path d="M11 11 39 39M39 11 11 39" stroke="#ffffff" stroke-width="10" stroke-linecap="round" /></svg><span>NOT KIRK</span></div>
+    <div class="sr-no" id="sr-n2" data-layout-ignore style="left: 372px; top: 612px"><svg viewBox="0 0 50 50"><path d="M11 11 39 39M39 11 11 39" stroke="#ffffff" stroke-width="10" stroke-linecap="round" /></svg><span>NOT KIRK</span></div>
+    <div class="sr-no" id="sr-n3" data-layout-ignore style="left: 722px; top: 712px"><svg viewBox="0 0 50 50"><path d="M11 11 39 39M39 11 11 39" stroke="#ffffff" stroke-width="10" stroke-linecap="round" /></svg><span>NOT KIRK</span></div>
+
+    <div id="sr-bang" data-layout-ignore>!</div>
+    <svg id="sr-mag" data-layout-ignore viewBox="0 0 240 240">
+      <line x1="142" y1="142" x2="212" y2="212" stroke="#0b0b0b" stroke-width="44" stroke-linecap="round" />
+      <line x1="146" y1="146" x2="210" y2="210" stroke="#ffb02e" stroke-width="26" stroke-linecap="round" />
+      <circle cx="90" cy="90" r="70" fill="rgba(255,255,255,0.2)" stroke="#0b0b0b" stroke-width="24" />
+      <circle cx="90" cy="90" r="70" fill="none" stroke="#ffffff" stroke-width="10" />
+      <path d="M50 80a44 44 0 0 1 30-30" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.85" />
+    </svg>
+
+    <svg id="sr-star" data-layout-ignore viewBox="0 0 100 100"><path d="M50 0 57 32 80 10 67 38 100 36 72 51 97 72 64 65 68 98 50 71 30 97 36 64 3 70 28 50 0 33 33 37 21 9 43 32z" fill="#ffffff" stroke="#ffd21f" stroke-width="3" /></svg>
+    <div id="sr-found" data-layout-ignore>SECRET FOUND!</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const later = (v) => Object.assign({ immediateRender: false }, v);
+    const L = (T) => +(T - 19.94).toFixed(3); // local time = video time - 19.94
+
+    // 20.30 "a painting": the mystery picture
+    tl.set("#sr-myst", { opacity: 1 }, L(20.3));
+    tl.fromTo("#sr-myst", { scale: 0.2, rotation: -30 }, { scale: 1, rotation: -8, duration: 0.14, ease: "back.out(2.2)" }, L(20.3));
+    tl.fromTo("#sr-myst", { rotation: -8 }, later({ rotation: -3, duration: 0.6, ease: "sine.inOut" }), L(20.46));
+    tl.fromTo("#sr-myst", { scale: 1 }, later({ scale: 1.14, duration: 0.1, ease: "back.out(3)" }), L(20.9));
+    tl.set("#sr-myst", { opacity: 0 }, L(21.7));
+
+    // 21.84 in the gallery: the quest appears
+    tl.set("#sr-quest", { opacity: 1 }, L(21.84));
+    tl.fromTo("#sr-quest", { scale: 0.3, x: -200 }, { scale: 1, x: 0, duration: 0.14, ease: "back.out(2)" }, L(21.84));
+
+    // the magnifier: lens centre is (90, 90) inside its box, so x = target x - 90, y = target y - 90
+    const at = (x, y) => ({ x: x - 90, y: y - 90 });
+    const stops = [
+      // [arrive from, to, start, duration, ease]
+      [at(1250, 1500), at(362, 927), 21.9, 0.4, "power3.out"], // the egg sculpture
+      [at(362, 927), at(581, 858), 22.62, 0.28, "power2.inOut"], // the black canvas
+      [at(581, 858), at(1000, 862), 23.08, 0.22, "power2.inOut"], // the pink canvas
+      [at(1000, 862), at(760, 940), 23.62, 0.18, "power3.in"], // ...the plant
+    ];
+    tl.set("#sr-mag", { opacity: 1 }, L(21.9));
+    stops.forEach(([from, to, T, d, ease], i) => {
+      const v = Object.assign({ duration: d, ease }, to);
+      tl.fromTo("#sr-mag", from, i ? later(v) : v, L(T));
+    });
+    // it peers at each thing
+    [[22.3, 22.5], [22.9, 23.0], [23.3, 23.4]].forEach(([a, b]) => {
+      tl.fromTo("#sr-mag", { rotation: 0 }, later({ rotation: -12, duration: (b - a) / 2, ease: "sine.inOut" }), L(a));
+      tl.fromTo("#sr-mag", { rotation: -12 }, later({ rotation: 0, duration: (b - a) / 2, ease: "sine.inOut" }), L(a + (b - a) / 2));
+    });
+    // three wrong guesses, each on its buzz
+    [["#sr-n1", 22.5, -5], ["#sr-n2", 23.0, 4], ["#sr-n3", 23.4, -4]].forEach(([q, T, rot]) => {
+      tl.set(q, { opacity: 1 }, L(T));
+      tl.fromTo(q, { scale: 0.3, rotation: rot * 3 }, { scale: 1, rotation: rot, duration: 0.1, ease: "back.out(2.4)" }, L(T));
+    });
+    // 23.86 something behind the plant: the camera lunges, so the marks lunge with it
+    tl.set("#sr-bang", { opacity: 1 }, L(23.86));
+    tl.fromTo("#sr-bang", { scale: 0.2, rotation: -14 }, { scale: 1, rotation: 6, duration: 0.1, ease: "back.out(2.6)" }, L(23.86));
+    tl.fromTo("#sr-bang", { scale: 1 }, later({ scale: 1.5, duration: 0.14, ease: "power2.in" }), L(23.96));
+    tl.fromTo("#sr-mag", { scale: 1 }, { scale: 1.6, duration: 0.24, ease: "power3.in" }, L(23.86));
+    tl.set(["#sr-mag", "#sr-bang", "#sr-n1", "#sr-n2", "#sr-n3"], { opacity: 0 }, L(24.1));
+
+    // 24.25 the chord: found
+    tl.set("#sr-q-off", { display: "none" }, L(24.25));
+    tl.set("#sr-q-n0", { display: "none" }, L(24.25));
+    tl.set("#sr-q-on", { display: "block" }, L(24.25));
+    tl.set("#sr-q-n1", { display: "inline" }, L(24.25));
+    tl.set("#sr-quest", { backgroundColor: "#12602a" }, L(24.25));
+    tl.fromTo("#sr-quest", { scale: 1.4 }, later({ scale: 1, duration: 0.3, ease: "elastic.out(1, 0.45)" }), L(24.25));
+    tl.set("#sr-star", { opacity: 1 }, L(24.25));
+    tl.fromTo("#sr-star", { scale: 0.3, rotation: 0 }, { scale: 1.5, rotation: 14, duration: 0.14, ease: "power2.out" }, L(24.25));
+    tl.fromTo("#sr-star", { rotation: 14, scale: 1.5 }, later({ rotation: 40, scale: 1.12, duration: 1.0, ease: "power2.out" }), L(24.39));
+    tl.set("#sr-found", { opacity: 1 }, L(24.25));
+    tl.fromTo("#sr-found", { scale: 0.2, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.14, ease: "back.out(2.2)" }, L(24.25));
+    tl.fromTo("#sr-found", { scale: 1 }, later({ scale: 1.06, duration: 1.0, ease: "none" }), L(24.4));
+    window.__timelines["search"] = tl;
+  </script>
+</template>

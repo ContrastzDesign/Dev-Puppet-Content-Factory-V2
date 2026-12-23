@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Lilita One";
+        src: url("assets/fonts/LilitaOne-Regular.ttf") format("truetype");
+        font-display: block;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #2e9bff;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #2e9bff;
+      }
+      /* The channel's blue grid; shows behind the hook card, the browser window and the duck. */
+      #bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: #2e9bff url("assets/img/blue-grid.png") 0 0 / 1080px 1920px no-repeat;
+      }
+      /* Untimed wrapper per shot: punch-ins and shakes move this, never the timed <video>. */
+      .frame {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        transform-origin: 50% 50%;
+        z-index: 1;
+      }
+      .frame video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      #a-frame, #c2-frame, #dd-frame, #k-frame { transform-origin: 50% 47%; }
+      #b-frame { transform-origin: 50% 80%; }
+      #c-frame { transform-origin: 56% 58%; }
+      #d3-frame { transform-origin: 50% 62%; }
+      #h-frame { transform-origin: 50% 45%; }
+      #w-frame { transform-origin: 50% 40%; }
+      #e-frame { transform-origin: 42% 52%; }
+      #p-frame { transform-origin: 56.5% 44.8%; }
+      #g-frame { transform-origin: 70% 49%; }
+      #f-frame { transform-origin: 50% 38%; }
+
+      /* Browser window around the first gameplay shot: it is a web game on nilo.io.
+         Two rows: a tab strip (traffic dots, the Nilo tab) and the address row with the play link. */
+      #b-chrome {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+      }
+      #b-edge {
+        position: absolute;
+        left: -10px;
+        top: -10px;
+        width: 1100px;
+        height: 1940px;
+        border: 10px solid #0b0b0b;
+        box-shadow: 22px 26px 0 #0b0b0b;
+        background: #0b0b0b;
+      }
+      #b-bar {
+        position: absolute;
+        left: -10px;
+        top: -220px;
+        width: 1100px;
+        height: 220px;
+        border: 10px solid #0b0b0b;
+        border-bottom: 0;
+        border-radius: 30px 30px 0 0;
+        background: #e9ebf0;
+        box-shadow: 22px 26px 0 #0b0b0b;
+        font-family: Roboto;
+        font-weight: 700;
+        line-height: 1;
+        color: #0b0b0b;
+        white-space: nowrap;
+      }
+      .b-dot {
+        position: absolute;
+        top: 29px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 4px solid #0b0b0b;
+      }
+      #b-tab {
+        position: absolute;
+        left: 204px;
+        top: 14px;
+        width: 540px;
+        height: 83px;
+        padding: 0 22px;
+        border: 5px solid #0b0b0b;
+        border-bottom: 0;
+        border-radius: 22px 22px 0 0;
+        background: #ffffff;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 40px;
+        letter-spacing: -0.5px;
+      }
+      #b-tab img {
+        width: 80px;
+        height: 48px;
+        flex: none;
+      }
+      #b-tab-x {
+        margin-left: auto;
+        color: #8a8f98;
+      }
+      #b-plus {
+        position: absolute;
+        left: 768px;
+        top: 20px;
+        font-size: 54px;
+        color: #0b0b0b;
+      }
+      #b-row {
+        position: absolute;
+        left: 0;
+        top: 92px;
+        width: 1080px;
+        height: 118px;
+        border-top: 5px solid #0b0b0b;
+        background: #ffffff;
+      }
+      #b-url {
+        position: absolute;
+        left: 36px;
+        top: 14px;
+        width: 1008px;
+        height: 84px;
+        border-radius: 42px;
+        border: 5px solid #0b0b0b;
+        background: #f1f3f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        font-size: 54px;
+        letter-spacing: -1.5px;
+      }
+      #b-url svg {
+        width: 46px;
+        height: 46px;
+        fill: #0b0b0b;
+        flex: none;
+      }
+      .u-path {
+        color: #7a808a;
+      }
+      /* Minecraft TNT (keyed green screen): the block sits on the comment pile, the blast fills the frame. */
+      #tnt-wrap {
+        position: absolute;
+        left: 240px;
+        top: 660px;
+        width: 600px;
+        height: 600px;
+        z-index: 17;
+        pointer-events: none;
+      }
+      #tnt-wrap video {
+        display: block;
+        width: 600px;
+        height: 600px;
+      }
+      #tntb-wrap {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        z-index: 17;
+        pointer-events: none;
+      }
+      #tntb-wrap video {
+        display: block;
+        width: 1080px;
+        height: 1920px;
+      }
+      #flash {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        background: #ffffff;
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0.0"
+      data-duration="27.7"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="bg" data-layout-ignore></div>
+
+      <!-- ── V1: footage, back to back, all rendered in Blender. front / explode / enter / path / nest / horde / wizard / stomp / eggs
+           are episode 02's; portal, gallery, found and the four duck shots are new (blender/kirk.py, blender/duck.py). ── -->
+
+      <!-- A · vine boom: the duck pops up and stares, then looks around as the comments pile in. 120 px low so the card fits above -->
+      <div id="a-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-a" class="clip" src="assets/footage/duck-a.webm" data-start="2.25" data-duration="3.27" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- B · "I'm making a game": gameplay in a browser window that punches to full screen -->
+      <div id="b-frame" class="frame" data-layout-allow-overflow>
+        <div id="b-chrome" data-layout-ignore>
+          <div id="b-edge"></div>
+          <div id="b-bar">
+            <div class="b-dot" style="left: 40px; background: #ff5f57"></div>
+            <div class="b-dot" style="left: 92px; background: #febc2e"></div>
+            <div class="b-dot" style="left: 144px; background: #28c840"></div>
+            <div id="b-tab">
+              <img src="assets/img/nilo-logo-black.svg" alt="Nilo" />
+              <span>Exploding Ducks</span>
+              <span id="b-tab-x">&times;</span>
+            </div>
+            <div id="b-plus">+</div>
+            <div id="b-row">
+              <div id="b-url">
+                <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" /></svg>
+                <span>play.nilo.io<span class="u-path">/play/exploding-ducks</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <video id="shot-b" class="clip" src="assets/footage/front.mp4" data-start="5.52" data-duration="1.53" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- C · "Exploding Ducks": it blows up at 7.38 -->
+      <div id="c-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-c" class="clip" src="assets/footage/explode.mp4" data-start="7.05" data-duration="1.23" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- D · "an RPG game where you try to go back to your nest" -->
+      <div id="d1-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-d1" class="clip" src="assets/footage/enter.mp4" data-start="8.28" data-duration="1.2" data-track-index="0" muted playsinline></video>
+      </div>
+      <div id="d2-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-d2" class="clip" src="assets/footage/path.mp4" data-start="9.48" data-duration="1.16" data-track-index="0" muted playsinline></video>
+      </div>
+      <div id="d3-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-d3" class="clip" src="assets/footage/nest.mp4" data-start="10.64" data-duration="0.7" data-media-start="0.4" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- "while fighting different bosses": three bosses in 1.6 s; the foot lands at 12.70 -->
+      <div id="h-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-h" class="clip" src="assets/footage/horde.mp4" data-start="11.34" data-duration="0.56" data-track-index="0" muted playsinline></video>
+      </div>
+      <div id="w-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-w" class="clip" src="assets/footage/wizard.mp4" data-start="11.9" data-duration="0.4" data-media-start="1.1" data-track-index="0" muted playsinline></video>
+      </div>
+      <div id="s-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-s" class="clip" src="assets/footage/stomp.mp4" data-start="12.3" data-duration="0.64" data-media-start="0.55" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- E · "if you lose an egg": it breaks at 13.54 -->
+      <div id="e-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-e" class="clip" src="assets/footage/eggs.mp4" data-start="12.94" data-duration="1.18" data-media-start="0.033" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- R · "you have to start over": the whole run played backwards at 4.6x -->
+      <div id="r-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-r" class="clip" src="assets/footage/rewind.mp4" data-start="14.12" data-duration="1.1" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- "I don't even know": the duck shakes its head -->
+      <div id="c2-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-c2" class="clip" src="assets/footage/duck-c.webm" data-start="15.7" data-duration="0.67" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- "But to honor": slumped sigh, then stands tall on "honor" (18.50) -->
+      <div id="dd-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-dd" class="clip" src="assets/footage/duck-d.webm" data-start="18.0" data-duration="0.86" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- P · a portal opens in the crypt (20.11); the duck hops in at 20.92, the eggs follow -->
+      <div id="p-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-p" class="clip" src="assets/footage/portal.mp4" data-start="19.94" data-duration="1.76" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- G · the modern gallery on the other side: the one long hold. The painting is behind the plant -->
+      <div id="g-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-g" class="clip" src="assets/footage/gallery.mp4" data-start="21.7" data-duration="2.4" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- F · found it: the spotlight comes on at 24.20 -->
+      <div id="f-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-f" class="clip" src="assets/footage/found.mp4" data-start="24.1" data-duration="1.33" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- K · the duck low under the game's page; it jumps when the painting lands (26.78) -->
+      <div id="k-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-k" class="clip" src="assets/footage/duck-e.webm" data-start="25.43" data-duration="2.27" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <div id="flash" data-layout-ignore></div>
+
+      <!-- ── Graphics ── -->
+      <div id="kirkfail" data-composition-id="kirkfail" data-composition-src="compositions/kirkfail.html" data-start="15.7" data-duration="2.3" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 9"></div>
+      <div id="pile" data-composition-id="pile" data-composition-src="compositions/pile.html" data-start="18.0" data-duration="1.94" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 9"></div>
+      <div id="hud" data-composition-id="hud" data-composition-src="compositions/hud.html" data-start="0.0" data-duration="27.7" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <div id="search" data-composition-id="search" data-composition-src="compositions/search.html" data-start="19.94" data-duration="5.49" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 11"></div>
+      <div id="labels" data-composition-id="labels" data-composition-src="compositions/labels.html" data-start="0.0" data-duration="27.7" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 12"></div>
+      <div id="restart" data-composition-id="restart" data-composition-src="compositions/restart.html" data-start="14.12" data-duration="1.58" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 13"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="5.52" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 15"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="25.43" data-duration="2.27" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 15"></div>
+      <div id="avalanche" data-composition-id="avalanche" data-composition-src="compositions/avalanche.html" data-start="3.77" data-duration="1.75" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 16"></div>
+
+      <!-- TNT · a Minecraft TNT block lands on the comment pile (4.36), blinks, and goes off on "FAR" (5.03).
+           The smoke hides the cut to the game at 5.52 and clears over the browser window. Both clips are the same
+           green-screen upload, keyed (source in .media/audio/sfx/CREDITS.md). -->
+      <div id="tnt-wrap" data-layout-ignore>
+        <video id="meme-tnt" class="clip" src="assets/memes/tnt-block.webm" data-start="4.23" data-duration="0.8" data-track-index="1" muted playsinline></video>
+      </div>
+      <div id="tntb-wrap" data-layout-ignore>
+        <video id="meme-tnt-blast" class="clip" src="assets/memes/tnt-blast.webm" data-start="5.03" data-duration="1.5" data-track-index="1" muted playsinline></video>
+      </div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0.0" data-duration="27.7" data-track-index="6" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 20"></div>
+
+      <!-- ── Voice: ElevenLabs. The comment is a cartoon voice; the narrator is Kevin, cut per sentence. ── -->
+      <audio id="vo-comment" class="clip" src="assets/voice/comment.wav" data-start="0.05" data-duration="2.2" data-track-index="7" data-volume="1.287" data-fade-out="0.04"></audio>
+      <audio id="vo-1" class="clip" src="assets/voice/kevin.wav" data-start="2.8" data-duration="0.9" data-media-start="0" data-track-index="8" data-volume="0.994" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-2" class="clip" src="assets/voice/kevin.wav" data-start="3.7" data-duration="1.75" data-media-start="1.23" data-track-index="8" data-volume="0.994" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-3" class="clip" src="assets/voice/kevin.wav" data-start="5.52" data-duration="0.47" data-media-start="3.33" data-track-index="8" data-volume="0.994" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-4" class="clip" src="assets/voice/kevin.wav" data-start="6.06" data-duration="2.22" data-media-start="4.02" data-track-index="8" data-volume="0.994" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-5" class="clip" src="assets/voice/kevin.wav" data-start="8.32" data-duration="4.62" data-media-start="6.5" data-track-index="8" data-volume="0.994" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-6" class="clip" src="assets/voice/kevin.wav" data-start="12.97" data-duration="1.02" data-media-start="11.5" data-track-index="8" data-volume="0.994" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-7" class="clip" src="assets/voice/kevin.wav" data-start="14.06" data-duration="1.16" data-media-start="12.84" data-track-index="8" data-volume="0.994" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-8" class="clip" src="assets/voice/kevin.wav" data-start="15.7" data-duration="2.05" data-media-start="14.45" data-track-index="8" data-volume="0.994" data-fade-in="0.01" data-fade-out="0.08"></audio>
+      <audio id="vo-9" class="clip" src="assets/voice/kevin.wav" data-start="17.98" data-duration="5.08" data-media-start="16.76" data-track-index="8" data-volume="0.994" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-10" class="clip" src="assets/voice/kevin-last.wav" data-start="25.48" data-duration="1.19" data-track-index="8" data-volume="0.994" data-fade-in="0.01" data-fade-out="0.04"></audio>
+
+      <!-- ── Music: "Runaway", the channel's usual track (copyrighted: see CREDITS.md). Silent for the vine boom and the stare,
+           cut on the egg break and for the error boxes; a bar accent lands on the TNT blast (5.03); the one drop (media 2.78)
+           lands with the portal at 19.94 and stops for the search; a low reprise under the end card stops when the painting
+           lands. The first cut's chip tune (assets/music/chip-a.wav, chip-b.wav, made by audio/synth.py) is still in the folder. ── -->
+      <audio id="bgm-1" class="clip" src="assets/music/runaway.mp3" data-start="0" data-duration="2.24" data-media-start="5.57" data-track-index="9" data-volume="0.351" data-fade-out="0.02"></audio>
+      <audio id="bgm-2" class="clip" src="assets/music/runaway.mp3" data-start="3.77" data-duration="9.77" data-media-start="7.1" data-track-index="9" data-volume="0.351" data-fade-in="0.02" data-fade-out="0.03"></audio>
+      <audio id="bgm-3" class="clip" src="assets/music/runaway.mp3" data-start="15.7" data-duration="1.71" data-media-start="18.33" data-track-index="9" data-volume="0.328" data-fade-in="0.02" data-fade-out="0.03"></audio>
+      <audio id="bgm-4" class="clip" src="assets/music/runaway.mp3" data-start="19.94" data-duration="3.56" data-media-start="2.76" data-track-index="9" data-volume="0.374" data-fade-out="0.03"></audio>
+      <audio id="bgm-5" class="clip" src="assets/music/runaway.mp3" data-start="25.43" data-duration="1.35" data-media-start="8.33" data-track-index="9" data-volume="0.351" data-fade-in="0.02" data-fade-out="0.02"></audio>
+
+      <!-- ── Sound effects (lanes 10-13). Meme sounds are yt-dlp downloads, hf-* are HyperFrames' own. Credits: .media/audio/sfx/CREDITS.md ── -->
+      <audio id="sfx-card-in" class="clip" src="assets/sfx/whoosh.mp3" data-start="0" data-duration="0.57" data-track-index="10" data-volume="0.351"></audio>
+      <audio id="sfx-type-1" class="clip" src="assets/sfx/hf-typing.mp3" data-start="0.12" data-duration="0.9" data-track-index="11" data-volume="1.755"></audio>
+      <audio id="sfx-kirk-up" class="clip" src="assets/sfx/boing.mp3" data-start="0.77" data-duration="0.6" data-track-index="12" data-volume="0.351" data-fade-out="0.1"></audio>
+      <audio id="sfx-punch-in" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="0.75" data-duration="0.5" data-track-index="10" data-volume="0.351"></audio>
+      <audio id="sfx-type-2" class="clip" src="assets/sfx/hf-typing.mp3" data-start="1.17" data-duration="0.86" data-media-start="0.3" data-track-index="11" data-volume="1.755"></audio>
+      <audio id="sfx-shrink" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="2.02" data-duration="0.3" data-track-index="13" data-volume="0.292" data-fade-out="0.05"></audio>
+      <audio id="sfx-vine-boom" class="clip" src="assets/sfx/vine-boom.mp3" data-start="2.25" data-duration="0.62" data-track-index="10" data-volume="0.562" data-fade-out="0.3"></audio>
+      <audio id="sfx-squeak" class="clip" src="assets/sfx/duck-squeak.mp3" data-start="2.8" data-duration="0.6" data-track-index="13" data-volume="0.211"></audio>
+      <!-- the comments pile in: a pop per card, then clicks as they speed up -->
+      <audio id="sfx-av-1" class="clip" src="assets/sfx/pop.mp3" data-start="3.8" data-duration="0.15" data-media-start="0.08" data-track-index="10" data-volume="0.292" data-fade-out="0.02"></audio>
+      <audio id="sfx-av-2" class="clip" src="assets/sfx/pop.mp3" data-start="3.95" data-duration="0.13" data-media-start="0.08" data-track-index="10" data-volume="0.292" data-fade-out="0.02"></audio>
+      <audio id="sfx-av-3" class="clip" src="assets/sfx/pop.mp3" data-start="4.08" data-duration="0.11" data-media-start="0.08" data-track-index="10" data-volume="0.292" data-fade-out="0.02"></audio>
+      <audio id="sfx-av-4" class="clip" src="assets/sfx/pop.mp3" data-start="4.19" data-duration="0.13" data-media-start="0.08" data-track-index="10" data-volume="0.292" data-fade-out="0.02"></audio>
+      <audio id="sfx-av-5" class="clip" src="assets/sfx/pop.mp3" data-start="4.32" data-duration="0.1" data-media-start="0.08" data-track-index="10" data-volume="0.292" data-fade-out="0.02"></audio>
+      <audio id="sfx-av-6" class="clip" src="assets/sfx/pop.mp3" data-start="4.42" data-duration="0.09" data-media-start="0.08" data-track-index="10" data-volume="0.292" data-fade-out="0.02"></audio>
+      <audio id="sfx-av-7" class="clip" src="assets/sfx/pop.mp3" data-start="4.51" data-duration="0.08" data-media-start="0.08" data-track-index="10" data-volume="0.292" data-fade-out="0.02"></audio>
+      <audio id="sfx-av-8" class="clip" src="assets/sfx/pop.mp3" data-start="4.59" data-duration="0.07" data-media-start="0.08" data-track-index="10" data-volume="0.292" data-fade-out="0.02"></audio>
+      <audio id="sfx-av-9" class="clip" src="assets/sfx/pop.mp3" data-start="4.66" data-duration="0.07" data-media-start="0.08" data-track-index="10" data-volume="0.292" data-fade-out="0.02"></audio>
+      <audio id="sfx-av-10" class="clip" src="assets/sfx/pop.mp3" data-start="4.73" data-duration="0.06" data-media-start="0.08" data-track-index="10" data-volume="0.292" data-fade-out="0.02"></audio>
+      <audio id="sfx-av-11" class="clip" src="assets/sfx/pop.mp3" data-start="4.79" data-duration="0.06" data-media-start="0.08" data-track-index="10" data-volume="0.292" data-fade-out="0.02"></audio>
+      <audio id="sfx-av-12" class="clip" src="assets/sfx/pop.mp3" data-start="4.85" data-duration="0.06" data-media-start="0.08" data-track-index="10" data-volume="0.292" data-fade-out="0.02"></audio>
+      <audio id="sfx-av-13" class="clip" src="assets/sfx/pop.mp3" data-start="4.91" data-duration="0.12" data-media-start="0.08" data-track-index="10" data-volume="0.421" data-fade-out="0.02"></audio>
+      <audio id="sfx-tnt-land" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="4.36" data-duration="0.3" data-track-index="12" data-volume="0.14" data-fade-out="0.12"></audio>
+      <audio id="sfx-tnt" class="clip" src="assets/sfx/tnt-explosion.wav" data-start="4.28" data-duration="2.5" data-track-index="13" data-volume="0.936" data-fade-out="0.8"></audio>
+      <audio id="sfx-zoom" class="clip" src="assets/sfx/whoosh.mp3" data-start="6.06" data-duration="0.57" data-track-index="10" data-volume="0.304"></audio>
+      <audio id="sfx-explosion" class="clip" src="assets/sfx/explosion.mp3" data-start="7.4" data-duration="1.9" data-track-index="10" data-volume="0.421" data-fade-out="0.4"></audio>
+      <audio id="sfx-enter" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="8.26" data-duration="0.5" data-track-index="11" data-volume="0.187"></audio>
+      <audio id="sfx-levelup" class="clip" src="assets/sfx/sparkle.mp3" data-start="8.7" data-duration="0.6" data-track-index="12" data-volume="0.281" data-fade-out="0.25"></audio>
+      <audio id="sfx-nest" class="clip" src="assets/sfx/hf-ping.mp3" data-start="10.86" data-duration="0.48" data-media-start="0.3" data-track-index="12" data-volume="0.702" data-fade-out="0.2"></audio>
+      <audio id="sfx-boss-1" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="11.34" data-duration="0.5" data-track-index="10" data-volume="0.105" data-fade-out="0.15"></audio>
+      <audio id="sfx-boss-2" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="11.9" data-duration="0.38" data-track-index="11" data-volume="0.105" data-fade-out="0.12"></audio>
+      <audio id="sfx-boss-3" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="12.3" data-duration="0.4" data-track-index="12" data-volume="0.351" data-fade-out="0.05"></audio>
+      <audio id="sfx-stomp" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="12.7" data-duration="0.4" data-track-index="10" data-volume="0.281" data-fade-out="0.25"></audio>
+      <audio id="sfx-egg-crack" class="clip" src="assets/sfx/egg-crack.mp3" data-start="13.54" data-duration="0.9" data-track-index="10" data-volume="0.538"></audio>
+      <audio id="sfx-egg-thud" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="13.55" data-duration="0.6" data-track-index="13" data-volume="0.105" data-fade-out="0.3"></audio>
+      <audio id="sfx-rewind" class="clip" src="assets/sfx/tape-rewind.wav" data-start="14.14" data-duration="1.08" data-track-index="11" data-volume="0.175" data-fade-out="0.08"></audio>
+      <audio id="sfx-black-1" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="15.22" data-duration="0.2" data-track-index="10" data-volume="0.234" data-fade-out="0.06"></audio>
+      <audio id="sfx-black-2" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="15.4" data-duration="0.3" data-track-index="12" data-volume="0.281" data-fade-out="0.1"></audio>
+      <audio id="sfx-squeak-2" class="clip" src="assets/sfx/duck-squeak.mp3" data-start="15.7" data-duration="0.6" data-track-index="13" data-volume="0.187"></audio>
+      <audio id="sfx-drag" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="16.37" data-duration="0.5" data-track-index="10" data-volume="0.257"></audio>
+      <audio id="sfx-error-1" class="clip" src="assets/sfx/xp-error.wav" data-start="16.9" data-duration="0.5" data-track-index="11" data-volume="0.199" data-fade-out="0.1"></audio>
+      <audio id="sfx-error-2" class="clip" src="assets/sfx/xp-error.wav" data-start="17.17" data-duration="0.5" data-track-index="12" data-volume="0.199" data-fade-out="0.1"></audio>
+      <audio id="sfx-error-3" class="clip" src="assets/sfx/xp-error.wav" data-start="17.38" data-duration="0.88" data-track-index="13" data-volume="0.257"></audio>
+      <audio id="sfx-honor" class="clip" src="assets/sfx/pop.mp3" data-start="18.5" data-duration="0.3" data-media-start="0.08" data-track-index="13" data-volume="0.351" data-fade-out="0.05"></audio>
+      <audio id="sfx-riser" class="clip" src="assets/sfx/hf-riser.mp3" data-start="18.64" data-duration="1.3" data-media-start="2.8" data-track-index="14" data-volume="0.117" data-fade-in="0.5" data-fade-out="0.03"></audio>
+      <audio id="sfx-pile" class="clip" src="assets/sfx/whoosh.mp3" data-start="18.86" data-duration="0.5" data-track-index="10" data-volume="0.211"></audio>
+      <audio id="sfx-stamp" class="clip" src="assets/sfx/stamp.wav" data-start="19.36" data-duration="0.6" data-track-index="11" data-volume="0.526"></audio>
+      <audio id="sfx-portal" class="clip" src="assets/sfx/magic-charge.mp3" data-start="19.94" data-duration="1.9" data-media-start="0.05" data-track-index="10" data-volume="0.234" data-fade-in="0.03" data-fade-out="0.2"></audio>
+      <audio id="sfx-jump" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="20.9" data-duration="0.5" data-track-index="11" data-volume="0.257"></audio>
+      <audio id="sfx-egg-1" class="clip" src="assets/sfx/pop.mp3" data-start="21.06" data-duration="0.13" data-media-start="0.08" data-track-index="12" data-volume="0.234" data-fade-out="0.03"></audio>
+      <audio id="sfx-egg-2" class="clip" src="assets/sfx/pop.mp3" data-start="21.19" data-duration="0.13" data-media-start="0.08" data-track-index="12" data-volume="0.234" data-fade-out="0.03"></audio>
+      <audio id="sfx-egg-3" class="clip" src="assets/sfx/pop.mp3" data-start="21.32" data-duration="0.2" data-media-start="0.08" data-track-index="12" data-volume="0.234" data-fade-out="0.03"></audio>
+      <audio id="sfx-through" class="clip" src="assets/sfx/whoosh.mp3" data-start="21.5" data-duration="0.57" data-track-index="13" data-volume="0.211"></audio>
+      <audio id="sfx-quest" class="clip" src="assets/sfx/hf-click-soft.mp3" data-start="21.84" data-duration="0.24" data-track-index="11" data-volume="0.468"></audio>
+      <audio id="sfx-not-1" class="clip" src="assets/sfx/wrong-buzzer.wav" data-start="22.5" data-duration="0.2" data-track-index="11" data-volume="0.082" data-fade-out="0.04"></audio>
+      <audio id="sfx-not-2" class="clip" src="assets/sfx/wrong-buzzer.wav" data-start="23.0" data-duration="0.2" data-track-index="11" data-volume="0.164" data-fade-out="0.04"></audio>
+      <audio id="sfx-not-3" class="clip" src="assets/sfx/wrong-buzzer.wav" data-start="23.4" data-duration="0.34" data-track-index="11" data-volume="0.211" data-fade-out="0.06"></audio>
+      <audio id="sfx-dash" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="23.6" data-duration="0.3" data-track-index="10" data-volume="0.351"></audio>
+      <audio id="sfx-bang" class="clip" src="assets/sfx/pop.mp3" data-start="23.86" data-duration="0.24" data-media-start="0.08" data-track-index="12" data-volume="0.526" data-fade-out="0.04"></audio>
+      <audio id="sfx-found" class="clip" src="assets/sfx/angel-choir.wav" data-start="24.1" data-duration="1.4" data-track-index="10" data-volume="0.585" data-fade-out="0.3"></audio>
+      <audio id="sfx-found-star" class="clip" src="assets/sfx/sparkle.mp3" data-start="24.25" data-duration="0.6" data-track-index="12" data-volume="0.351" data-fade-out="0.25"></audio>
+      <audio id="sfx-page" class="clip" src="assets/sfx/whoosh.mp3" data-start="25.43" data-duration="0.5" data-track-index="11" data-volume="0.211"></audio>
+      <audio id="sfx-click" class="clip" src="assets/sfx/click.mp3" data-start="26.06" data-duration="0.36" data-track-index="10" data-volume="0.936"></audio>
+      <audio id="sfx-wished" class="clip" src="assets/sfx/hf-chime.mp3" data-start="26.08" data-duration="0.7" data-media-start="0.36" data-track-index="12" data-volume="0.234" data-fade-out="0.4"></audio>
+      <audio id="sfx-paint-fall" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="26.54" data-duration="0.25" data-track-index="11" data-volume="0.468" data-fade-out="0.02"></audio>
+      <audio id="sfx-paint-land" class="clip" src="assets/sfx/vine-boom.mp3" data-start="26.78" data-duration="0.92" data-track-index="10" data-volume="0.562" data-fade-out="0.4"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const later = (v) => Object.assign({ immediateRender: false }, v);
+      const F = 1 / 30;
+      // Deterministic decaying shake: one offset per frame from a fixed table.
+      const SH = [[1, -0.7], [-0.8, 0.9], [0.6, 0.5], [-0.5, -0.8], [0.4, 0.3], [-0.3, -0.4], [0.2, 0.2], [-0.1, -0.1], [0.1, 0.05]];
+      function shake(sel, t, amp, n, by) {
+        for (let i = 0; i < n; i++) {
+          const k = 1 - i / n;
+          tl.set(sel, { x: SH[i % SH.length][0] * amp * k, y: (by || 0) + SH[i % SH.length][1] * amp * k }, t + i * F);
+        }
+        tl.set(sel, { x: 0, y: by || 0 }, t + n * F);
+      }
+
+      const ft = (q, from, to, d, ease, at) => tl.fromTo(q, from, later(Object.assign({ duration: d, ease }, to)), at);
+
+      // A · vine boom: snap zoom and shake as the duck lands, a slow creep on the stare, a jolt per line
+      tl.set("#a-frame", { y: 120 }, 0);
+      ft("#a-frame", { scale: 1.3 }, { scale: 1.12 }, 0.12, "power3.out", 2.27);
+      shake("#a-frame", 2.27, 30, 9, 120);
+      ft("#a-frame", { scale: 1.12 }, { scale: 1.22 }, 0.4, "none", 2.4);
+      ft("#a-frame", { scale: 1.22 }, { scale: 1.08 }, 0.12, "power3.out", 2.8);
+      ft("#a-frame", { scale: 1.08 }, { scale: 1.14 }, 0.1, "power3.out", 3.12);
+      ft("#a-frame", { scale: 1.14 }, { scale: 1.02 }, 0.14, "power3.out", 3.8);
+      ft("#a-frame", { scale: 1.02 }, { scale: 1.1 }, 1.2, "none", 3.96);
+      shake("#a-frame", 4.36, 20, 7, 120);
+
+      // TNT · the block drops onto the pile and squashes; the blast punches in from large
+      tl.set("#tnt-wrap", { transformOrigin: "50% 86%" }, 0);
+      tl.fromTo("#tnt-wrap", { y: -1500, rotation: -16 }, { y: 0, rotation: 0, duration: 0.13, ease: "power2.in" }, 4.23);
+      tl.to("#tnt-wrap", { scaleX: 1.16, scaleY: 0.82, duration: 0.05, ease: "power2.out" }, 4.36);
+      tl.to("#tnt-wrap", { scaleX: 1, scaleY: 1, duration: 0.22, ease: "back.out(3)" }, 4.41);
+      tl.fromTo("#tntb-wrap", { scale: 1.4 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 5.03);
+      // The clip's last smoke blocks hang in the top third for its whole length, over the
+      // browser bar and the label. Fade them so the first game shot is clear by 6.15.
+      tl.to("#tntb-wrap", { opacity: 0, duration: 0.4, ease: "power1.in" }, 5.75);
+
+      // B · browser window pops in tilted, then punches to full screen
+      tl.set("#b-chrome", { opacity: 1 }, 5.52);
+      tl.fromTo("#b-frame", { scale: 0.56, rotation: -2.5, y: 60 }, { scale: 0.66, rotation: -2.5, y: 60, duration: 0.16, ease: "back.out(1.8)" }, 5.52);
+      ft("#b-frame", { scale: 0.66 }, { scale: 0.68 }, 0.36, "none", 5.7);
+      ft("#b-frame", { scale: 0.68, rotation: -2.5, y: 60 }, { scale: 1, rotation: 0, y: 0 }, 0.3, "power3.inOut", 6.06);
+      tl.set("#b-chrome", { opacity: 0 }, 6.38);
+      ft("#b-frame", { scale: 1 }, { scale: 1.05 }, 0.66, "none", 6.38);
+
+      // C · the explosion (7.38); framed tighter than in the last episode
+      ft("#c-frame", { scale: 1.2 }, { scale: 1.12 }, 0.25, "expo.out", 7.05);
+      ft("#c-frame", { scale: 1.12 }, { scale: 1.26 }, 0.1, "power4.out", 7.38);
+      ft("#c-frame", { scale: 1.26 }, { scale: 1.16 }, 0.6, "power2.out", 7.5);
+      shake("#c-frame", 7.4, 30, 9);
+
+      // D · each cut lands slightly large and settles; a jolt on "RPG", a snap on "nest"
+      ft("#d1-frame", { scale: 1.07 }, { scale: 1 }, 0.3, "expo.out", 8.28);
+      ft("#d1-frame", { scale: 1 }, { scale: 1.1 }, 0.1, "power3.out", 8.7);
+      ft("#d1-frame", { scale: 1.1 }, { scale: 1.04 }, 0.5, "power2.out", 8.82);
+      ft("#d2-frame", { scale: 1.1 }, { scale: 1 }, 0.35, "expo.out", 9.48);
+      ft("#d2-frame", { scale: 1 }, { scale: 1.05 }, 0.8, "none", 9.84);
+      ft("#d3-frame", { scale: 1.12 }, { scale: 1.04 }, 0.2, "expo.out", 10.64);
+      ft("#d3-frame", { scale: 1.04 }, { scale: 1.26 }, 0.1, "power3.out", 10.86);
+      ft("#d3-frame", { scale: 1.26 }, { scale: 1.3 }, 0.36, "none", 10.97);
+
+      // the bosses: every cut hits, the foot shakes the screen
+      ft("#h-frame", { scale: 1.2 }, { scale: 1.06 }, 0.14, "power3.out", 11.34);
+      shake("#h-frame", 11.34, 16, 6);
+      ft("#h-frame", { scale: 1.06 }, { scale: 1.12 }, 0.36, "none", 11.54);
+      ft("#w-frame", { scale: 1.3 }, { scale: 1.12 }, 0.14, "power3.out", 11.9);
+      shake("#w-frame", 11.9, 16, 6);
+      ft("#w-frame", { scale: 1.12 }, { scale: 1.18 }, 0.22, "none", 12.08);
+      ft("#s-frame", { scale: 1.2 }, { scale: 1.08 }, 0.14, "power3.out", 12.3);
+      shake("#s-frame", 12.7, 34, 7);
+
+      // E · the egg breaks (13.54): snap in on it and shake
+      ft("#e-frame", { scale: 1.06 }, { scale: 1 }, 0.3, "expo.out", 12.94);
+      ft("#e-frame", { scale: 1 }, { scale: 1.2 }, 0.09, "power3.out", 13.54);
+      ft("#e-frame", { scale: 1.2 }, { scale: 1.26 }, 0.46, "none", 13.65);
+      shake("#e-frame", 13.55, 18, 6);
+
+      // R · rewind: the tape jitters sideways the whole time
+      tl.set("#r-frame", { scale: 1.04 }, 0);
+      for (let i = 0; i < 33; i++) tl.set("#r-frame", { x: SH[(i * 2) % 9][0] * 9, y: SH[(i * 5) % 9][1] * 5 }, 14.12 + i * F);
+
+      // the duck again: same low seat as in the cold open
+      tl.set(["#c2-frame", "#dd-frame"], { y: 120 }, 0);
+      ft("#c2-frame", { scale: 1.3 }, { scale: 1.12 }, 0.12, "power3.out", 15.7);
+      ft("#c2-frame", { scale: 1.12 }, { scale: 1.18 }, 0.5, "none", 15.84);
+      ft("#dd-frame", { scale: 1.16 }, { scale: 1.08 }, 0.2, "expo.out", 18.0);
+      ft("#dd-frame", { scale: 1.08 }, { scale: 1.24 }, 0.1, "back.out(2)", 18.5);
+      ft("#dd-frame", { scale: 1.24 }, { scale: 1.28 }, 0.24, "none", 18.62);
+
+      // P · the portal: lands large, then the camera follows the duck in
+      ft("#p-frame", { scale: 1.1 }, { scale: 1 }, 0.3, "expo.out", 19.94);
+      ft("#p-frame", { scale: 1 }, { scale: 1.05 }, 0.66, "none", 20.26);
+      ft("#p-frame", { scale: 1.05 }, { scale: 1.5 }, 0.76, "power2.in", 20.94);
+      // the one white flash: through the portal, out in the gallery
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 21.64);
+      tl.to("#flash", { opacity: 0, duration: 0.2, ease: "power1.out" }, 21.72);
+
+      // G · the gallery: slow push for the search, then a lunge at the plant
+      ft("#g-frame", { scale: 1.12 }, { scale: 1 }, 0.35, "expo.out", 21.7);
+      ft("#g-frame", { scale: 1 }, { scale: 1.05 }, 1.8, "none", 22.06);
+      ft("#g-frame", { scale: 1.05 }, { scale: 1.6 }, 0.24, "power3.in", 23.86);
+
+      // F · found: lands big with a knock, then creeps in on the painting
+      ft("#f-frame", { scale: 1.24 }, { scale: 1.04 }, 0.16, "back.out(1.6)", 24.1);
+      shake("#f-frame", 24.25, 14, 6);
+      ft("#f-frame", { scale: 1.04 }, { scale: 1.1 }, 0.95, "none", 24.46);
+
+      // K · duck low under the game's page; the painting lands on the page at 26.78
+      tl.set("#k-frame", { y: 330 }, 0);
+      ft("#k-frame", { scale: 1.02 }, { scale: 1.06 }, 1.3, "none", 25.45);
+      shake("#k-frame", 26.78, 30, 8, 330);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

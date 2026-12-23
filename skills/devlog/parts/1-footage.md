@@ -13,6 +13,10 @@ Look for footage in this order:
 3. Blender, for game shots, the duck and anything that doesn't exist yet (below).
 4. yt-dlp, for clips of other games and for memes. Write down the source for credit.
 
+A meme or character named in the script must be the real one (rule 3). Look it up first: find the
+version people know now, and check what it means. Get a clip of it for the edit, and if it also
+appears in the game, model that same character.
+
 Recording gameplay through the Nilo MCP was tried for episode 02 and dropped. Don't go back to
 it unless the user asks. The game is still shown as a web game on nilo.io: the footage comes from
 Blender, and the browser around it is drawn in the edit (section 4).
@@ -33,6 +37,8 @@ Working code for all of these is in `../../examples/02-exploding-duck/blender/`.
 | Building a level from a kit | Place kit parts along a path, and take props and materials from an existing `.blend` so the theme matches | `crypt.py`: `grab`, `build_world` |
 | Materials | Flat colours, emission for glow, distance fog, animated transparency | `lib.py`: `mat`, `emis`, `set_alpha` |
 | Lighting | Sun and sky outdoors; coloured point lights and a mood shift indoors. In a dark level, give characters a little glow and a light that follows the duck | `lib.py`: `sun`, `sky`, `point`; `hall.py`: `mood`; `crypt.py`: `lit_slime`, `party` |
+| Modelling a character in code | Sculpt a head from a formula, add a shape key for the open mouth, move arms and legs with IK. Compare test stills with pictures of the real one | `../../examples/03-o-algo/blender/boss.py`: `Boss` |
+| A level built only in code | Start from an empty file; one `mood` number goes from calm to boss fight | `../../examples/03-o-algo/blender/sewer.py`: `sewer` |
 | Animation without a rig | Set position, squash and tilt every frame from the time; ease and overshoot | `lib.py`: `place`, `back_out`, `duck_walk`, `slime_pose` |
 | Posing a rigged character by hand | Place a foot with two-bone leg IK when no animation clip fits (the boss's stomp) | `vfx.py`: `leg_ik`, `bone_pose` |
 | Camera | Follow camera, push-in, crane, shake that dies away after an impact | `lib.py`: `look`, `shake`; `crypt.py`: `shot_walk`, `shot_path` |
@@ -61,6 +67,16 @@ npx -y forma-3d@0.4.6 eval --scene --out kit.glb kit.forma
 to be remade in the theme of the dungeon hall. `crypt.py` opens `dungeon-hall.blend`, copies out
 its stone materials, columns, banners, torches and glows (`grab`), and builds the new map from the
 Forma kit with those on it. Same textures and props, new layout.
+
+**A mystery line-up ("there will be monsters").** Not flat cut-outs dropping in. The user asked for
+3D models in a row, all black, with a question mark on each, and a camera that dollies past and
+reveals them one by one. Shot `lineup` in episode 03's `algo.py` does this:
+
+- Five monsters, about 0.47 s each. The camera slides fast, then slows at each one.
+- As it arrives, a coloured light snaps on behind the monster and its yellow "?" pops. Thud and pop
+  on the same frame, a bigger hit on the last one.
+- Give each monster its own light colour, and a clear outline: turn it until the shape reads.
+- Keep the "?" small enough to see the animal around it. Put the caption below and the label above.
 
 ## 3. Rendering a shot
 

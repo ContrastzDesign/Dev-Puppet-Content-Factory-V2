@@ -43,6 +43,10 @@ default because it matches the duck's blue.
 - **Comment card (hook, 0–2.5 s):** white card, thick black border, hard black offset shadow,
   tilted 3–8°, on flat blue `#2E9BFF`. Username and avatar carry a joke. Types on with a cursor;
   camera punches in on line 2; then shrinks to make room for the reaction.
+- **The thing they asked for, in the hook:** as its name is typed, the real meme pops up under the
+  comment card as a cut-out standing on the bottom edge. Move the card up so it doesn't cover the
+  face. On "I don't know what that is", play a second clip of it in a tilted white frame above the
+  confused-reaction meme. Copy `#oa-wrap` and `#pk-wrap` from episode 03's `index.html`.
 - **Black card (the turn):** pure black, white bold caps, built one or two words at a time on the
   voice, last word bigger and/or red, 0.8–1.3 s. Reuse the identical card each round.
 - **Explainer graphic:** same blue background; real cover art as tiles; things slam, knock and
@@ -55,7 +59,9 @@ default because it matches the duck's blue.
   the address and logo right: `parts/1-footage.md`, section 4. Hide the bar under a full-screen
   meme and under the end card.
 - **End card:** about 1 s after the last word, with the vine boom, then stop. The user cut a
-  longer ending in episode 02 (rule 2).
+  longer ending in episode 02 and asked for a faster last part in episode 03 (rule 2). To tighten
+  it: start the card's cursor at once, click within 0.7 s, shorten the gaps between boss attacks, and
+  speed the last voice line up by about 1.15x (`atempo`). Then move its captions to match.
 
 ## 6. Memes
 
@@ -98,6 +104,8 @@ ffmpeg -y -c:v libvpx-vp9 -i meme.webm -filter_complex "color=white:s=900x390[w]
 - `ffprobe` shows a keyed WebM as `yuv420p` with `alpha_mode=1`. That is correct.
 - Green fringe: raise the first chromakey number a little. Holes in the meme: lower it.
 - Speed a slow meme up (`setpts=PTS/1.35`) so it fits one beat.
+- No green screen? Remove the background frame by frame, then write the same kind of WebM. Check
+  the edges on the blue background.
 - A still on a busy game shot needs an outline to read. The Metal Gear "!" has a white and a
   black one.
 
@@ -111,6 +119,26 @@ animate the wrapper:
 ```
 
 The transparent WebM renders correctly: checked in the final file of episode 02.
+
+Learned with the Minecraft TNT in episode 04:
+
+- **A meme that fills the frame can hide a cut.** The TNT blast is solid smoke for 0.5 s. Start it
+  on the word, and cut to the next shot under it while nothing shows through.
+- **Fade the tail.** If the last bits of a clip hang over something the viewer has to read (the
+  browser bar, a label), fade the wrapper's opacity out over 0.3–0.4 s. Don't wait for the clip.
+- **Show the readable part long enough.** If the meme is recognisable for only a few frames (the
+  red TNT block before it blinks white), write the frames out as PNGs
+  (`ffmpeg -c:v libvpx-vp9 -i meme.webm -pix_fmt rgba f_%02d.png`), copy them into a new order
+  and encode again with the same WebM settings and `-framerate 30`.
+- **Pixel art:** scale with `flags=neighbor`, or the blocks go soft.
+- **Something that lands needs a landing:** a fall of about 0.13 s, a squash (wide and short for
+  0.05 s), a small shake of the picture under it, and a thud on that frame.
+
+Two GSAP traps, both hit in episode 04:
+
+- `tl.fromTo()` shows its "from" state as soon as the timeline is built. On an element that is
+  already visible earlier, add `immediateRender: false` to the "to" values.
+- A shaken picture shows the background at its edges. Rest it at scale 1.04 or more.
 
 ## 7. Check, show, render
 

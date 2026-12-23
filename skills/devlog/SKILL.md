@@ -29,7 +29,8 @@ If a part disagrees with `RULES.md`, `RULES.md` wins. What the user says now bea
    2–4 word reaction → "it's like [famous game] but [twist]" pitch → black-card turn →
    2–3 escalating rounds → slow sensible option → silence → reversal → joke CTA.
    90–110 words for 30–35 s. Sentences of 3–8 words. When the user supplies the script, keep it:
-   fix typos only, and list what you changed.
+   fix typos only, and list what you changed. Notes in brackets are directions for the picture
+   or sound: follow each one, and never have them spoken.
 1. **Footage** (`parts/1-footage.md`). Generate the voice first (part 2, section 1): its word
    timings set how long each shot must be. Then make or find a picture for every line.
 2. **Audio** (`parts/2-audio.md`). Voice, meme sounds, effects, music.

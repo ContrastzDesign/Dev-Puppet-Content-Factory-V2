@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Lilita One";
+        src: url("assets/fonts/LilitaOne-Regular.ttf") format("truetype");
+        font-display: block;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #2e9bff;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #2e9bff;
+      }
+      /* The channel's blue grid; shows behind the hook card, the browser window and above the duck. */
+      #bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: #2e9bff url("assets/img/blue-grid.png") 0 0 / 1080px 1920px no-repeat;
+      }
+      /* Untimed wrapper per shot: punch-ins and shakes move this, never the timed <video>. */
+      .frame {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        transform-origin: 50% 50%;
+        z-index: 1;
+      }
+      .frame video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      #a-frame, #k-frame { transform-origin: 50% 47%; }
+      #b-frame { transform-origin: 50% 80%; }
+      #e-frame { transform-origin: 42% 52%; }
+      #boss-frame { transform-origin: 50% 40%; }
+      #keys-frame { transform-origin: 50% 45%; }
+
+      /* Browser window around the first gameplay shot (4.55-5.15): it is a web game on nilo.io.
+         Two rows: a tab strip (traffic dots, the Nilo tab) and the address row with the play link. */
+      #b-chrome {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+      }
+      #b-edge {
+        position: absolute;
+        left: -10px;
+        top: -10px;
+        width: 1100px;
+        height: 1940px;
+        border: 10px solid #0b0b0b;
+        box-shadow: 22px 26px 0 #0b0b0b;
+        background: #0b0b0b;
+      }
+      #b-bar {
+        position: absolute;
+        left: -10px;
+        top: -220px;
+        width: 1100px;
+        height: 220px;
+        border: 10px solid #0b0b0b;
+        border-bottom: 0;
+        border-radius: 30px 30px 0 0;
+        background: #e9ebf0;
+        box-shadow: 22px 26px 0 #0b0b0b;
+        font-family: Roboto;
+        font-weight: 700;
+        line-height: 1;
+        color: #0b0b0b;
+        white-space: nowrap;
+      }
+      .b-dot {
+        position: absolute;
+        top: 29px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 4px solid #0b0b0b;
+      }
+      #b-tab {
+        position: absolute;
+        left: 204px;
+        top: 14px;
+        width: 540px;
+        height: 83px;
+        padding: 0 22px;
+        border: 5px solid #0b0b0b;
+        border-bottom: 0;
+        border-radius: 22px 22px 0 0;
+        background: #ffffff;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 40px;
+        letter-spacing: -0.5px;
+      }
+      #b-tab img {
+        width: 80px;
+        height: 48px;
+        flex: none;
+      }
+      #b-tab-x {
+        margin-left: auto;
+        color: #8a8f98;
+      }
+      #b-plus {
+        position: absolute;
+        left: 768px;
+        top: 20px;
+        font-size: 54px;
+        color: #0b0b0b;
+      }
+      #b-row {
+        position: absolute;
+        left: 0;
+        top: 92px;
+        width: 1080px;
+        height: 118px;
+        border-top: 5px solid #0b0b0b;
+        background: #ffffff;
+      }
+      #b-url {
+        position: absolute;
+        left: 36px;
+        top: 14px;
+        width: 1008px;
+        height: 84px;
+        border-radius: 42px;
+        border: 5px solid #0b0b0b;
+        background: #f1f3f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        font-size: 54px;
+        letter-spacing: -1.5px;
+      }
+      #b-url svg {
+        width: 46px;
+        height: 46px;
+        fill: #0b0b0b;
+        flex: none;
+      }
+      .u-path {
+        color: #7a808a;
+      }
+
+      /* Meme overlays: keyed WebM with alpha, standing on the bottom edge of the frame */
+      #tr-wrap, #ed-wrap { position: absolute; left: 0; width: 1080px; z-index: 11; transform-origin: 50% 100%; }
+      #tr-wrap { top: 540px; height: 1380px; }
+      #ed-wrap { top: 810px; height: 1110px; }
+      #tr-wrap video { position: absolute; left: 0; top: 0; width: 1080px; height: 1380px; }
+      #ed-wrap video { position: absolute; left: 0; top: 0; width: 1080px; height: 1110px; }
+      /* the real O ALGO: a cut-out behind the comment card, then his park run as a framed clip */
+      #oa-wrap { position: absolute; left: 0; top: 862px; width: 1080px; height: 1117px; z-index: 8; transform-origin: 50% 100%; }
+      #oa-wrap video { position: absolute; left: 0; top: 0; width: 1080px; height: 1117px; }
+      #pk-wrap { position: absolute; left: 60px; top: 210px; width: 960px; height: 710px; z-index: 10; border: 12px solid #ffffff; border-radius: 26px; box-shadow: 0 0 0 7px #0b0b0b, 14px 18px 0 7px #0b0b0b; overflow: hidden; background: #0b0b0b; box-sizing: border-box; }
+      #pk-wrap video { position: absolute; left: -12px; top: -9px; width: 960px; height: 710px; object-fit: cover; }
+      .qm {
+        position: absolute;
+        font-family: "Lilita One";
+        font-size: 210px;
+        line-height: 1;
+        color: #ffd21f;
+        -webkit-text-stroke: 18px #0b0b0b;
+        paint-order: stroke fill;
+        z-index: 12;
+        opacity: 0;
+      }
+      #e-freeze { position: absolute; inset: 0; width: 1080px; height: 1920px; opacity: 0; z-index: 2; }
+      #e-dim { position: absolute; inset: 0; background: #2a0008; opacity: 0; z-index: 3; }
+      #flash {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        background: #ffffff;
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0.0"
+      data-duration="26.85"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="bg" data-layout-ignore></div>
+
+      <!-- ── V1: footage, back to back, all rendered in Blender. walk / explode / nest / eggs are episode 02's. ── -->
+
+      <!-- MEME · the real O ALGO guy pops up behind the comment as his name is typed -->
+      <div id="oa-wrap" data-layout-allow-overflow>
+        <video id="meme-oa" class="clip" src="assets/memes/o-algo-cutout.webm" data-start="0.85" data-duration="1.4" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- A · vine boom: the duck pops up and stares. Sits 120 px low so the comment card fits above it -->
+      <div id="a-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-a" class="clip" src="assets/footage/duck-b.webm" data-start="2.25" data-duration="1.65" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- MEME · the O ALGO clip plays above; confused Travolta looks around for what it means -->
+      <div id="pk-wrap" data-layout-allow-overflow>
+        <video id="meme-pk" class="clip" src="assets/memes/o-algo-park.mp4" data-start="3.9" data-duration="1.25" data-track-index="1" muted playsinline></video>
+      </div>
+      <div id="tr-wrap" data-layout-allow-overflow>
+        <video id="meme-tr" class="clip" src="assets/memes/travolta.webm" data-start="3.9" data-duration="1.25" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="qm" id="qm1" style="left: 60px; top: 1010px" data-layout-ignore>?</div>
+      <div class="qm" id="qm2" style="left: 880px; top: 960px" data-layout-ignore>?</div>
+      <div class="qm" id="qm3" style="left: 800px; top: 1300px" data-layout-ignore>?</div>
+
+      <!-- B · "I'm building a game": gameplay in a browser window that punches to full screen -->
+      <div id="b-frame" class="frame" data-layout-allow-overflow>
+        <div id="b-chrome" data-layout-ignore>
+          <div id="b-edge"></div>
+          <div id="b-bar">
+            <div class="b-dot" style="left: 40px; background: #ff5f57"></div>
+            <div class="b-dot" style="left: 92px; background: #febc2e"></div>
+            <div class="b-dot" style="left: 144px; background: #28c840"></div>
+            <div id="b-tab">
+              <img src="assets/img/nilo-logo-black.svg" alt="Nilo" />
+              <span>Exploding Ducks</span>
+              <span id="b-tab-x">&times;</span>
+            </div>
+            <div id="b-plus">+</div>
+            <div id="b-row">
+              <div id="b-url">
+                <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" /></svg>
+                <span>play.nilo.io<span class="u-path">/play/exploding-ducks</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <video id="shot-b" class="clip" src="assets/footage/walk.mp4" data-start="5.15" data-duration="1.33" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- C · "Exploding Ducks": it blows up at 6.81 -->
+      <div id="c-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-c" class="clip" src="assets/footage/explode.mp4" data-start="6.48" data-duration="1.22" data-track-index="0" muted playsinline></video>
+      </div>
+      <div id="d1-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-d1" class="clip" src="assets/footage/sewer-walk.mp4" data-start="7.7" data-duration="1.16" data-track-index="0" muted playsinline></video>
+      </div>
+      <div id="d2-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-d2" class="clip" src="assets/footage/nest.mp4" data-start="8.86" data-duration="1.16" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- E · "without harming your eggs": an egg is shot and breaks at 10.67; its last frame holds under the meme -->
+      <div id="e-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-e" class="clip" src="assets/footage/eggs.mp4" data-start="10.02" data-duration="1.7" data-track-index="0" muted playsinline></video>
+        <img id="e-freeze" src="assets/img/eggs-freeze.png" alt="" data-layout-ignore />
+        <div id="e-dim" data-layout-ignore></div>
+      </div>
+
+      <!-- MEME · "Emotional damage", played 1.25x so it takes 1.5 s -->
+      <div id="ed-wrap" data-layout-allow-overflow>
+        <video id="meme-ed" class="clip" src="assets/memes/emotional-damage.webm" data-start="11.75" data-duration="1.5" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- F · five blacked-out 3D monsters: the camera dollies along and lights them up one by one, a question mark on each -->
+      <div id="f-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-f" class="clip" src="assets/footage/lineup.mp4" data-start="13.25" data-duration="2.65" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- MEME · Thanos picks up the gauntlet ("Fine. I'll do it myself") -->
+      <div id="g-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-g" class="clip" src="assets/memes/thanos.mp4" data-start="15.9" data-duration="1.7" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- H · the model: wireframe, clay, finished on "O ALGO" (18.50) -->
+      <div id="h-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-h" class="clip" src="assets/footage/model.mp4" data-start="17.6" data-duration="1.86" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- I · he lands on "boss" (20.49) and roars from 20.88 -->
+      <div id="boss-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-boss" class="clip" src="assets/footage/bossin.mp4" data-start="19.46" data-duration="2.14" data-track-index="0" muted playsinline></video>
+      </div>
+      <div id="keys-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-keys" class="clip" src="assets/footage/keys.mp4" data-start="21.6" data-duration="1.95" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <!-- the last key fills the lens at 24.52 -->
+      <div id="dodge-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-dodge" class="clip" src="assets/footage/dodge.mp4" data-start="23.55" data-duration="1.0" data-track-index="0" muted playsinline></video>
+      </div>
+      <div id="k-frame" class="frame" data-layout-allow-overflow>
+        <video id="shot-k" class="clip" src="assets/footage/duck-k.webm" data-start="24.55" data-duration="2.3" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <div id="flash" data-layout-ignore></div>
+
+      <!-- ── Graphics ── -->
+      <div id="hud" data-composition-id="hud" data-composition-src="compositions/hud.html" data-start="0.0" data-duration="26.85" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <div id="labels" data-composition-id="labels" data-composition-src="compositions/labels.html" data-start="0.0" data-duration="26.85" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 12"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="3.9" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 15"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="24.55" data-duration="2.3" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 15"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0.0" data-duration="26.85" data-track-index="5" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 20"></div>
+
+      <!-- ── Voice: ElevenLabs. The comment is a cartoon voice; the narrator is Kevin, cut per sentence. ── -->
+      <audio id="vo-comment" class="clip" src="assets/voice/comment.wav" data-start="0.05" data-duration="2.25" data-track-index="6" data-volume="0.92" data-fade-out="0.06"></audio>
+      <audio id="vo-1" class="clip" src="assets/voice/kevin.wav" data-start="2.95" data-duration="2.18" data-media-start="0" data-track-index="7" data-volume="0.71" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-2" class="clip" src="assets/voice/kevin.wav" data-start="5.15" data-duration="2.62" data-media-start="2.36" data-track-index="7" data-volume="0.71" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-3" class="clip" src="assets/voice/kevin.wav" data-start="7.8" data-duration="2.55" data-media-start="5.42" data-track-index="7" data-volume="0.71" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-4" class="clip" src="assets/voice/kevin.wav" data-start="10.37" data-duration="1.22" data-media-start="8.4" data-track-index="7" data-volume="0.71" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-5" class="clip" src="assets/voice/kevin.wav" data-start="13.3" data-duration="2.28" data-media-start="10.06" data-track-index="7" data-volume="0.71" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-6" class="clip" src="assets/voice/kevin.wav" data-start="15.92" data-duration="1.66" data-media-start="12.8" data-track-index="7" data-volume="0.71" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-7" class="clip" src="assets/voice/kevin.wav" data-start="17.62" data-duration="3.35" data-media-start="14.85" data-track-index="7" data-volume="0.71" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-8" class="clip" src="assets/voice/kevin.wav" data-start="21.5" data-duration="2.02" data-media-start="18.7" data-track-index="7" data-volume="0.71" data-fade-in="0.01" data-fade-out="0.04"></audio>
+      <audio id="vo-9" class="clip" src="assets/voice/kevin-last.wav" data-start="24.6" data-duration="1.56" data-track-index="7" data-volume="0.71" data-fade-in="0.01" data-fade-out="0.04"></audio>
+
+      <!-- ── Music: the channel bed ("Runaway" instrumental). Dead silent for the vine boom and the stare, cut for both the
+           "emotional damage" meme and the boss's fall; its drop (2.78 s in) lands with him at 20.49; the pipe ends it. ── -->
+      <audio id="bgm-1" class="clip" src="assets/music/runaway.mp3" data-start="0" data-duration="2.24" data-media-start="5.0" data-track-index="8" data-volume="0.3" data-fade-out="0.02"></audio>
+      <audio id="bgm-2" class="clip" src="assets/music/runaway.mp3" data-start="2.95" data-duration="8.77" data-media-start="7.95" data-track-index="8" data-volume="0.32" data-fade-in="0.02" data-fade-out="0.03"></audio>
+      <audio id="bgm-3" class="clip" src="assets/music/runaway.mp3" data-start="13.25" data-duration="6.21" data-media-start="18.25" data-track-index="8" data-volume="0.28" data-fade-in="0.05" data-fade-out="0.08"></audio>
+      <audio id="bgm-4" class="clip" src="assets/music/runaway.mp3" data-start="20.49" data-duration="4.06" data-media-start="2.78" data-track-index="8" data-volume="0.48" data-fade-out="0.03"></audio>
+      <audio id="bgm-5" class="clip" src="assets/music/runaway.mp3" data-start="24.63" data-duration="1.62" data-media-start="8.27" data-track-index="8" data-volume="0.3" data-fade-in="0.02" data-fade-out="0.02"></audio>
+
+      <!-- ── Sound effects (lanes 9-11). Credits: .media/audio/sfx/CREDITS.md ── -->
+      <audio id="sfx-card-in" class="clip" src="assets/sfx/whoosh.mp3" data-start="0" data-duration="0.57" data-track-index="9" data-volume="0.3"></audio>
+      <audio id="sfx-type-1" class="clip" src="assets/sfx/hf-typing.mp3" data-start="0.12" data-duration="1.2" data-track-index="10" data-volume="1.5"></audio>
+      <audio id="sfx-punch-in" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="0.83" data-duration="0.5" data-track-index="9" data-volume="0.3"></audio>
+      <audio id="sfx-type-2" class="clip" src="assets/sfx/hf-typing.mp3" data-start="1.53" data-duration="0.6" data-media-start="0.3" data-track-index="10" data-volume="1.5"></audio>
+      <audio id="sfx-shrink" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="2.02" data-duration="0.3" data-track-index="11" data-volume="0.25" data-fade-out="0.05"></audio>
+      <audio id="sfx-vine-boom" class="clip" src="assets/sfx/vine-boom.mp3" data-start="2.25" data-duration="0.95" data-track-index="9" data-volume="0.48" data-fade-out="0.35"></audio>
+      <audio id="sfx-squeak" class="clip" src="assets/sfx/duck-squeak.mp3" data-start="2.95" data-duration="0.6" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="sfx-travolta" class="clip" src="assets/sfx/pop.mp3" data-start="3.9" data-duration="0.7" data-track-index="9" data-volume="0.4"></audio>
+      <audio id="sfx-qm1" class="clip" src="assets/sfx/hf-click-soft.mp3" data-start="4.2" data-duration="0.24" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="sfx-qm2" class="clip" src="assets/sfx/hf-click-soft.mp3" data-start="4.45" data-duration="0.24" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="sfx-qm3" class="clip" src="assets/sfx/hf-click-soft.mp3" data-start="4.7" data-duration="0.24" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="sfx-window" class="clip" src="assets/sfx/pop.mp3" data-start="5.15" data-duration="0.3" data-track-index="9" data-volume="0.4" data-fade-out="0.05"></audio>
+      <audio id="sfx-zoom" class="clip" src="assets/sfx/whoosh.mp3" data-start="5.45" data-duration="0.57" data-track-index="9" data-volume="0.38"></audio>
+      <audio id="sfx-explosion" class="clip" src="assets/sfx/explosion.mp3" data-start="6.83" data-duration="1.9" data-track-index="9" data-volume="0.5" data-fade-out="0.4"></audio>
+      <audio id="sfx-path" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="7.68" data-duration="0.5" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="sfx-egg-crack" class="clip" src="assets/sfx/egg-crack.mp3" data-start="10.67" data-duration="0.9" data-track-index="9" data-volume="0.55"></audio>
+      <audio id="sfx-egg-thud" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="10.68" data-duration="0.9" data-track-index="11" data-volume="0.14" data-fade-out="0.3"></audio>
+      <audio id="sfx-emotional" class="clip" src="assets/memes/emotional-damage.wav" data-start="11.75" data-duration="1.48" data-track-index="10" data-volume="0.75"></audio>
+      <audio id="sfx-emo-in" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="11.73" data-duration="0.8" data-track-index="9" data-volume="0.16" data-fade-out="0.3"></audio>
+      <audio id="sfx-mon-1" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="13.3" data-duration="0.45" data-track-index="9" data-volume="0.16" data-fade-out="0.15"></audio>
+      <audio id="sfx-mon-2" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="13.78" data-duration="0.45" data-track-index="10" data-volume="0.16" data-fade-out="0.15"></audio>
+      <audio id="sfx-mon-3" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="14.25" data-duration="0.45" data-track-index="9" data-volume="0.16" data-fade-out="0.15"></audio>
+      <audio id="sfx-mon-4" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="14.72" data-duration="0.45" data-track-index="10" data-volume="0.16" data-fade-out="0.15"></audio>
+      <audio id="sfx-dolly-2" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="13.56" data-duration="0.3" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-dolly-3" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="14.03" data-duration="0.3" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-dolly-4" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="14.5" data-duration="0.3" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-dolly-5" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="14.97" data-duration="0.3" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-q-1" class="clip" src="assets/sfx/pop.mp3" data-start="13.38" data-duration="0.25" data-track-index="12" data-volume="0.3" data-fade-out="0.05"></audio>
+      <audio id="sfx-q-2" class="clip" src="assets/sfx/pop.mp3" data-start="13.86" data-duration="0.25" data-track-index="12" data-volume="0.3" data-fade-out="0.05"></audio>
+      <audio id="sfx-q-3" class="clip" src="assets/sfx/pop.mp3" data-start="14.33" data-duration="0.25" data-track-index="12" data-volume="0.3" data-fade-out="0.05"></audio>
+      <audio id="sfx-q-4" class="clip" src="assets/sfx/pop.mp3" data-start="14.8" data-duration="0.25" data-track-index="12" data-volume="0.3" data-fade-out="0.05"></audio>
+      <audio id="sfx-q-5" class="clip" src="assets/sfx/pop.mp3" data-start="15.27" data-duration="0.25" data-track-index="12" data-volume="0.3" data-fade-out="0.05"></audio>
+      <audio id="sfx-eyes" class="clip" src="assets/sfx/horror-hit.mp3" data-start="15.19" data-duration="0.72" data-track-index="9" data-volume="0.3" data-fade-out="0.3"></audio>
+      <audio id="sfx-growl" class="clip" src="assets/sfx/monster-growl.mp3" data-start="15.3" data-duration="0.6" data-track-index="10" data-volume="0.16" data-fade-in="0.06" data-fade-out="0.2"></audio>
+      <audio id="sfx-gauntlet-in" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="15.88" data-duration="0.66" data-track-index="9" data-volume="0.35"></audio>
+      <audio id="sfx-gauntlet" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="16.95" data-duration="0.65" data-track-index="10" data-volume="0.16" data-fade-out="0.2"></audio>
+      <audio id="sfx-wire" class="clip" src="assets/sfx/hf-click-soft.mp3" data-start="17.62" data-duration="0.3" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-clay" class="clip" src="assets/sfx/pop.mp3" data-start="18.05" data-duration="0.4" data-track-index="10" data-volume="0.35" data-fade-out="0.05"></audio>
+      <audio id="sfx-done" class="clip" src="assets/sfx/sparkle.mp3" data-start="18.48" data-duration="0.98" data-track-index="9" data-volume="0.35" data-fade-out="0.3"></audio>
+      <audio id="sfx-fall" class="clip" src="assets/sfx/whoosh.mp3" data-start="19.98" data-duration="0.5" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfx-land" class="clip" src="assets/sfx/stomp-boom.mp3" data-start="20.49" data-duration="0.9" data-track-index="9" data-volume="0.43"></audio>
+      <audio id="sfx-roar" class="clip" src="assets/sfx/boss-roar.mp3" data-start="20.86" data-duration="1.1" data-track-index="10" data-volume="0.39" data-fade-in="0.04" data-fade-out="0.3"></audio>
+      <audio id="sfx-jingle" class="clip" src="assets/sfx/keys-jingle.mp3" data-start="21.7" data-duration="1.1" data-track-index="11" data-volume="0.55" data-fade-out="0.3"></audio>
+      <audio id="sfx-key-1" class="clip" src="assets/sfx/key-hit.mp3" data-start="23.16" data-duration="0.42" data-track-index="9" data-volume="0.4" data-fade-out="0.12"></audio>
+      <audio id="sfx-key-2" class="clip" src="assets/sfx/key-hit.mp3" data-start="23.28" data-duration="0.42" data-track-index="10" data-volume="0.4" data-fade-out="0.12"></audio>
+      <audio id="sfx-key-3" class="clip" src="assets/sfx/key-hit.mp3" data-start="23.4" data-duration="0.42" data-track-index="11" data-volume="0.4" data-fade-out="0.12"></audio>
+      <audio id="sfx-key-4" class="clip" src="assets/sfx/key-hit.mp3" data-start="23.52" data-duration="0.42" data-track-index="9" data-volume="0.4" data-fade-out="0.12"></audio>
+      <audio id="sfx-key-5" class="clip" src="assets/sfx/key-hit.mp3" data-start="23.73" data-duration="0.42" data-track-index="10" data-volume="0.55" data-fade-out="0.12"></audio>
+      <audio id="sfx-key-6" class="clip" src="assets/sfx/key-hit.mp3" data-start="23.93" data-duration="0.42" data-track-index="11" data-volume="0.55" data-fade-out="0.12"></audio>
+      <audio id="sfx-key-7" class="clip" src="assets/sfx/key-hit.mp3" data-start="24.11" data-duration="0.42" data-track-index="9" data-volume="0.55" data-fade-out="0.12"></audio>
+      <audio id="sfx-lens-whoosh" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="24.12" data-duration="0.42" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="sfx-lens" class="clip" src="assets/sfx/hf-impact-bass-1.mp3" data-start="24.5" data-duration="0.6" data-track-index="9" data-volume="0.24" data-fade-out="0.45"></audio>
+      <audio id="sfx-page" class="clip" src="assets/sfx/whoosh.mp3" data-start="24.55" data-duration="0.5" data-track-index="10" data-volume="0.18"></audio>
+      <audio id="sfx-click" class="clip" src="assets/sfx/click.mp3" data-start="25.18" data-duration="0.36" data-track-index="9" data-volume="0.8"></audio>
+      <audio id="sfx-wished" class="clip" src="assets/sfx/hf-chime.mp3" data-start="25.2" data-duration="1.1" data-track-index="11" data-volume="0.2" data-fade-out="0.5"></audio>
+      <audio id="sfx-key-fall" class="clip" src="assets/sfx/hf-whoosh-short.mp3" data-start="26.0" data-duration="0.25" data-track-index="10" data-volume="0.4" data-fade-out="0.02"></audio>
+      <audio id="sfx-pipe" class="clip" src="assets/sfx/metal-pipe.mp3" data-start="26.25" data-duration="0.6" data-track-index="9" data-volume="1.5" data-fade-out="0.3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const later = (v) => Object.assign({ immediateRender: false }, v);
+      const F = 1 / 30;
+      // Deterministic decaying shake: one offset per frame from a fixed table.
+      const SH = [[1, -0.7], [-0.8, 0.9], [0.6, 0.5], [-0.5, -0.8], [0.4, 0.3], [-0.3, -0.4], [0.2, 0.2], [-0.1, -0.1], [0.1, 0.05]];
+      function shake(sel, t, amp, n, by) {
+        for (let i = 0; i < n; i++) {
+          const k = 1 - i / n;
+          tl.set(sel, { x: SH[i % SH.length][0] * amp * k, y: (by || 0) + SH[i % SH.length][1] * amp * k }, t + i * F);
+        }
+        tl.set(sel, { x: 0, y: by || 0 }, t + n * F);
+      }
+
+      const ft = (q, from, to, d, ease, at) => tl.fromTo(q, from, later(Object.assign({ duration: d, ease }, to)), at);
+
+      // A · vine boom: snap zoom and shake as the duck lands, then a slow creep on the stare
+      tl.set("#a-frame", { y: 120 }, 0);
+      ft("#a-frame", { scale: 1.3 }, { scale: 1.12 }, 0.12, "power3.out", 2.27);
+      shake("#a-frame", 2.27, 30, 9, 120);
+      ft("#a-frame", { scale: 1.12 }, { scale: 1.24 }, 0.55, "none", 2.4);
+      ft("#a-frame", { scale: 1.24 }, { scale: 1.08 }, 0.12, "power3.out", 2.95);
+
+      // O ALGO pops up from below on his name (0.85), then leans in
+      tl.set("#oa-wrap", { opacity: 0 }, 0); tl.set("#oa-wrap", { opacity: 1 }, 0.85); tl.set("#oa-wrap", { opacity: 0 }, 2.25);
+      ft("#oa-wrap", { y: 900, scale: 0.98 }, { y: 0, scale: 0.98 }, 0.16, "back.out(1.05)", 0.85);
+      ft("#oa-wrap", { scale: 0.98 }, { scale: 1.01 }, 1.2, "none", 1.03);
+      tl.set("#pk-wrap", { opacity: 0 }, 0); tl.set("#pk-wrap", { opacity: 1 }, 3.9); tl.set("#pk-wrap", { opacity: 0 }, 5.15);
+      ft("#pk-wrap", { scale: 0.6, rotation: -9 }, { scale: 1, rotation: -3 }, 0.16, "back.out(1.7)", 3.9);
+      ft("#pk-wrap", { scale: 1 }, { scale: 1.04 }, 1.05, "none", 4.08);
+
+      // Travolta walks in from below; a question mark per beat
+      tl.fromTo("#tr-wrap", { y: 500, scale: 0.72 }, { y: 0, scale: 0.72, duration: 0.16, ease: "back.out(1.5)" }, 3.9);
+      ft("#tr-wrap", { scale: 0.72 }, { scale: 0.76 }, 1.05, "none", 4.08);
+      [["#qm1", 4.2, -14], ["#qm2", 4.45, 12], ["#qm3", 4.7, -8]].forEach(([q, t, r]) => {
+        tl.set(q, { opacity: 1 }, t);
+        tl.fromTo(q, { scale: 0.2, rotation: r * 2 }, { scale: 1, rotation: r, duration: 0.12, ease: "back.out(2.6)" }, t);
+        tl.set(q, { opacity: 0 }, 5.15);
+      });
+
+      // B · browser window pops in tilted, then punches to full screen
+      tl.set("#b-chrome", { opacity: 1 }, 5.15);
+      tl.fromTo("#b-frame", { scale: 0.56, rotation: -2.5, y: 60 }, { scale: 0.66, rotation: -2.5, y: 60, duration: 0.16, ease: "back.out(1.8)" }, 5.15);
+      ft("#b-frame", { scale: 0.66, rotation: -2.5, y: 60 }, { scale: 1, rotation: 0, y: 0 }, 0.3, "power3.inOut", 5.45);
+      tl.set("#b-chrome", { opacity: 0 }, 5.8);
+      ft("#b-frame", { scale: 1 }, { scale: 1.05 }, 0.68, "none", 5.8);
+
+      // C · the explosion (6.81)
+      ft("#c-frame", { scale: 1 }, { scale: 1.12 }, 0.1, "power4.out", 6.81);
+      ft("#c-frame", { scale: 1.12 }, { scale: 1.04 }, 0.6, "power2.out", 6.93);
+      shake("#c-frame", 6.83, 30, 9);
+
+      // D · each cut lands slightly large and settles; snap on "nest"
+      ft("#d1-frame", { scale: 1.07 }, { scale: 1 }, 0.3, "expo.out", 7.7);
+      ft("#d2-frame", { scale: 1.1 }, { scale: 1 }, 0.35, "expo.out", 8.86);
+      ft("#d2-frame", { scale: 1 }, { scale: 1.12 }, 0.1, "power3.out", 9.9);
+
+      // E · the egg breaks (10.67): snap in on it and shake; freeze and dim for the meme
+      ft("#e-frame", { scale: 1.06 }, { scale: 1 }, 0.3, "expo.out", 10.02);
+      ft("#e-frame", { scale: 1 }, { scale: 1.2 }, 0.09, "power3.out", 10.67);
+      ft("#e-frame", { scale: 1.2 }, { scale: 1.26 }, 0.8, "none", 10.78);
+      shake("#e-frame", 10.68, 18, 6);
+      tl.set("#e-freeze", { opacity: 1 }, 11.7);
+      tl.fromTo("#e-dim", { opacity: 0 }, { opacity: 0.55, duration: 0.1, ease: "none" }, 11.7);
+      tl.set(["#e-freeze", "#e-dim"], { opacity: 0 }, 13.25);
+      tl.fromTo("#ed-wrap", { y: 700 }, { y: 0, duration: 0.14, ease: "back.out(1.3)" }, 11.75);
+      ft("#ed-wrap", { scale: 1 }, { scale: 1.1 }, 0.07, "power3.out", 12.76);
+      shake("#ed-wrap", 12.78, 22, 7);
+
+      // F · the dolly is in the shot; push in on the last monster
+      ft("#f-frame", { scale: 1 }, { scale: 1.1 }, 0.6, "power1.in", 15.3);
+
+      // G · Thanos: slow push
+      ft("#g-frame", { scale: 1.02 }, { scale: 1.12 }, 1.7, "none", 15.9);
+
+      // H · model: a jolt per stage
+      ft("#h-frame", { scale: 1.12 }, { scale: 1.05 }, 0.12, "power3.out", 17.6);
+      ft("#h-frame", { scale: 1.12 }, { scale: 1.05 }, 0.12, "power3.out", 18.05);
+      ft("#h-frame", { scale: 1.3 }, { scale: 1.14 }, 0.18, "back.out(2)", 18.5);
+      ft("#h-frame", { scale: 1.14 }, { scale: 1.2 }, 0.75, "none", 18.7);
+
+      // I · boss: the shake of the landing is in the shot; add the roar's rattle
+      ft("#boss-frame", { scale: 1 }, { scale: 1.08 }, 0.1, "power3.out", 20.88);
+      for (let i = 0; i < 20; i++) {
+        const a = 13 * (1 - i / 22);
+        tl.set("#boss-frame", { x: SH[i % 9][0] * a, y: SH[i % 9][1] * a }, 20.9 + i * F);
+      }
+      tl.set("#boss-frame", { x: 0, y: 0 }, 21.58);
+      ft("#keys-frame", { scale: 1.08 }, { scale: 1 }, 0.3, "expo.out", 21.6);
+      ft("#keys-frame", { scale: 1 }, { scale: 1.1 }, 0.09, "power3.out", 22.36);
+      ft("#keys-frame", { scale: 1.1 }, { scale: 1 }, 0.35, "power2.inOut", 22.6);
+
+      // the one white flash: the key hits the lens, cut to the duck
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 1, duration: 0.034, ease: "none" }, 24.50);
+      tl.to("#flash", { opacity: 0, duration: 0.14, ease: "power1.out" }, 24.57);
+
+      // K · duck low under the game's page; the key lands on the page at 26.25
+      tl.set("#k-frame", { y: 330 }, 0);
+      ft("#k-frame", { scale: 1.02 }, { scale: 1.06 }, 1.6, "none", 24.6);
+      shake("#k-frame", 26.25, 30, 8, 330);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
